@@ -15,8 +15,6 @@ It is not a product and it is not a finished control. Nobody should rely on it a
 
 - It was built in December 2026 by people who work for a storage vendor, VAST Data. That is an interest. Nothing in this repository needs that vendor's product or any storage system.
 - The thinking behind it is Leon Clayton's. A claim about which data a model saw should come as something a sceptic can rerun and attack, not as something to take on trust. He chose the problem and directed the work. The code was written by Claude, an AI model made by Anthropic.
-- The builders reviewed it three times. Each review was done by a new session of Claude that was shown the code, the evidence and the supervisors' texts, and was not shown what the builders thought of the work. That is a second look, not an independent one.
-- A fourth review came from outside the project on 28 December 2026. It was made by a different AI model, of this repository as published, with no human sign-off. What it found is set out below, with what was fixed and what was not. No model validator and no supervisor has examined any of this.
 - It is not finished. The last of the builders' reviews tried 21 new ways to get a development that should fail through validation, and 20 of them worked. They are listed below, and you can run each one.
 - The model is one logistic regression on generated data. Every hold-out comes from a generator whose settings sit beside the code, so the runs show that the rules fire, not that a first look at real data was protected.
 - The store used here is a stand-in on local disk that imitates a storage system's access records. It says nothing about what a real storage system records or returns.
