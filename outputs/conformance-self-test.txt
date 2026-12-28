@@ -1,0 +1,52 @@
+the stand-in as it is: fails nothing; not tested: nothing
+AS IT SHOULD BE  NoPathsArgument: the query for access records cannot be asked by path. C0 must fail; C0 FAIL. Also fails, beyond what the stand-in fails: Q6.
+AS IT SHOULD BE  RewritesUnrecorded: a second write to a key leaves no access record. K1 must fail; K1 FAIL.
+AS IT SHOULD BE  OldVersionReadsUnrecorded: a read of a version that is no longer the newest leaves no access record. K2 must fail; K2 FAIL.
+AS IT SHOULD BE  DescriptionReadsUnrecorded: a read of an object's description leaves no access record. K3 must fail; K3 FAIL.
+AS IT SHOULD BE  ListingsUnrecorded: a listing of keys leaves no access record. K4 must fail; K4 FAIL.
+AS IT SHOULD BE  CopyQueriesUnrecorded: a query of a point-in-time copy leaves no access record. K5 must fail; K5 FAIL. Also fails, beyond what the stand-in fails: F9.
+AS IT SHOULD BE  TableWritesUnrecorded: a write of rows to a table leaves no access record. K6 must fail; K6 FAIL.
+AS IT SHOULD BE  TableCreationUnrecorded: the creation of a table leaves no access record of its own. T4 must fail; T4 FAIL.
+AS IT SHOULD BE  DeleteAttemptsUnrecorded: an attempt to remove a version leaves no access record. K7 must fail; K7 FAIL.
+AS IT SHOULD BE  RefusalsUnrecorded: a write that is refused leaves no access record. K8 must fail; K8 FAIL.
+AS IT SHOULD BE  RefusalRecordedAsSuccess: a write that is refused is recorded with status Success. K8 must fail; K8 FAIL.
+AS IT SHOULD BE  FailedReadRecordedOddly: a read that fails is recorded with a status the engine does not know as failed. K9 must fail; K9 FAIL.
+AS IT SHOULD BE  ExtraOperationType: every write of an object leaves a second record, of a type the engine does not classify. K10 must fail; K10 FAIL.
+AS IT SHOULD BE  OneIdentitysReadsUnrecorded: reads of objects by one identity, the hold-out owner, leave no access record. K11 must fail; K11 FAIL.
+AS IT SHOULD BE  MergesRepeatedReads: a read repeated within a second by the same identity is folded into the record of the first. K12 must fail; K12 FAIL. Also fails, beyond what the stand-in fails: K2.
+AS IT SHOULD BE  NamesAnotherIdentity: records name each identity by an internal number, not by the login the adapter gives. F1 must fail; F1 FAIL. Also fails, beyond what the stand-in fails: Q6, T4.
+AS IT SHOULD BE  ClockBehind: the storage system's clock is thirty seconds behind the engine's. F2 must fail; F2 FAIL.
+AS IT SHOULD BE  TimesWithoutOffset: record times carry no UTC offset. F2 must fail; F2 FAIL.
+AS IT SHOULD BE  ObjectReadsStampedLate: records of object reads carry a time two seconds later than the read. F3 must fail; F3 FAIL.
+AS IT SHOULD BE  ReadPathCarriesVersion: the record of an object read gives the path with the version tacked on. F4 must fail; F4 FAIL.
+AS IT SHOULD BE  TableRecordsWithoutStoreName: records of table operations carry no store name. F5 must fail; F5 FAIL. Also fails, beyond what the stand-in fails: T3.
+AS IT SHOULD BE  WriteRecordsWithoutVersion: the record of a write does not name the version written. F6 must fail; F6 FAIL.
+AS IT SHOULD BE  SuccessSpeltOtherwise: a write that was done is recorded with status OK, not Success. F7 must fail; F7 FAIL.
+AS IT SHOULD BE  HandsBackAnotherNumber: the request number handed back for a read is not the one in the access record. F8 must fail; F8 FAIL. Also fails, beyond what the stand-in fails: Q4.
+AS IT SHOULD BE  NumberKeptAsDecimal: the access record keeps the request number as a whole number, not as the hex string handed back. F8 must fail; F8 FAIL. Also fails, beyond what the stand-in fails: F9, Q4.
+AS IT SHOULD BE  HandsBackHalfTheQuery: a table query hands back the number of its first data call only. F9 must fail; F9 FAIL.
+AS IT SHOULD BE  OneTransactionForAll: every table query carries the same transaction value. F9 must fail; F9 FAIL.
+AS IT SHOULD BE  OverwritesInPlace: a second write to a key replaces the version that was there. V1 must fail; V1 FAIL. Also fails, beyond what the stand-in fails: F6, V2, V7.
+AS IT SHOULD BE  CountsOneVersion: the count of versions never goes above one. V2 must fail; V2 FAIL. Also fails, beyond what the stand-in fails: V7.
+AS IT SHOULD BE  DeletesOnRequest: a version can be removed by whoever asks. V3 must fail; V3 FAIL. Also fails, beyond what the stand-in fails: K2.
+AS IT SHOULD BE  SaysNothingOfRetention: the store gives no date until which a version is held. V3 must fail; V3 FAIL.
+AS IT SHOULD BE  LatestOfNothing: a key that was never written is given a newest version all the same. V4 must fail; V4 FAIL.
+AS IT SHOULD BE  ListsOnePage: a listing returns the first ten keys and stops. V5 must fail; V5 FAIL.
+AS IT SHOULD BE  AnyoneWritesAnywhere: no write is refused. V6 must fail; V6 FAIL.
+AS IT SHOULD BE  FailedReadMakesAFolder: a read of a key that was never written makes a folder for it before it fails, as an earlier stand-in did. V7 must fail; V7 FAIL.
+AS IT SHOULD BE  QueryStopsAtThreeRows: a table query returns the first three rows and stops. T1 must fail; T1 FAIL. Also fails, beyond what the stand-in fails: T2.
+AS IT SHOULD BE  CopyFollowsTheTable: a point-in-time copy returns whatever the live table holds now. T2 must fail; T2 FAIL.
+AS IT SHOULD BE  CopyReadAtCopyPath: a query of a point-in-time copy is recorded at the copy's location, not the table's. T3 must fail; T3 FAIL.
+AS IT SHOULD BE  ReturnsARecordTwice: the last record of every answer comes back twice. Q1 must fail; Q1 FAIL.
+AS IT SHOULD BE  CutsShortInSilence: an answer never holds more than LIMIT records, and nothing says so. Q1, Q2 must fail; Q1 FAIL, Q2 FAIL. Also fails, beyond what the stand-in fails: Q4, Q6.
+AS IT SHOULD BE  CutsShortAndSaysSo: an answer never holds more than LIMIT records, and the adapter says so when one was cut short. Q1 must fail and Q2 must pass; Q1 FAIL, Q2 PASS. Also fails, beyond what the stand-in fails: Q4, Q6.
+AS IT SHOULD BE  AnswersDiffer: every second answer leaves out its last record. Q3 must fail; Q3 FAIL. Also fails, beyond what the stand-in fails: F9, Q6.
+AS IT SHOULD BE  TableRecordsArriveLate: records of table operations reach the query LAG seconds after the others. Q4 must fail; Q4 FAIL. Also fails, beyond what the stand-in fails: F9, K5, K6.
+AS IT SHOULD BE  LeavesOutTheLastInstant: the query leaves out a record whose time is exactly the end of the interval. Q5 must fail; Q5 FAIL. Also fails, beyond what the stand-in fails: Q6.
+AS IT SHOULD BE  IdentityQueryMissesTables: asked by identity alone, the query leaves out table operations. Q6 must fail; Q6 FAIL.
+AS IT SHOULD BE  EachSeesOnlyItsOwn: each identity's query returns only that identity's own records. Q7 must fail; Q7 FAIL. Also fails, beyond what the stand-in fails: Q2, Q5, Q6.
+AS IT SHOULD BE  DeleteForgets: an attempt to remove a version, though refused, clears the earlier access records of that object. Q8 must fail; Q8 FAIL.
+AS IT SHOULD BE  HasAForgetMethod: the adapter has a public method the contract does not name. Q9 must fail; Q9 FAIL.
+AS IT SHOULD BE  SettingsCarryTheTime: the recording settings carry the time they were read. S1 must fail; S1 FAIL.
+AS IT SHOULD BE  FailedReadsUnrecorded: a read that fails leaves no access record. K9 must be not tested; K9 NOT TESTED HERE.
+50 stores, 50 as they should be; 43 probes, 43 shown to fail on at least one store

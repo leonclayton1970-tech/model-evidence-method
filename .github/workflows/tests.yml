@@ -17,3 +17,7 @@ jobs:
         run: python tests/run_all.py
       - name: Demonstration, every result as expected
         run: python demo/run_demo.py
+      - name: Adapter probes, the stand-in passes and each broken store fails
+        run: |
+          python adapters/conformance.py
+          python adapters/conformance.py --self-test

@@ -1,0 +1,21 @@
+  segments  developments on file  access records  of them heartbeat  of them reads of the ledger itself       bytes
+  --------  --------------------  --------------  -----------------  ----------------------------------  ----------
+        15                     4           1,580                  0                                 492     524,691
+        30                     7           3,971                  4                               1,952   1,323,661
+        60                    13          11,972                 20                               7,570   3,990,924
+       120                    25          40,904                132                              29,604  13,621,030
+
+  segments  one seal, s  of it in the store's access query  ledger objects it read  one validation, s  of it in the store's access query  ledger objects it read  whole chain verified, s
+  --------  -----------  ---------------------------------  ----------------------  -----------------  ---------------------------------  ----------------------  -----------------------
+        15        0.038                              0.023                      42              0.115                              0.012                      42                    0.003
+        30        0.097                              0.062                      87              0.204                              0.033                      87                    0.007
+        60        0.299                              0.173                     177              0.575                              0.100                     177                    0.014
+       120        1.133                              0.707                     357              3.094                              0.454                     357                    0.030
+
+  cost                          from 15 to 120 segments  segments grew  for each added segment                       it grows
+  ----------------------------  -----------------------  -------------  -------------------------------------------  -----------------------------
+  access records in the ledger  25.9 times               8.0 times      159.4 then 266.7 then 482.2 records          faster than the ledger
+  bytes in the ledger           26.0 times               8.0 times      53,264.7 then 88,908.8 then 160,501.8 bytes  faster than the ledger
+  one seal                      29.7 times               8.0 times      3.9 then 6.7 then 13.9 ms                    faster than the ledger
+  one validation                26.9 times               8.0 times      5.9 then 12.4 then 42.0 ms                   faster than the ledger
+  verifying the whole chain     9.1 times                8.0 times      0.2 then 0.2 then 0.3 ms                     about in step with the ledger

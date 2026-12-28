@@ -248,7 +248,11 @@ def test_earlier_development_is_checked_again_not_taken_at_its_word():       # p
     assert meta["late_rows"] == 1, meta                     # and is sealed beside the next segment
     gone = LocalStore(tempfile.mkdtemp(), login=DEV)        # the live records have since expired
     open_session(s[INV], B, M, "1")
-    out, ok, _ = validate(s[VAL], gone, B, M, "1", try_alter=False)
+    keep, control.LIVE_RETENTION = control.LIVE_RETENTION, control.dt.timedelta(0)      # and the engine knows they have
+    try:
+        out, ok, _ = validate(s[VAL], gone, B, M, "1", try_alter=False)
+    finally:
+        control.LIVE_RETENTION = keep
     assert failed(out, "1 unattributed") and "bureau" in str(out), out
     assert ok["live_comparison"].startswith("not possible"), ok
     dev_cycle(s, "2", validate_it=False)
@@ -271,9 +275,21 @@ def test_no_live_records_is_said_not_passed_over():
     root, s = world()
     dev_cycle(s, "1")
     open_session(s[INV], B, M, "1")
-    out, ok, _ = validate(s[VAL], LocalStore(tempfile.mkdtemp(), login=DEV), B, M, "1", try_alter=False)
+    keep, control.LIVE_RETENTION = control.LIVE_RETENTION, control.dt.timedelta(0)      # the live records have expired
+    try:
+        out, ok, _ = validate(s[VAL], LocalStore(tempfile.mkdtemp(), login=DEV), B, M, "1", try_alter=False)
+    finally:
+        control.LIVE_RETENTION = keep
     assert clean(ok) and any(m == "INFO" and "NOT compared" in t for m, t in out), out
     assert file_outcome(s[VAL], B, M, "1", ok)["live_comparison"].startswith("not possible")
+
+
+def test_an_empty_live_answer_inside_retention_fails():                      # outside review, 28 Dec 2026; probe LR4a
+    root, s = world()
+    dev_cycle(s, "1")
+    open_session(s[INV], B, M, "1")
+    out, ok, _ = validate(s[VAL], LocalStore(tempfile.mkdtemp(), login=DEV), B, M, "1", try_alter=False)
+    assert not ok["ledger"] and failed(out, "ledger matches the live access records both ways (0 live"), out
 
 
 # ------------------------------------------------------------------ N26: every store

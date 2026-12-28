@@ -69,7 +69,8 @@ REVIEWED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "revie
 SESSION_LIMIT = dt.timedelta(minutes=30)
 FAILED_STATUSES = {"AccessDenied", "NoSuchKey", "NoSuchVersion", "NoSuchBucket", "InvalidRange", "Forbidden", "NotFound"}
 EPOCH = "r10"       # the name of the start declaration this version of the code makes
-RULES = 10          # written into the start declaration; an earlier ledger in the chain is read under its own
+RULES = 11          # written into the start declaration; an earlier ledger in the chain is read under its own
+                    # (round eleven, after the outside reviews of 28 Dec 2026, kept the start's name: the name is a label)
 HOLDOUT_USES_ALLOWED = 2                              # developments that may use one hold-out, stated at the start
 STARTS = "inventory/_genesis-"
 HEARTBEAT = f"inventory/_heartbeat-{EPOCH}"          # HEARTBEAT_OBJECTS objects in every controlled store, read in turn
@@ -77,6 +78,7 @@ HEARTBEAT_OBJECTS = 6                                 # repeat reads of one obje
 HEARTBEAT_INTERVAL_S = 1
 HEARTBEAT_ALLOWED_GAP_S = 3
 HEARTBEAT_REQUIRED = True
+START_SLACK_S = 5       # the first start's ledger may begin this long after its declared time, the clocks' allowance
 GENESIS = f"inventory/_genesis-{EPOCH}.json"
 LEDGER = f"access-evidence/ledger-{EPOCH}/"
 DATA_READS = {"GET_OBJECT", "QUERY_DATA", "GET_DATA", "FINISH_DATA"}   # audit_op_type read-data in 5.5.3
@@ -84,7 +86,7 @@ OBJECT_META = {"HEAD_OBJECT", "GET_OBJECT_RETENTION"}                   # return
 META_OPS = {"LIST_SCHEMAS", "LIST_TABLES", "LIST_COLUMNS", "GET_TABLE_STATS", "LIST_OBJECTS", "LIST_OBJECT_VERSIONS",
             "LIST_OBJECTS_V2", "HEAD_BUCKET"} | OBJECT_META
 WRITE_OPS = {"PUT_OBJECT", "DELETE_OBJECT", "INSERT_ROWS", "CREATE_SCHEMA", "CREATE_TABLE"}
-CONTROL = ("inventory/", "access-evidence/", "model-records/", "validation/")
+CONTROL = ("inventory/", "access-evidence/", "model-records/", "model-candidates/", "validation/")
 SETTLE_MARGIN_S = 60
 LISTING_EXEMPT_S = 2                                  # the database client's own root listing before a table query
 LIVE_RETENTION = dt.timedelta(days=7)                 # how long the storage system keeps live access records (test system)
@@ -259,11 +261,30 @@ def genesis(inv, bucket, store_roots, validator, acc=None, reason=None, holdout_
             "live_record_retention_days": LIVE_RETENTION.days,
             "scope": "access on the controlled stores from this point on, and what the chain of earlier start declarations "
                      "named here recorded; nothing before the first of them is examined"}
-    earlier = {e: v for e, v in starts_in_store(inv, bucket).items() if e != EPOCH}
+    everything = starts_in_store(inv, bucket)
+    # Review of round eleven, WV1: a start whose ledger a later start closed is not declared again.
+    closed_by = sorted(e for e, (_, b, _) in everything.items() if (b.get("previous_start") or {}).get("epoch") == EPOCH)
+    if EPOCH in everything and closed_by:
+        raise SystemExit(f"start {EPOCH} is already declared and its ledger was closed when start {closed_by[0]} was declared; it cannot be declared again")
+    earlier = {e: v for e, v in everything.items() if e != EPOCH}
     if earlier:
         if not reason:
             raise SystemExit(f"an earlier start declaration is in the store ({', '.join(sorted(earlier))}); a new one needs a recorded reason")
+        # Tenth review, W6: a development open across a new start belongs to neither ledger and spends its hold-out.
+        keys = inv.list_keys(bucket, "inventory/")
         pe = max(earlier, key=lambda e: Ts(earlier[e][1]["declared_at"]) if earlier[e][1].get("declared_at") else dt.datetime.min.replace(tzinfo=dt.timezone.utc))
+        # An opening made under a start older than the latest is history that start left behind (review of round
+        # eleven, WO1); only one made under the latest start is open across this one.
+        def under(k):
+            try:
+                return jload(inv, bucket, k).get("epoch")
+            except Exception:
+                return None
+        still = sorted(k[len("inventory/"):-len("/opened.json")] for k in keys if k.endswith("/opened.json")
+                       and k.replace("opened.json", "filed.json") not in keys and k.replace("opened.json", "abandoned.json") not in keys
+                       and under(k) == pe)
+        if still:
+            raise SystemExit(f"a development is open ({', '.join(still)}); file or abandon it before a new start declaration")
         end, settled, _ = settle(inv, acc, bucket, epoch=pe)
         meta = seal(inv, acc, bucket, end, settled, epoch=pe)        # the earlier ledger, closed where this one begins
         body.update({"declared_at": meta["end"], "reason": reason,
@@ -298,15 +319,29 @@ def declare_holdout(inv, bucket, model, d):
 def declared_holdouts(store, g, rows, bucket, model):
     """(store, table path) -> declaration, for declarations written once by the inventory in these rows. The
     first declaration of a table stands."""
-    out = {}
+    out, found = {}, []
     for k in sorted(store.list_keys(bucket, f"inventory/{model}/holdouts/")):
         if not k.endswith(".json"):
             continue
         p = puts(rows, g, bucket, k, g["inventory_identity"])
-        if len(p) != 1 or store.version_count(bucket, k) != 1:
-            continue
-        d = jload(store, bucket, k)
+        if g.get("rules", 9) >= 11:
+            # Review of round eleven, DC3v: a declaration written again does not drop out. Its first version stands.
+            if not p:
+                continue
+            try:
+                d = json.loads(store.get_object(bucket, k, norm_version(p[0].get("s3_version_id")))[0])
+                table_path(g, d)
+            except Exception:
+                continue
+            d["_versions"] = store.version_count(bucket, k)
+        else:
+            if len(p) != 1 or store.version_count(bucket, k) != 1:
+                continue
+            d = jload(store, bucket, k)
         d["_declared_at"], d["_key"] = T(p[0]), k
+        found.append(d)
+    # Which of two declarations of one table stands is decided by the time on record, not by the key (tenth review, DC3).
+    for d in sorted(found, key=lambda d: d["_declared_at"]):
         out.setdefault((d["bucket"], table_path(g, d)), d)
     return out
 
@@ -497,6 +532,11 @@ def settle(inv, acc, bucket, margin_s=None, cap_s=240, epoch=None):
 
 def seal(inv, acc, bucket, end, settled, epoch=None):
     g, LEDGER = jload(inv, bucket, gkey(epoch)), lprefix(epoch)
+    # Tenth review, W4: a later start closed this ledger where it began; nothing more is sealed into it.
+    closed_by = sorted(e for e, (_, body, _) in starts_in_store(inv, bucket).items()
+                       if (body.get("previous_start") or {}).get("epoch") == (epoch or EPOCH))
+    if closed_by:
+        raise SystemExit(f"the ledger of start {epoch or EPOCH} was closed when start {closed_by[0]} was declared; nothing more is sealed into it")
     led = ledger(inv, bucket, epoch)
     if led:
         start, prev_sha, seq = Ts(led[-1]["end"]), led[-1]["segment_sha256"], led[-1]["seq"] + 1
@@ -578,6 +618,66 @@ def accept_disposition(val, bucket, model, n):
     return body
 
 
+def inventory_close(inv, bucket, kind, about, reason):
+    """Tenth review, N35: a recorded way, by two functions, to close a state that would otherwise fail every later
+    development for good. The inventory writes exactly what the state is and why work may go on; it counts once
+    the validation function has accepted it by fingerprint and both writes are sealed. The ledger and its
+    findings stay as they are, and every outcome that relies on a closure lists it. Kinds: "start-declared-again"
+    (about: epoch, versions, standing_sha256) and "heartbeat-gap" (about: epoch, store, from, to)."""
+    k = "inventory/_closures/"
+    n = len([x for x in inv.list_keys(bucket, k) if x.endswith(".json")]) + 1
+    body = {"closure": n, "kind": kind, "about": about, "reason": reason, "closed_by": inv.login, "at": now().isoformat(), "epoch": EPOCH}
+    inv.put_object(bucket, f"{k}{n:03d}.json", json.dumps(body, indent=1, sort_keys=True).encode())
+    return body
+
+
+def accept_closure(val, bucket, n):
+    raw = get_latest(val, bucket, f"inventory/_closures/{n:03d}.json")
+    body = {"closure": n, "closure_sha256": sha256(raw), "accepted_by": val.login, "at": now().isoformat()}
+    val.put_object(bucket, f"validation/_closures/{n:03d}.accepted.json", json.dumps(body, indent=1).encode())
+    return body
+
+
+def accepted_closures(store, g, rows, bucket):
+    """Closures written once by the inventory and accepted, by fingerprint, by the validation identity, both on record."""
+    out = []
+    for k in sorted(store.list_keys(bucket, "inventory/_closures/")):
+        if not k.endswith(".json"):
+            continue
+        ak = f"validation/_closures/{k.split('/')[-1][:-5]}.accepted.json"
+        if len(puts(rows, g, bucket, k, g["inventory_identity"])) != 1 or not puts(rows, g, bucket, ak, g["validation_identity"]):
+            continue
+        try:
+            raw = get_latest(store, bucket, k)
+            if jload(store, bucket, ak).get("closure_sha256") == sha256(raw):
+                out.append(json.loads(raw))
+        except Exception:
+            continue
+    return out
+
+
+def known_gaps(store, bucket, epoch=None):
+    """The heartbeat gaps in one sealed ledger, as the validation will report them: (store, from, to)."""
+    g = jload(store, bucket, gkey(epoch))
+    led, rows = sealed_rows(store, bucket, epoch=epoch)
+    return heartbeat_gaps(g, rows, Ts(led[0]["start"]), Ts(led[-1]["end"]))[1] if led else []
+
+
+def live_comparison(store, acc, bucket, led, rows, epoch=None):
+    """One ledger's sealed rows against the live access records, both ways, for as far back as live records are
+    kept, and field by field for the records found on both sides (outside review, 28 Dec 2026)."""
+    t0, t1 = Ts(led[0]["start"]), Ts(led[-1]["end"])
+    live, trunc, _ = ledger_rows(store, acc, bucket, t0, t1, epoch)
+    live = [r for r in live if t0 < T(r) <= t1]
+    sealed, lv = dict(keyed(rows)), dict(keyed(live))
+    horizon = max(t0, now() - LIVE_RETENTION + dt.timedelta(hours=1))      # an hour's margin at the edge of retention
+    miss = [r for k, r in lv.items() if k not in sealed]
+    gone = [r for k, r in sealed.items() if k not in lv and T(r) > horizon]
+    fields = ("status", "s3_version_id", "protocol", "transaction_id", "s3_bucket_name")
+    differ = [k for k in sealed if k in lv and any(str(sealed[k].get(f)) != str(lv[k].get(f)) for f in fields)]
+    return live, miss, gone, differ, trunc, horizon, t0
+
+
 # ---------------------------------------------------------------- validation
 
 def sealed_rows(store, bucket, upto=None, epoch=None):
@@ -602,8 +702,24 @@ def filed_developments(store, bucket, model, epoch=None, until=None):
                 continue                                  # opened under another start declaration
             o = jload(store, bucket, k.replace("filed.json", "opened.json"))
             raw = store.get_object(bucket, f["record_key"], f["record_version"])[0]
-            rec = json.loads(raw)
-            rec.setdefault("data_used_in_development", [])
+            if g.get("rules", 9) >= 11:
+                # Review of round eleven, WM1: a record that cannot be read names nothing. Its own validation fails;
+                # the validations after it go on, with its reads left to be explained.
+                try:
+                    rec = json.loads(raw)
+                    items = rec.setdefault("data_used_in_development", [])
+                    good = isinstance(items, list) and all(
+                        isinstance(d, dict) and isinstance(d.get("bucket"), str) and (
+                            (d.get("kind") == "object" and isinstance(d.get("key"), str) and "version_id" in d) or
+                            (d.get("kind") == "table" and isinstance(d.get("schema"), str) and isinstance(d.get("table"), str)))
+                        for d in items)
+                except Exception:
+                    good = False
+                if not good:
+                    rec = {"data_used_in_development": [], "_malformed": True}
+            else:
+                rec = json.loads(raw)
+                rec.setdefault("data_used_in_development", [])
             rec["_sha256"] = sha256(raw)
             devs[f["version"]] = (o, f, rec)
     return devs
@@ -676,19 +792,22 @@ def accepted_dispositions(store, g, rows, bucket, model):
 class Ledger:
     """Everything a validation reads from the inventory and the sealed ledger, loaded once."""
 
-    def __init__(self, store, bucket, model, led=None, rows=None, epoch=None, until=None):
+    def __init__(self, store, bucket, model, led=None, rows=None, epoch=None, until=None, segments=None):
         self.store, self.bucket, self.model = store, bucket, model
         self.epoch = epoch or EPOCH
         self.g = jload(store, bucket, gkey(epoch))
         self.rules = self.g.get("rules", 9)
         if rows is None:
-            led, rows = sealed_rows(store, bucket, epoch=epoch)
+            led, rows = sealed_rows(store, bucket, upto=segments, epoch=epoch)
         self.led, self.rows = led, sorted(rows, key=T)
         # The chain of start declarations (ninth review, N33): the earlier ledger is read as well.
         self.prior, self.prior_error, ps = None, None, self.g.get("previous_start")
         if ps:
             try:
-                self.prior = Ledger(store, bucket, model, epoch=ps["epoch"], until=Ts(self.g["declared_at"]))
+                # Round eleven: the earlier ledger is read as far as this start closed it. A segment sealed into
+                # it afterwards (tenth review, W4) covers a period this start's own ledger holds, and is left out.
+                self.prior = Ledger(store, bucket, model, epoch=ps["epoch"], until=Ts(self.g["declared_at"]),
+                                    segments=ps.get("ledger_segments") if self.rules >= 11 else None)
             except Exception as e:
                 self.prior_error = f"{type(e).__name__}: {e}"
         self.chain = [self] + (self.prior.chain if self.prior else [])
@@ -712,6 +831,32 @@ class Ledger:
         for x in self.chain[1:]:
             x.declared, x.owner = self.declared, self.owner
         self._history, self._out = {}, None
+        self.set_groups()
+
+    def set_groups(self, pairs=()):
+        """Hold-outs that are one set of rows under several names (tenth review, N36): declarations with the same
+        fingerprint, and every pair the validation found to share rows. Uses, stray reads and the rule on
+        dispositions apply to the group, not to the name."""
+        parent = {k: k for k in self.declared}
+
+        def find(k):
+            while parent[k] != k:
+                k = parent[k]
+            return k
+
+        if self.rules >= 11:
+            by = {}
+            for k, d in self.declared.items():
+                by.setdefault(d.get("digest"), []).append(k)
+            for a, b in [(ks[0], k) for ks in by.values() for k in ks[1:]] + [p for p in pairs if p[0] in parent and p[1] in parent]:
+                parent[find(a)] = find(b)
+        comp = {}
+        for k in parent:
+            comp.setdefault(find(k), set()).add(k)
+        self.group = {k: frozenset(comp[find(k)]) for k in parent}
+        self._history, self._core, self._out = {}, {}, None
+        for x in self.chain[1:]:
+            x.group = self.group
 
     # -- outcomes ---------------------------------------------------------------------------------------
     def outcome_ok(self, v):
@@ -773,7 +918,10 @@ class Ledger:
             return "hold-out provisioning"                # the owner checking what it wrote, before handing it over
         if who == g["validation_identity"]:
             for v, s0, s1, closed in self.sessions:
-                if closed is not None and s0 <= t <= s1 and v in self.devs and touches_named_data(g, self.devs[v][2], r):
+                if closed is not None and s0 <= t <= s1 and v in self.devs and (
+                        touches_named_data(g, self.devs[v][2], r)
+                        # round eleven: the validation compares every declared hold-out with the one under test
+                        or (self.rules >= 11 and (r.get("s3_bucket_name"), str(r.get("path"))) in self.declared)):
                     return f"validation session for {v}"
             return None
         for v, (o, f, rec) in self.devs.items():
@@ -799,11 +947,28 @@ class Ledger:
         if self.rules >= 10:
             if r.get("login_name") == self.g["validation_identity"]:
                 return None
-            if key in self.declared and (hold is None or key in hold):
+            if key in self.declared and (hold is None or key in hold) and not (self.rules >= 11 and self.failed_use(r)):
                 return None
         elif key in self.holdouts and self.named_by_filed(r) is None:
             return None
         return n
+
+    def failed_use(self, r):
+        """Round eleven (tenth review, N35): r is the named hold-out query of a filed development that did not
+        validate clean. The two functions may dispose it, and it then counts as one use of the hold-out."""
+        for X in self.chain:
+            v = X.named_by_filed(r)
+            if v is not None:
+                return (X.epoch, v) if X.may_count_as_failed_use(v) else None
+        return None
+
+    def may_count_as_failed_use(self, v):
+        """Review of round eleven, FU1 and RT1b: only a development made under these rules, whose record names one
+        hold-out, and which the validation function has validated and filed an outcome for."""
+        if self.rules < 11 or v not in self.devs:
+            return False
+        kinds = [d["kind"] for d in self.devs[v][2]["data_used_in_development"]]
+        return kinds.count("table") == 1 and any(u == v and e is not None for u, s0, s1, e in self.sessions)
 
     def outstanding(self):
         """What this ledger leaves unexplained, for the start declaration after it: its own unattributed data
@@ -822,13 +987,14 @@ class Ledger:
         if memo in self._history:
             return self._history[memo]
         users, stray, writes = [], [], []
+        grp = getattr(self, "group", {}).get(key, frozenset([key]))
         for L in reversed(self.chain):
             val = L.validated(provisional if L is self else ())
             for u in sorted(val, key=lambda u: L.devs[u][1]["filed_at"]):
-                if any(d["kind"] == "table" and (d["bucket"], table_path(L.g, d)) == key for d in L.devs[u][2]["data_used_in_development"]):
+                if any(d["kind"] == "table" and (d["bucket"], table_path(L.g, d)) in grp for d in L.devs[u][2]["data_used_in_development"]):
                     users.append((L.epoch, u, Ts(L.devs[u][1]["filed_at"])))
             for r in L.rows:
-                if (r.get("s3_bucket_name"), str(r.get("path"))) != key:
+                if (r.get("s3_bucket_name"), str(r.get("path"))) not in grp:
                     continue
                 if is_read(r):
                     a = L.attribute(r, val)
@@ -836,6 +1002,21 @@ class Ledger:
                         stray.append((r, a, L.epoch))
                 elif r["rpc_type"] not in META_OPS and r["rpc_type"] not in DATA_READS and r.get("status") not in FAILED_STATUSES:
                     writes.append(r)
+        if self.rules >= 11:
+            # A failed development's hold-out query, named in its record, made in one transaction and disposed in
+            # full by the two functions, is one use of the hold-out and no longer spends it.
+            by = {}
+            for r, a, e in stray:
+                if a and a.startswith("NOT VALIDATED "):
+                    by.setdefault((e, a.split(" ", 2)[2]), []).append(r)
+            for (e, u), rs in by.items():
+                X = next(x for x in self.chain if x.epoch == e)
+                if (X.may_count_as_failed_use(u) and all(any(rowkey(r) in y.disposed for y in self.chain) for r in rs)
+                        and len({str(r.get("transaction_id")) for r in rs}) == 1):
+                    users.append((e, f"{u}, failed, its hold-out query disposed", Ts(X.devs[u][1]["filed_at"])))
+                    out = {id(r) for r in rs}
+                    stray = [x for x in stray if id(x[0]) not in out]
+            users.sort(key=lambda x: x[2])
         self._history[memo] = (users, stray, writes)
         return self._history[memo]
 
@@ -915,6 +1096,27 @@ class Ledger:
         n(not seen, f"hold-out not read in any abandoned development, by any developer ({len(self.abandoned)} abandoned so far)"
           + "".join(f"\n        hold-out read in abandoned development {u} at {r['time']}" for u, r in seen[:5]))
         hold_keys = {(h["bucket"], table_path(g, h)) for h in hold}
+        if self.rules >= 11:
+            hold_keys = set().union(*[self.group.get(k, frozenset([k])) for k in hold_keys]) if hold_keys else hold_keys
+            # Outside review, 28 Dec 2026: the ledger showed the order of reads, not when the model was finished.
+            cand = entry.get("candidate_filed") or {}
+            # Review of round eleven, WC1 and CN1: the candidate is read only where the engine files it, among the
+            # control records, and it must have been written once.
+            place = cand.get("bucket") == self.bucket and cand.get("key") == f"model-candidates/{self.model}/{v}.json"
+            try:
+                if not place:
+                    raise KeyError("candidate not among the control records")
+                raw = self.store.get_object(cand["bucket"], cand["key"], cand["version_id"])[0]
+                same = (sha256(raw) == cand["sha256"] and json.loads(raw).get("parameter_estimates") == entry.get("parameter_estimates")
+                        and self.store.version_count(cand["bucket"], cand["key"]) == 1)
+                cp = [r for r in puts(rows, g, cand["bucket"], cand["key"], dev_id)
+                      if norm_version(r.get("s3_version_id")) == norm_version(cand["version_id"])]
+            except Exception:
+                same, cp = False, []
+            hq = [T(r) for r in rows if r["login_name"] == dev_id and w[0] <= T(r) <= w[1] and is_read(r) and any(is_table(g, r, h) for h in hold)]
+            n(same and len(cp) == 1 and w[0] <= T(cp[0]) <= w[1] and (not hq or T(cp[0]) < min(hq)),
+              "the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried"
+              + ("" if cand else " (the record names no candidate)") + ("" if place or not cand else " (the candidate is filed somewhere else and was not read)"))
         if self.rules >= 10:
             # The hold-out is one the inventory declared, by its declared copy (ninth review, N27).
             h = hold[0] if len(hold) == 1 else {}
@@ -927,6 +1129,19 @@ class Ledger:
             if decl:
                 users, stray, writes = self.holdout_history(key, {v})
                 owner = self.owner
+                writes = [r for r in writes if (r.get("s3_bucket_name"), str(r.get("path"))) == key]      # this table's own
+                if self.rules >= 11:
+                    also = sorted(f"{self.declared[k].get('schema')}.{self.declared[k].get('table')}" for k in self.group.get(key, ()) if k != key)
+                    if also:
+                        note(None, f"the same rows, or some of them, are also declared as {', '.join(also)}; uses and stray reads are counted for all of them together", "info")
+                    # Tenth review, N37 and N27: when the hold-out was declared, who its owner is, and its creation.
+                    n(decl["_declared_at"] < w[0], f"hold-out declared before this development was opened (declared {decl['_declared_at']:%H:%M:%S}, opened {w[0]:%H:%M:%S})")
+                    dev_ids = sorted({d for X in self.chain for (d, _, _, _) in X.windows.values()})
+                    n(bool(owner) and owner not in dev_ids and owner not in self.control_ids,
+                      f"the hold-out owner ({owner}) is not an identity any development was opened for, nor the inventory or the validation identity")
+                    n(bool(writes) and writes[0]["rpc_type"] == "CREATE_TABLE" and writes[0]["login_name"] == owner,
+                      "the hold-out table's creation is on record as its first write, by the owner"
+                      + (f" (first write on record: {writes[0]['rpc_type']} by {writes[0]['login_name']})" if writes else ""))
                 wrong = [r for r in writes if r["login_name"] != owner or T(r) >= decl["_declared_at"]]
                 n(bool(writes) and bool(owner) and not wrong, f"hold-out table written on record only by the hold-out owner ({owner}) and only before its declaration "
                   f"({len(writes)} writes on record" + (f", the first at {writes[0]['time'][:19]}" if writes else ": its creation is not on record in the chain of ledgers")
@@ -1037,10 +1252,19 @@ class Ledger:
         return state["ok"]
 
 
-def chain_breaks(store, bucket, led, epoch=None):
+def chain_breaks(store, bucket, led, epoch=None, times=False):
     prev, prev_end, broken, LEDGER = "genesis", None, [], lprefix(epoch)
     for m in led:
         body = get_latest(store, bucket, f"{LEDGER}{m['seq']:06d}.jsonl")
+        if times:                                         # tenth review, N33: a row belongs to its segment's interval
+            try:
+                inside = all(Ts(m["start"]) < T(json.loads(l)) <= Ts(m["end"]) for l in body.decode().splitlines() if l.strip())
+            except Exception:
+                inside = False
+            if not inside:
+                broken.append(m["seq"])
+                prev, prev_end = m["segment_sha256"], m["end"]
+                continue
         mm = {k: v for k, v in m.items() if k != "segment_sha256"}
         ok = (sha256(body) == m["rows_sha256"] and m["previous_segment_sha256"] == prev
               and sha256(json.dumps(mm, sort_keys=True).encode()) == m["segment_sha256"]
@@ -1048,8 +1272,15 @@ def chain_breaks(store, bucket, led, epoch=None):
               and store.version_count(bucket, f"{LEDGER}{m['seq']:06d}.jsonl") == 1
               and store.version_count(bucket, f"{LEDGER}{m['seq']:06d}.meta.json") == 1)
         if ok and m.get("late_rows"):
-            ok = (sha256(get_latest(store, bucket, f"{LEDGER}{m['seq']:06d}.late.jsonl")) == m["late_rows_sha256"]
+            lbody = get_latest(store, bucket, f"{LEDGER}{m['seq']:06d}.late.jsonl")
+            ok = (sha256(lbody) == m["late_rows_sha256"]
                   and store.version_count(bucket, f"{LEDGER}{m['seq']:06d}.late.jsonl") == 1)
+            if ok and times:
+                # Review of round eleven, LT1b: a late row belongs to the ledger's own period before this segment.
+                try:
+                    ok = all(Ts(led[0]["start"]) < T(json.loads(l)) <= Ts(m["start"]) for l in lbody.decode().splitlines() if l.strip())
+                except Exception:
+                    ok = False
         if not ok:
             broken.append(m["seq"])
         prev, prev_end = m["segment_sha256"], m["end"]
@@ -1057,7 +1288,22 @@ def chain_breaks(store, bucket, led, epoch=None):
 
 
 def validate(store, acc, bucket, model, version, try_alter=True, export_dir=None):
+    """Round eleven (tenth review, N35): a validation does not stop. Whatever goes wrong while it runs, a malformed
+    record included, becomes a failed line and a failing outcome that can be filed, so the session closes and
+    the reads the validation made are accounted for."""
     out, part = [], {"replicated": True, "complete": True, "ledger": True}
+    try:
+        return _validate(store, acc, bucket, model, version, try_alter, export_dir, out, part)
+    except Exception as e:
+        for p in ("replicated", "complete", "ledger"):
+            part[p] = False
+        out.append(("FAIL", f"the validation could not be carried through ({type(e).__name__}: {str(e)[:200]}); every part is failed and this outcome stands in place of none"))
+        part["_output"] = "".join(f"{m}  {t}\n" for m, t in out)
+        part.setdefault("ledger_head_sha256", None)
+        return out, part, {}
+
+
+def _validate(store, acc, bucket, model, version, try_alter, export_dir, out, part):
 
     def note(ok, text, p="complete"):
         if p == "info" or ok is None:
@@ -1068,16 +1314,71 @@ def validate(store, acc, bucket, model, version, try_alter=True, export_dir=None
 
     info = lambda text: out.append(("INFO", text))
     g = jload(store, bucket, GENESIS)
-    for k in [GENESIS, f"inventory/{model}/{version}/opened.json", f"inventory/{model}/{version}/filed.json"]:
-        c = store.version_count(bucket, k)
-        note(c == 1, f"{k}: {c} version(s), one expected", "ledger")
     L = Ledger(store, bucket, model)
     led, rows = L.led, L.rows
+    starts = starts_in_store(store, bucket)
+    # Closures of known states, written by the inventory and accepted by the validation function (N35).
+    closures, relied = (accepted_closures(store, g, [r for X in L.chain for r in X.rows], bucket) if L.rules >= 11 else []), set()
+
+    def closed(kind, **about):
+        for c in closures:
+            if c.get("kind") == kind and c.get("about") == about:
+                relied.add(c["closure"])
+                return c["closure"]
+        return None
+
+    def one_version_of_start(e):
+        c = store.version_count(bucket, starts[e][0])
+        n, why = None, ", one expected"
+        for cl in (closures if c != 1 else []):
+            ab = cl.get("about") or {}
+            if cl.get("kind") != "start-declared-again" or ab.get("epoch") != e or ab.get("versions") != c or ab.get("standing_sha256") != starts[e][2]:
+                continue
+            # Review of round eleven, SC1: the closure names every version, and they may differ only in their time.
+            ids = [str(x) for x in ab.get("version_ids") or []]
+            try:
+                bodies = [json.loads(store.get_object(bucket, starts[e][0], x)[0]) for x in ids]
+                alike = len(set(ids)) == c and all({k: v for k, v in b.items() if k != "declared_at"} ==
+                                                   {k: v for k, v in starts[e][1].items() if k != "declared_at"} for b in bodies)
+            except Exception:
+                alike = False
+            if alike:
+                n = cl["closure"]
+                relied.add(n)
+                break
+            why = f"; closure {cl['closure']:03d} names it, but the versions differ in more than their time, or are not all named"
+        note(c == 1 or n is not None, f"start declaration {e} has one version" if c == 1 else
+             f"start declaration {e} has {c} versions" + (f"; they differ only in their time and the one that stands is named in closure {n:03d}, accepted by the validation function" if n else why), "ledger")
+
+    def begins_where_declared(X):
+        """Review of round eleven, HO1 and TR1: a ledger begins where its start declaration says, so that no time
+        lies between the two. A start that follows another begins at the instant the earlier ledger was sealed
+        to; the first start's ledger begins at the write of the declaration itself."""
+        s0, d = Ts(X.led[0]["start"]), Ts(X.g["declared_at"])
+        if X.g.get("previous_start"):
+            return s0 == d
+        if s0 > d + dt.timedelta(seconds=START_SLACK_S):
+            return False
+        try:
+            recs = acc.access_records(X.g["inventory_identity"], s0 - dt.timedelta(seconds=1), d + dt.timedelta(seconds=START_SLACK_S))
+            gp = puts(recs, X.g, bucket, gkey(X.epoch), X.g["inventory_identity"])
+        except Exception:
+            gp = []
+        return not gp or any(T(r) == s0 for r in gp)
+
+    one_version_of_start(EPOCH)
+    if L.rules >= 11:
+        for X in L.chain:
+            if X.rules >= 10 and X.led:
+                note(begins_where_declared(X), f"the ledger of start {X.epoch} begins where its start declaration says "
+                     f"({X.led[0]['start'][:19]}); no time lies between the declaration and the first segment", "ledger")
+    for k in [f"inventory/{model}/{version}/opened.json", f"inventory/{model}/{version}/filed.json"]:
+        c = store.version_count(bucket, k)
+        note(c == 1, f"{k}: {c} version(s), one expected", "ledger")
     opened, filed, entry = L.devs[version]
 
     # The chain of start declarations (ninth review, N33). Every link made under these rules must name the
     # start before it, begin where that start's ledger was sealed, carry a reason and be accepted by validation.
-    starts = starts_in_store(store, bucket)
     when = lambda e: Ts(starts[e][1]["declared_at"]) if starts[e][1].get("declared_at") else dt.datetime.min.replace(tzinfo=dt.timezone.utc)
     note(g.get("rules") == RULES, f"start declaration made under the rules this validation applies (round {RULES})", "ledger")
     for X in L.chain:
@@ -1088,7 +1389,8 @@ def validate(store, acc, bucket, model, version, try_alter=True, export_dir=None
             later = [e for e in starts if e != X.epoch and when(e) > when(X.epoch)]
             note(not later, f"no start declaration in the store is later than the one this validation runs under ({EPOCH})"
                  + (f"; later: {', '.join(later)}" if later else ""), "ledger")
-        note(store.version_count(bucket, starts[X.epoch][0]) == 1, f"start declaration {X.epoch} has one version", "ledger")
+        if X is not L:
+            one_version_of_start(X.epoch)
         if not others:
             continue
         ps, latest = X.g.get("previous_start") or {}, others[-1]
@@ -1098,27 +1400,51 @@ def validate(store, acc, bucket, model, version, try_alter=True, export_dir=None
         if X.prior is None:
             note(False, f"the ledger of the start before {X.epoch} could not be read" + (f" ({X.prior_error})" if X.prior_error else ""), "ledger")
             continue
-        pb, phead, pend = chain_breaks(store, bucket, X.prior.led, epoch=X.prior.epoch)
+        pb, phead, pend = chain_breaks(store, bucket, X.prior.led, epoch=X.prior.epoch, times=L.rules >= 11)
+        after = len(ledger(store, bucket, X.prior.epoch)) - len(X.prior.led)
         note(bool(X.prior.led) and not pb and phead == ps.get("ledger_head_sha256") and pend == X.g["declared_at"],
              f"the ledger before it ({X.prior.epoch}, {len(X.prior.led)} segments, {len(X.prior.rows)} access records) is chained without gaps, "
              f"has the head this start names and was sealed through to the moment this start begins ({str(pend)[:19]})"
-             + (f"; broken segments {pb}" if pb else ""), "ledger")
+             + (f"; broken segments {pb}" if pb else "")
+             + (f"; {after} segment(s) sealed into it after it was closed are left out, the period they cover being in the ledger of {X.epoch}" if after > 0 else ""), "ledger")
         ak = f"validation/_starts/{X.epoch}.accepted.json"
         ap = puts(X.rows, X.g, bucket, ak, X.g["validation_identity"])
         try:
-            acc_ok = len(ap) == 1 and jload(store, bucket, ak).get("start_sha256") == starts[X.epoch][2]
+            # round eleven: an acceptance written again is still an acceptance, if its last version names this start
+            acc_ok = (len(ap) >= 1 if L.rules >= 11 else len(ap) == 1) and jload(store, bucket, ak).get("start_sha256") == starts[X.epoch][2]
         except Exception:
             acc_ok = False
-        note(acc_ok, f"start declaration {X.epoch} accepted by the validation function, by fingerprint", "ledger")
+        note(acc_ok, f"start declaration {X.epoch} accepted by the validation function, by fingerprint"
+             + (f" ({len(ap)} times on record)" if len(ap) > 1 else ""), "ledger")
+        if L.rules >= 11:
+            # Tenth review, N33: the earlier ledger against the live access records for as long as they are kept,
+            # and the hold-out's owner and limit on uses the same from start to start.
+            if X.prior.led:
+                live, miss, gone, differ, trunc, horizon, t0 = live_comparison(store, acc, bucket, X.prior.led, X.prior.rows, X.prior.epoch)
+                if live or gone:
+                    note(not miss and not gone and not differ and not trunc,
+                         f"the ledger before it ({X.prior.epoch}) matches the live access records both ways ({len(live)} live; {len(miss)} live records "
+                         f"missing from it, {len(gone)} of its records missing from the live records, {len(differ)} that differ in a field)", "ledger")
+            if X.prior.rules >= 10 and X.prior.g.get("holdout_owner_identity"):       # whatever rules X says it was made under (RL1b)
+                same = all(X.g.get(f) == X.prior.g.get(f) for f in ("holdout_owner_identity", "holdout_uses_allowed"))
+                note(same, f"start declaration {X.epoch} keeps the hold-out owner and the limit on uses of the start before it"
+                     + ("" if same else f" (owner {X.prior.g.get('holdout_owner_identity')} then {X.g.get('holdout_owner_identity')}; "
+                        f"limit {X.prior.g.get('holdout_uses_allowed')} then {X.g.get('holdout_uses_allowed')})"), "ledger")
     chained = [X.epoch for X in L.chain[1:]]
     outside = sorted(e for e in starts if e not in chained and e != EPOCH)
     part["start_declarations"] = {"this": EPOCH, "reason": g.get("reason"), "chained_before_it": chained, "older_outside_the_chain": outside}
+    if L.rules >= 11:
+        # Tenth review, CH1: a start made under rules ten or later cannot be left outside the chain, and a start
+        # outside it cannot have been written twice (once to exist, once to say it is old).
+        loose = sorted(e for e in outside if starts[e][1].get("rules", 9) >= 10 or store.version_count(bucket, starts[e][0]) != 1)
+        note(not loose, f"every start declaration made under rules ten or later is in the chain, and each older one outside it has one version"
+             + (f"; not so: {', '.join(loose)}" if loose else ""), "ledger")
     info(f"start declarations in the store: this one ({EPOCH}), {len(chained)} before it in the chain"
          + (f" ({', '.join(chained)})" if chained else "") + f", {len(outside)} older and outside the chain"
          + (f" ({', '.join(outside)}); nothing they cover is examined, and no hold-out older than the chain is accepted" if outside else ""))
 
     # Ledger chain.
-    broken, head, prev_end = chain_breaks(store, bucket, led)
+    broken, head, prev_end = chain_breaks(store, bucket, led, times=L.rules >= 11)
     want = sha256(json.dumps(g["audit_settings"], sort_keys=True, default=str).encode())
     changed = [m["seq"] for m in led if m.get("audit_settings_sha256") != want]
     note(not changed, "audit configuration unchanged at every seal since genesis"
@@ -1128,27 +1454,30 @@ def validate(store, acc, bucket, model, version, try_alter=True, export_dir=None
          f"({g['declared_at'][:19]}) to {(prev_end or '-')[:19]}, {len(rows)} access records"
          + (f", {late} of them sealed late" if late else "") + (f"; broken segments {broken}" if broken else ""), "ledger")
     beats, gaps = heartbeat_gaps(g, rows, Ts(led[0]["start"]), Ts(prev_end))
+    gap_closed = lambda e, b, x, y: closed("heartbeat-gap", epoch=e, store=b, **{"from": x.isoformat(), "to": y.isoformat()})
     if HEARTBEAT_REQUIRED:
         hb = g.get("heartbeat", {})
+        known = [(b, x, y, gap_closed(EPOCH, b, x, y)) for b, x, y in gaps]
+        gaps = [(b, x, y) for b, x, y, c in known if c is None]
         note(not gaps, f"access records written without interruption on every controlled store: {beats} heartbeats, no gap over "
              f"{hb.get('allowed_gap_s', HEARTBEAT_ALLOWED_GAP_S)} s from genesis to the end of the ledger"
-             + "".join(f"\n        gap on {b} {x:%H:%M:%S} to {y:%H:%M:%S}" for b, x, y in gaps[:5]), "ledger")
+             + (f", but for {len(known) - len(gaps)} known gap(s) closed on record" if len(known) > len(gaps) else "")
+             + "".join(f"\n        gap on {b} {x:%H:%M:%S} to {y:%H:%M:%S}" for b, x, y in gaps[:5])
+             + "".join(f"\n        known gap on {b} {x:%H:%M:%S} to {y:%H:%M:%S}, closure {c:03d}: what was read in it is not on record" for b, x, y, c in known if c), "ledger")
     # The ledger against the live access records, both ways, for as far back as live records are kept.
-    t0, t1 = Ts(led[0]["start"]), Ts(prev_end)
-    live, trunc, _ = ledger_rows(store, acc, bucket, t0, t1)
-    live = [r for r in live if t0 < T(r) <= t1]
-    sealed_k, live_k = {k for k, _ in keyed(rows)}, {k for k, _ in keyed(live)}
-    miss = [r for k, r in keyed(live) if k not in sealed_k]
-    horizon = max(t0, now() - LIVE_RETENTION + dt.timedelta(hours=1))      # an hour's margin at the edge of retention
-    gone = [r for k, r in keyed(rows) if k not in live_k and T(r) > horizon]
-    if not live:
+    live, miss, gone, differ, trunc, horizon, t0 = live_comparison(store, acc, bucket, led, rows)
+    if L.rules < 11:
+        differ = []
+    # Outside review, 28 Dec 2026: an empty answer for a period the live records should still hold is a failure.
+    if not live and not (L.rules >= 11 and gone):
         part["live_comparison"] = "not possible: no live access records remain for the ledger's period"
         info("ledger NOT compared with the live access records: none remain for its period, so this validation rests on the sealed ledger alone")
         note(not trunc, "access-record query came back whole", "ledger")
     else:
         part["live_comparison"] = "whole period" if horizon == t0 else f"from {horizon.isoformat()} only; earlier live records have expired"
-        note(not miss and not gone and not trunc, f"ledger matches the live access records both ways ({len(live)} live; "
-             f"{len(miss)} live records missing from the seal, {len(gone)} sealed records missing from the live records; {part['live_comparison']})", "ledger")
+        note(not miss and not gone and not differ and not trunc, f"ledger matches the live access records both ways ({len(live)} live; "
+             f"{len(miss)} live records missing from the seal, {len(gone)} sealed records missing from the live records"
+             + (f", {len(differ)} that differ in status, version, protocol, transaction or store" if L.rules >= 11 else "") + f"; {part['live_comparison']})", "ledger")
 
     # Data unchanged; estimation replicated with the validator's own reviewed implementation.
     c = entry.get("code_filed")
@@ -1190,6 +1519,11 @@ def validate(store, acc, bucket, model, version, try_alter=True, export_dir=None
         note(set(coef) == set(filed_est), "record states every parameter the method estimates", "replicated")
         # Outside review, 28 Dec 2026: a filed value that is not a finite number was passed over by the comparison.
         number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+        if L.rules >= 11:
+            fit = dict(getattr(reviewed, "LAST_FIT", {}))
+            note(number(fit.get("last_step")) and fit["last_step"] <= 1e-8,
+                 f"the fit converged: the last of {fit.get('iterations')} steps moved no parameter by more than 1e-8 on the standardised scale "
+                 f"(largest {fit.get('last_step'):.1e})" if number(fit.get("last_step")) else "the fit did not report how it ended", "replicated")
         odd = sorted(k for k, v in filed_est.items() if not number(v)) + sorted(f"{k} (re-estimated)" for k, v in coef.items() if not number(v))
         note(not odd, "every filed and every re-estimated parameter is a finite number" + (f" (not so: {', '.join(odd)})" if odd else ""), "replicated")
         worst = float("inf") if odd else max([abs(coef[k] - v) for k, v in filed_est.items() if k in coef] or [float("inf")])
@@ -1216,6 +1550,29 @@ def validate(store, acc, bucket, model, version, try_alter=True, export_dir=None
         else:
             note(False, "independence of the hold-out not tested: the reviewed implementation names no key column present in both samples", "replicated")
     hold = [d for d in entry["data_used_in_development"] if d["kind"] == "table"]
+    if L.rules >= 11 and L.declared:
+        # Tenth review, N36: a hold-out is its rows, not its name. The validation reads every declared hold-out's
+        # copy and joins those that share a row, the key column aside (the same applicants seen at another time
+        # are other rows); uses and stray reads count for the group.
+        key_col = getattr(reviewed, "KEY", None) if reviewed is not None else None
+        seen, unread, pairs = {}, [], []
+        for k, d in sorted(L.declared.items()):
+            try:
+                t, _ = store.read_table(d["bucket"], d["schema"], d["table"], snapshot=d.get("snapshot"))
+                # by the columns the model uses, in the model's order, so that a column added or moved changes nothing (HSc)
+                want = list(getattr(reviewed, "FEATURES", [])) + [getattr(reviewed, "TARGET", None)] if reviewed is not None else []
+                cols = [c for c in want if c in t.column_names] if want and all(c in t.column_names for c in want) else sorted(c for c in t.column_names if c != key_col)
+                seen[k] = (set(zip(*[t[c].to_pylist() for c in cols])), table_digest(t) == d.get("digest") and t.num_rows == d.get("rows"))
+            except Exception as e:
+                unread.append(f"{d.get('schema')}.{d.get('table')} ({type(e).__name__})")
+        ks = sorted(seen)
+        pairs = [(a, b) for i, a in enumerate(ks) for b in ks[i + 1:] if seen[a][0] & seen[b][0]]
+        L.set_groups(pairs)
+        changed = sorted(f"{L.declared[k].get('schema')}.{L.declared[k].get('table')}" for k in ks if not seen[k][1])
+        note(not unread, f"every declared hold-out of the model could be read and compared with the others ({len(ks)} read, {len(pairs)} pair(s) share rows)"
+             + (f"; not read: {', '.join(unread)}" if unread else ""))
+        if changed:
+            info(f"declared hold-outs whose copy no longer has its declared fingerprint: {', '.join(changed)}")
     earlier = sorted(u for u, (o2, f2, rec2) in L.devs.items() if u != version and Ts(f2["filed_at"]) < Ts(filed["filed_at"])
                      and any(d["kind"] == "table" and any(table_path(g, d) == table_path(g, h) and d["bucket"] == h["bucket"] for h in hold)
                              for d in rec2["data_used_in_development"]))
@@ -1230,7 +1587,8 @@ def validate(store, acc, bucket, model, version, try_alter=True, export_dir=None
             born, cut = T(writes[0]), []
             for X in L.chain[1:]:
                 if X.led:
-                    cut += [(X.epoch, b, x, y) for b, x, y in heartbeat_gaps(X.g, X.rows, Ts(X.led[0]["start"]), Ts(X.led[-1]["end"]))[1] if y > born]
+                    cut += [(X.epoch, b, x, y) for b, x, y in heartbeat_gaps(X.g, X.rows, Ts(X.led[0]["start"]), Ts(X.led[-1]["end"]))[1]
+                            if y > born and gap_closed(X.epoch, b, x, y) is None]
             note(not cut, f"access records written without interruption under the earlier start declarations since the hold-out was written "
                  f"({born:%Y-%m-%d %H:%M:%S}); {len(cut)} gaps"
                  + "".join(f"\n        gap under {e} on {b} {x:%H:%M:%S} to {y:%H:%M:%S}" for e, b, x, y in cut[:5]), "ledger")
@@ -1277,6 +1635,32 @@ def validate(store, acc, bucket, model, version, try_alter=True, export_dir=None
             info("removal not attempted: the retention lock on the development data has ended")
     part["ledger_audit_unattributed"] = len(audit_bad)
     part["ledger_audit_not_disposed"] = len(undisposed)
+    if L.rules >= 11:
+        # Outside review, 28 Dec 2026: three true flags hid history that was still unresolved. Said in one place.
+        left = part["reads_carried_from_earlier_starts"].get("not_disposed", 0)
+        part["history_resolved"] = not undisposed and not left
+        info("history: " + ("nothing in the ledgers is left unexplained" if part["history_resolved"] else
+                            f"NOT resolved: {len(undisposed)} data reads under this start and {left} carried from earlier ones have no explanation "
+                            "and no disposition; a clean result for this development does not clear them"))
+        part["closures_relied_on"] = sorted(relied)
+        if relied:
+            info("relies on accepted closures: " + ", ".join(f"{c:03d}" for c in sorted(relied)))
+        # Tenth review, N35: how many hold-outs the model has been given and what has become of them.
+        allowed, state, done = g.get("holdout_uses_allowed", HOLDOUT_USES_ALLOWED), {"declared": len(L.declared), "sets_of_rows": 0, "spent": [], "at_the_limit": []}, set()
+        for k in sorted(L.declared):
+            if k in done:
+                continue
+            done |= L.group.get(k, {k})
+            state["sets_of_rows"] += 1
+            users, stray, _ = L.holdout_history(k, {version})
+            name = " = ".join(sorted(f"{L.declared[x].get('schema')}.{L.declared[x].get('table')}" for x in L.group.get(k, {k})))
+            if stray:
+                state["spent"].append(name)
+            elif len(users) >= allowed:
+                state["at_the_limit"].append(name)
+        part["holdouts_of_the_model"] = state
+        info(f"hold-outs of the model: {state['declared']} declared, {state['sets_of_rows']} distinct sets of rows, "
+             f"{len(state['spent'])} spent, {len(state['at_the_limit'])} used to the limit of {allowed}")
     part["ledger_head_sha256"] = head
     part["_output"] = "".join(f"{m}  {t}\n" for m, t in out)
     public = {k: v for k, v in entry.items() if not k.startswith("_")}
@@ -1314,7 +1698,9 @@ def file_outcome(val, bucket, model, version, part):
             "ledger_audit_unattributed_since_genesis": part.get("ledger_audit_unattributed"),
             "ledger_audit_not_disposed": part.get("ledger_audit_not_disposed"),
             "ledger_clean_since_genesis": part.get("ledger_audit_unattributed") == 0,
-            "ledger_audit_interval": part.get("ledger_audit_interval")}
+            "ledger_audit_interval": part.get("ledger_audit_interval"),
+            "history_resolved": part.get("history_resolved"), "closures_relied_on": part.get("closures_relied_on", []),
+            "holdouts_of_the_model": part.get("holdouts_of_the_model")}
     val.put_object(bucket, f"validation/{model}/{version}.json", json.dumps(body, indent=1).encode())
     return body
 

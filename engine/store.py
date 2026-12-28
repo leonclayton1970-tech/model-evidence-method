@@ -57,7 +57,11 @@ class LocalStore:
         return version, self._log("S3", "PUT_OBJECT", "Success", f"/{bucket}/{key}", version)
 
     def get_object(self, bucket, key, version):
-        with open(os.path.join(self._odir(bucket, key), version), "rb") as f:
+        p = os.path.join(self.root, "objects", bucket, key, str(version))
+        if not os.path.isfile(p):                # a read of what is not there changes nothing and is recorded as failed
+            self._log("S3", "GET_OBJECT", "NoSuchKey", f"/{bucket}/{key}", version)
+            raise FileNotFoundError(f"{bucket}/{key} version {version}")
+        with open(p, "rb") as f:
             data = f.read()
         return data, self._log("S3", "GET_OBJECT", "Success", f"/{bucket}/{key}", version)
 
@@ -69,7 +73,8 @@ class LocalStore:
 
     def version_count(self, bucket, key):
         self._log("S3", "LIST_OBJECT_VERSIONS", "Success", f"/{bucket}/{key}")
-        return len(os.listdir(self._odir(bucket, key)))
+        d = os.path.join(self.root, "objects", bucket, key)
+        return len(os.listdir(d)) if os.path.isdir(d) else 0
 
     def list_keys(self, bucket, prefix):
         self._log("S3", "LIST_OBJECTS_V2", "Success", f"/{bucket}/{prefix}")
@@ -96,6 +101,8 @@ class LocalStore:
     def write_table(self, bucket, schema, table, data):
         p = self._tpath(bucket, schema, table)
         os.makedirs(os.path.dirname(p), exist_ok=True)
+        if not os.path.exists(p):                # a table's creation is a record of its own, before its first rows
+            self._log("NDB", "CREATE_TABLE", "Success", f"/{bucket}/{schema}/{table}")
         pacsv.write_csv(data, p)
         self._log("NDB", "INSERT_ROWS", "Success", f"/{bucket}/{schema}/{table}")
 

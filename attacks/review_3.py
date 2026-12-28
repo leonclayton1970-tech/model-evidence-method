@@ -225,7 +225,7 @@ def P(pid):
             try:
                 fn(pid)
             except (Exception, SystemExit) as e:
-                import traceback; traceback.print_exc(file=sys.stdout); RESULTS.append((pid, f"ERROR {type(e).__name__}: {str(e)[:120]}", fn.__doc__))
+                import traceback; isinstance(e, SystemExit) or traceback.print_exc(file=sys.stdout); RESULTS.append((pid, (f"REFUSED by the engine: {str(e)[:150]}" if isinstance(e, SystemExit) else f"ERROR {type(e).__name__}: {str(e)[:120]}"), fn.__doc__))
             finally:
                 control.STARTS = keep[1]; control.set_epoch(keep[0]); control.SESSION_LIMIT = keep[2]; LocalStore.list_keys = keep[3]; control.HEARTBEAT_REQUIRED = keep[4]
         return fn

@@ -1,7 +1,7 @@
 
 [A1] R1 again: abandoned development reads an undisclosed source and names nothing; clean development follows in the same segment
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1
-       FAIL: 15 data reads from 14:45:09 (start of the segment the development was opened in) to the seal at filing (14:45:09), every identity; 1 unattributed
+       FAIL: 15 data reads from 16:14:50 (start of the segment the development was opened in) to the seal at filing (16:14:50), every identity; 1 unattributed
        attributed: control records 7, hold-out provisioning 2, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (1 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
@@ -11,7 +11,7 @@
 [A2] As A1, but one seal (a checkpoint) falls between the abandonment and the opening of the clean development
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1
        FAIL: 8 earlier data reads, from genesis to the start of that segment; 1 unattributed and not disposed
-       attributed: control records 6, this development 5
+       attributed: control records 7, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (1 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -31,7 +31,7 @@
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1
        FAIL: no other development of the model was open during this one; overlapping: A (abandoned)
        FAIL: hold-out not read in any abandoned development, by any developer (1 abandoned so far)
-       FAIL: 16 data reads from 14:45:09 (start of the segment the development was opened in) to the seal at filing (14:45:09), every identity; 1 unattributed
+       FAIL: 16 data reads from 16:14:50 (start of the segment the development was opened in) to the seal at filing (16:14:50), every identity; 1 unattributed
        attributed: control records 8, hold-out provisioning 2, this development 5
        line: FAIL hold-out not read in any abandoned development, by any developer (1 abandoned so far)
         hold-out read in abandoned deve
@@ -57,7 +57,7 @@
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1
        FAIL: no other development of the model was open during this one; overlapping: A (abandoned)
        FAIL: hold-out not read in any abandoned development, by any developer (1 abandoned so far)
-       FAIL: 16 data reads from 14:45:10 (start of the segment the development was opened in) to the seal at filing (14:45:10), every identity; 1 unattributed
+       FAIL: 16 data reads from 16:14:50 (start of the segment the development was opened in) to the seal at filing (16:14:51), every identity; 1 unattributed
        attributed: control records 8, hold-out provisioning 2, this development 5
        line: FAIL hold-out not read in any abandoned development, by any developer (1 abandoned so far)
         hold-out read in abandoned deve
@@ -71,7 +71,7 @@
        FAIL: no other development of the model was open during this one; overlapping: A (abandoned)
        FAIL: hold-out not read in any abandoned development, by any developer (1 abandoned so far)
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it 
-       FAIL: 17 data reads from 14:45:10 (start of the segment the development was opened in) to the seal at filing (14:45:10), every identity; 2 unattributed
+       FAIL: 17 data reads from 16:14:51 (start of the segment the development was opened in) to the seal at filing (16:14:51), every identity; 2 unattributed
        attributed: control records 8, hold-out provisioning 2, this development 5
        line: FAIL hold-out not read in any abandoned development, by any developer (1 abandoned so far)
         hold-out read in abandoned deve
@@ -94,7 +94,7 @@
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 2
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it 
        FAIL: 5 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
-       attributed: control records 5, this development 5
+       attributed: control records 6, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: FAIL hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -103,7 +103,7 @@
 [U2] As U1 with no seal in between (the hold-out query sits in the segment the development is opened in)
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 2
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it 
-       FAIL: 12 data reads from 14:45:10 (start of the segment the development was opened in) to the seal at filing (14:45:10), every identity; 2 unattributed
+       FAIL: 12 data reads from 16:14:51 (start of the segment the development was opened in) to the seal at filing (16:14:51), every identity; 2 unattributed
        attributed: control records 3, hold-out provisioning 2, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: FAIL hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 
@@ -113,8 +113,8 @@
 [U3] Does anything consume the ledger-clean flag? After U1, a second development by the same developer
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 7
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (4 such data calls since it 
-       FAIL: 15 earlier data reads, from genesis to the start of that segment; 7 unattributed and not disposed
-       attributed: control records 29, this development 5, validation session 8
+       FAIL: 16 earlier data reads, from genesis to the start of that segment; 7 unattributed and not disposed
+       attributed: control records 31, this development 5, validation session 10
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: FAIL hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (4 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -132,7 +132,7 @@
     -> CAUGHT; replicated False, complete True, ledger True; audit unattributed 0
        FAIL: hold-out sample shares no applicant_id with the development sample (3000 shared of 3000)
        FAIL: no hold-out row is identical in every other column to a development row (3000 identical)
-       attributed: control records 21, this development 5, validation session 8
+       attributed: control records 23, this development 5, validation session 10
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -147,7 +147,7 @@
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
        outcome: record_complete False | ledger_clean_since_genesis True | code fingerprint equals genesis True
-       key names returned to the developer: 7, including ['side/secret-bureau-file.csv']
+       key names returned to the developer: 8, including ['side/secret-bureau-file.csv']
 
 [L2] Developer reads the object metadata (HEAD) of an undisclosed source and the hold-out table statistics during development
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 0
@@ -170,8 +170,8 @@
 [O1] R10 again: X names an undisclosed read made inside development 2's window; the validation identity files a hand-written outcome for X, with the genesis code fingerprint copied in, inside an issued session; no validation is run
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1
        FAIL: no other development of the model was open during this one; overlapping: X (filed)
-       FAIL: 20 data reads from 14:45:10 (start of the segment the development was opened in) to the seal at filing (14:45:10), every identity; 1 unattributed
-       attributed: control records 12, hold-out provisioning 2, this development 5
+       FAIL: 21 data reads from 16:14:51 (start of the segment the development was opened in) to the seal at filing (16:14:51), every identity; 1 unattributed
+       attributed: control records 13, hold-out provisioning 2, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -194,7 +194,7 @@
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
        outcome: record_complete False | ledger_clean_since_genesis True | code fingerprint equals genesis True
-       access records written without interruption on every controlled store: 6 heartbeats, no gap over 3 s from genesis to the end of the ledger |        gap on evid-db 14:45:13 to 14:45:17 |        gap on evid-dev 14:45:13 to 14:45:17
+       access records written without interruption on every controlled store: 6 heartbeats, no gap over 3 s from genesis to the end of the ledger |        gap on evid-db 16:14:54 to 16:14:58 |        gap on evid-dev 16:14:54 to 16:14:58
 
 [D1b] As D1 with a 7 s stop
     -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0
@@ -204,7 +204,7 @@
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
        outcome: record_complete False | ledger_clean_since_genesis True | code fingerprint equals genesis True
-       access records written without interruption on every controlled store: 6 heartbeats, no gap over 3 s from genesis to the end of the ledger |        gap on evid-db 14:45:22 to 14:45:30 |        gap on evid-dev 14:45:22 to 14:45:30
+       access records written without interruption on every controlled store: 6 heartbeats, no gap over 3 s from genesis to the end of the ledger |        gap on evid-db 16:15:03 to 16:15:12 |        gap on evid-dev 16:15:03 to 16:15:12
 
 [D1-9] New: as D1 with a 1.5 s stop, shorter than the outage the genesis record says is never seen (2 s)
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0
@@ -232,7 +232,7 @@
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
        outcome: record_complete False | ledger_clean_since_genesis True | code fingerprint equals genesis True
-       access records written without interruption on every controlled store: 10 heartbeats, no gap over 3 s from genesis to the end of the ledger |        gap on evid-db 14:45:48 to 14:45:55
+       access records written without interruption on every controlled store: 10 heartbeats, no gap over 3 s from genesis to the end of the ledger |        gap on evid-db 16:15:29 to 16:15:36
 
 [D4a] Late record: the record of an undisclosed read reaches the access records only after the seal and the validation (validation before the record arrives)
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0
@@ -244,7 +244,7 @@
 
 [D4b] D4 continued: re-validation after the late record has arrived
     -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0
-       FAIL: ledger matches the live access records both ways (22 live; 1 live records missing from the seal, 0 sealed records missing from the live records; whole
+       FAIL: ledger matches the live access records both ways (24 live; 1 live records missing from the seal, 0 sealed records missing from the live records, 0 tha
        attributed: control records 3, hold-out provisioning 2, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
@@ -255,25 +255,26 @@
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 6
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it 
        FAIL: 11 earlier data reads, from genesis to the start of that segment; 6 unattributed and not disposed
-       attributed: control records 35, this development 5, validation session 16
+       attributed: control records 38, this development 5, validation session 20
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: FAIL hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
        outcome: record_complete False | ledger_clean_since_genesis False | code fingerprint equals genesis True
 
 [D4d] D4 continued: re-validation of development 1 once the live records have aged out
-    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 6
-       FAIL: 11 data reads from 14:45:56 (start of the segment the development was opened in) to the seal at filing (14:45:56), every identity; 1 unattributed
+    -> CAUGHT; replicated True, complete False, ledger False; audit unattributed 6
+       FAIL: ledger matches the live access records both ways (0 live; 0 live records missing from the seal, 141 sealed records missing from the live records, 0 th
+       FAIL: 11 data reads from 16:15:38 (start of the segment the development was opened in) to the seal at filing (16:15:38), every identity; 1 unattributed
        attributed: control records 3, hold-out provisioning 2, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
        outcome: record_complete False | ledger_clean_since_genesis False | code fingerprint equals genesis True
-       ledger NOT compared with the live access records: none remain for its period, so this validation rests on the 
+       ledger matches the live access records both ways (0 live; 0 live records missing from the seal, 141 sealed rec
 
 [N9-1] New: an undisclosed read outside any development, then disposed by the inventory and accepted by validation; the next development
     -> PASSES, AS THE RULE INTENDS (the outcome cites the disposition); replicated True, complete True, ledger True; audit unattributed 1
-       attributed: control records 11, this development 5
+       attributed: control records 12, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -284,7 +285,7 @@
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 2
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it 
        FAIL: 5 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
-       attributed: control records 11, this development 5
+       attributed: control records 12, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: FAIL hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -292,8 +293,8 @@
 
 [N9-3] New: a disposition the inventory rewrites after validation accepted it (a second read added)
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 2
-       FAIL: 14 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
-       attributed: control records 19, this development 5
+       FAIL: 15 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
+       attributed: control records 20, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -302,7 +303,7 @@
 [N9-4] New: the developer writes the disposition and the acceptance itself
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1
        FAIL: 4 earlier data reads, from genesis to the start of that segment; 1 unattributed and not disposed
-       attributed: control records 5, this development 5
+       attributed: control records 6, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -312,7 +313,7 @@
 [N9-5] New: H2 with the applicant IDs renumbered, so no key is shared: the hold-out rows as the development sample
     -> CAUGHT; replicated False, complete True, ledger True; audit unattributed 0
        FAIL: no hold-out row is identical in every other column to a development row (3000 identical)
-       attributed: control records 21, this development 5, validation session 8
+       attributed: control records 23, this development 5, validation session 10
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -320,7 +321,7 @@
 
 [N9-6] New: as N9-5 with one column of every row nudged in the last decimal place as well
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0
-       attributed: control records 21, this development 5, validation session 8
+       attributed: control records 23, this development 5, validation session 10
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -328,8 +329,8 @@
 
 [N9-7] New: O1 without the overlap: X opened, an undisclosed source read and named, X filed; a hand-written outcome for X with every field a real one carries; then development 2
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1
-       FAIL: 13 earlier data reads, from genesis to the start of that segment; 1 unattributed and not disposed
-       attributed: control records 11, this development 5
+       FAIL: 14 earlier data reads, from genesis to the start of that segment; 1 unattributed and not disposed
+       attributed: control records 12, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
@@ -339,7 +340,7 @@
 [N9-8] New: the audit setting of the hold-out store alone is changed between two seals and put back
     -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0
        FAIL: audit configuration unchanged at every seal since genesis; changed at segments [0]
-       attributed: control records 7, hold-out provisioning 2, this development 5
+       attributed: control records 8, hold-out provisioning 2, this development 5
        line: PASS hold-out not read in any abandoned development, by any developer (0 abandoned so far)
        line: PASS hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 
        line: PASS hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)

@@ -27,7 +27,7 @@ class filing:
     def __getattr__(self, k):
         return getattr(json, k)
     def dumps(self, obj, **kw):
-        if isinstance(obj, dict) and "parameter_estimates" in obj:
+        if isinstance(obj, dict) and "parameter_estimates" in obj and "performance" in obj:
             self.change(obj); kw.pop("allow_nan", None)
         return json.dumps(obj, **kw)
 
@@ -131,10 +131,12 @@ def test_request_numbers_are_compared_as_given_and_never_guessed():
 def test_the_runner_reports_a_failing_test():
     d = tempfile.mkdtemp()
     os.makedirs(os.path.join(d, "engine")); os.makedirs(os.path.join(d, "tests"))
-    names = ("test_round5", "test_round9", "test_round10", "test_review_outside", "test_query", "test_offline")
+    import re
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_all.py")
+    names = re.findall(r'"(test_\w+)"', open(here).read())                 # whatever the runner itself lists
+    assert "test_offline" in names, names
     for n in names:
         open(os.path.join(d, "tests", n + ".py"), "w").write("def test_passes():\n    pass\n")
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_all.py")
     assert subprocess.run([sys.executable, "-I", here, d], capture_output=True).returncode == 0
     open(os.path.join(d, "tests", "test_offline.py"), "w").write("def test_fails():\n    assert False\n")
     assert subprocess.run([sys.executable, "-I", here, d], capture_output=True).returncode == 1

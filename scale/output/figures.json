@@ -1,0 +1,516 @@
+{
+ "part 1": [
+  {
+   "models": 1,
+   "schedule": "one at a time",
+   "developments": 2,
+   "validated_clean": 2,
+   "clean_with_nothing_left_unexplained": 2,
+   "failed": 0,
+   "first_failure": "none"
+  },
+  {
+   "models": 2,
+   "schedule": "one at a time",
+   "developments": 4,
+   "validated_clean": 0,
+   "clean_with_nothing_left_unexplained": 0,
+   "failed": 4,
+   "first_failure": "model 1 development 1.0"
+  },
+  {
+   "models": 4,
+   "schedule": "one at a time",
+   "developments": 8,
+   "validated_clean": 0,
+   "clean_with_nothing_left_unexplained": 0,
+   "failed": 8,
+   "first_failure": "model 1 development 1.0"
+  },
+  {
+   "models": 8,
+   "schedule": "one at a time",
+   "developments": 16,
+   "validated_clean": 0,
+   "clean_with_nothing_left_unexplained": 0,
+   "failed": 16,
+   "first_failure": "model 1 development 1.0"
+  },
+  {
+   "models": 1,
+   "schedule": "all open at once",
+   "developments": 2,
+   "validated_clean": 2,
+   "clean_with_nothing_left_unexplained": 2,
+   "failed": 0,
+   "first_failure": "none"
+  },
+  {
+   "models": 2,
+   "schedule": "all open at once",
+   "developments": 4,
+   "validated_clean": 0,
+   "clean_with_nothing_left_unexplained": 0,
+   "failed": 4,
+   "first_failure": "model 1 development 1.0"
+  },
+  {
+   "models": 4,
+   "schedule": "all open at once",
+   "developments": 8,
+   "validated_clean": 0,
+   "clean_with_nothing_left_unexplained": 0,
+   "failed": 8,
+   "first_failure": "model 1 development 1.0"
+  },
+  {
+   "models": 8,
+   "schedule": "all open at once",
+   "developments": 16,
+   "validated_clean": 0,
+   "clean_with_nothing_left_unexplained": 0,
+   "failed": 16,
+   "first_failure": "model 1 development 1.0"
+  },
+  {
+   "models": 1,
+   "schedule": "one at a time, others' reads set aside",
+   "developments": 2,
+   "validated_clean": 2,
+   "clean_with_nothing_left_unexplained": 2,
+   "failed": 0,
+   "first_failure": "none"
+  },
+  {
+   "models": 2,
+   "schedule": "one at a time, others' reads set aside",
+   "developments": 4,
+   "validated_clean": 1,
+   "clean_with_nothing_left_unexplained": 1,
+   "failed": 3,
+   "first_failure": "model 2 development 1.0"
+  },
+  {
+   "models": 4,
+   "schedule": "one at a time, others' reads set aside",
+   "developments": 8,
+   "validated_clean": 1,
+   "clean_with_nothing_left_unexplained": 1,
+   "failed": 7,
+   "first_failure": "model 2 development 1.0"
+  },
+  {
+   "models": 8,
+   "schedule": "one at a time, others' reads set aside",
+   "developments": 16,
+   "validated_clean": 1,
+   "clean_with_nothing_left_unexplained": 1,
+   "failed": 15,
+   "first_failure": "model 2 development 1.0"
+  }
+ ],
+ "part 1 causes": {
+  "2 models, one at a time": {
+   "unexplained": {
+    "the hold-out owner's check of another model's hold-outs": 16,
+    "another model's development": 20,
+    "another model's validation": 48,
+    "the model's own earlier development, which had failed": 10
+   },
+   "listed_in_failing_checks": {
+    "the hold-out owner's check of another model's hold-outs": 16,
+    "another model's development": 11,
+    "another model's validation": 2,
+    "the model's own earlier development, which had failed": 5
+   },
+   "listed_reads_by": [
+    "holdout-owner",
+    "independent-validator",
+    "model-developer-1",
+    "model-developer-2"
+   ]
+  },
+  "4 models, one at a time": {
+   "unexplained": {
+    "the hold-out owner's check of another model's hold-outs": 96,
+    "another model's development": 120,
+    "another model's validation": 288,
+    "the model's own earlier development, which had failed": 20
+   },
+   "listed_in_failing_checks": {
+    "the hold-out owner's check of another model's hold-outs": 82
+   },
+   "listed_reads_by": [
+    "holdout-owner"
+   ]
+  },
+  "8 models, one at a time": {
+   "unexplained": {
+    "the hold-out owner's check of another model's hold-outs": 448,
+    "another model's development": 560,
+    "another model's validation": 1344,
+    "the model's own earlier development, which had failed": 40
+   },
+   "listed_in_failing_checks": {
+    "the hold-out owner's check of another model's hold-outs": 178
+   },
+   "listed_reads_by": [
+    "holdout-owner"
+   ]
+  },
+  "2 models, all open at once": {
+   "unexplained": {
+    "the hold-out owner's check of another model's hold-outs": 16,
+    "another model's development": 30,
+    "another model's validation": 48,
+    "the model's own earlier development, which had failed": 10
+   },
+   "listed_in_failing_checks": {
+    "the hold-out owner's check of another model's hold-outs": 16,
+    "another model's development": 26,
+    "the model's own earlier development, which had failed": 6
+   },
+   "listed_reads_by": [
+    "holdout-owner",
+    "model-developer-1",
+    "model-developer-2"
+   ]
+  },
+  "4 models, all open at once": {
+   "unexplained": {
+    "the hold-out owner's check of another model's hold-outs": 96,
+    "another model's development": 180,
+    "another model's validation": 288,
+    "the model's own earlier development, which had failed": 20
+   },
+   "listed_in_failing_checks": {
+    "the hold-out owner's check of another model's hold-outs": 88,
+    "another model's development": 120
+   },
+   "listed_reads_by": [
+    "holdout-owner",
+    "model-developer-1",
+    "model-developer-2",
+    "model-developer-3",
+    "model-developer-4"
+   ]
+  },
+  "8 models, all open at once": {
+   "unexplained": {
+    "the hold-out owner's check of another model's hold-outs": 448,
+    "another model's development": 840,
+    "another model's validation": 1344,
+    "the model's own earlier development, which had failed": 40
+   },
+   "listed_in_failing_checks": {
+    "the hold-out owner's check of another model's hold-outs": 304,
+    "another model's development": 560
+   },
+   "listed_reads_by": [
+    "holdout-owner",
+    "model-developer-1",
+    "model-developer-2",
+    "model-developer-3",
+    "model-developer-4",
+    "model-developer-5",
+    "model-developer-6",
+    "model-developer-7",
+    "model-developer-8"
+   ]
+  },
+  "2 models, one at a time, others' reads set aside": {
+   "unexplained": {
+    "the hold-out owner's check of another model's hold-outs": 12,
+    "another model's development": 20,
+    "another model's validation": 48,
+    "the model's own earlier development, which had failed": 5
+   },
+   "listed_in_failing_checks": {
+    "another model's validation": 30
+   },
+   "listed_reads_by": [
+    "independent-validator"
+   ]
+  },
+  "4 models, one at a time, others' reads set aside": {
+   "unexplained": {
+    "the hold-out owner's check of another model's hold-outs": 84,
+    "another model's development": 120,
+    "another model's validation": 288,
+    "the model's own earlier development, which had failed": 15
+   },
+   "listed_in_failing_checks": {
+    "another model's validation": 70
+   },
+   "listed_reads_by": [
+    "independent-validator"
+   ]
+  },
+  "8 models, one at a time, others' reads set aside": {
+   "unexplained": {
+    "the hold-out owner's check of another model's hold-outs": 420,
+    "another model's development": 560,
+    "another model's validation": 1344,
+    "the model's own earlier development, which had failed": 35
+   },
+   "listed_in_failing_checks": {
+    "another model's validation": 150
+   },
+   "listed_reads_by": [
+    "independent-validator"
+   ]
+  }
+ },
+ "part 2": [
+  {
+   "segments": 15,
+   "developments": 4,
+   "records": 1580,
+   "heartbeat_records": 0,
+   "records_of_the_ledger_being_read": 492,
+   "bytes": 524691,
+   "seal_s": 0.03820075800467748,
+   "seal_s_in_the_store": 0.023382883999147452,
+   "ledger_objects_read_by_the_seal": 42,
+   "validation_s": 0.11500962800346315,
+   "validation_s_in_the_store": 0.012188947992399335,
+   "ledger_objects_read_by_the_validation": 42,
+   "chain_s": 0.0032973670022329316
+  },
+  {
+   "segments": 30,
+   "developments": 7,
+   "records": 3971,
+   "heartbeat_records": 4,
+   "records_of_the_ledger_being_read": 1952,
+   "bytes": 1323661,
+   "seal_s": 0.09673032999853604,
+   "seal_s_in_the_store": 0.06186634498590138,
+   "ledger_objects_read_by_the_seal": 87,
+   "validation_s": 0.20415388299443293,
+   "validation_s_in_the_store": 0.032687176993931644,
+   "ledger_objects_read_by_the_validation": 87,
+   "chain_s": 0.006653775009908713
+  },
+  {
+   "segments": 60,
+   "developments": 13,
+   "records": 11972,
+   "heartbeat_records": 20,
+   "records_of_the_ledger_being_read": 7570,
+   "bytes": 3990924,
+   "seal_s": 0.29921513199224137,
+   "seal_s_in_the_store": 0.17282606197113637,
+   "ledger_objects_read_by_the_seal": 177,
+   "validation_s": 0.5747572249965742,
+   "validation_s_in_the_store": 0.09969429398188367,
+   "ledger_objects_read_by_the_validation": 177,
+   "chain_s": 0.013571691990364343
+  },
+  {
+   "segments": 120,
+   "developments": 25,
+   "records": 40904,
+   "heartbeat_records": 132,
+   "records_of_the_ledger_being_read": 29604,
+   "bytes": 13621030,
+   "seal_s": 1.132758770007058,
+   "seal_s_in_the_store": 0.7071438350103563,
+   "ledger_objects_read_by_the_seal": 357,
+   "validation_s": 3.0937206230009906,
+   "validation_s_in_the_store": 0.4542264079937013,
+   "ledger_objects_read_by_the_validation": 357,
+   "chain_s": 0.03004137300013099
+  }
+ ],
+ "part 2 growth": {
+  "records": {
+   "ratio": 25.88860759493671,
+   "segments_ratio": 8.0,
+   "records_per_added_segment": [
+    159.4,
+    266.7,
+    482.2
+   ],
+   "grows": "faster than the ledger"
+  },
+  "bytes": {
+   "ratio": 25.960098419831862,
+   "segments_ratio": 8.0,
+   "bytes_per_added_segment": [
+    53264.666666666664,
+    88908.76666666666,
+    160501.76666666666
+   ],
+   "grows": "faster than the ledger"
+  },
+  "seal_s": {
+   "ratio": 29.65278254081654,
+   "segments_ratio": 8.0,
+   "ms_per_added_segment": [
+    3.901971466257237,
+    6.749493399790178,
+    13.89239396691361
+   ],
+   "grows": "faster than the ledger"
+  },
+  "validation_s": {
+   "ratio": 26.89966637321732,
+   "segments_ratio": 8.0,
+   "ms_per_added_segment": [
+    5.942950332731319,
+    12.353444733404709,
+    41.98272330007361
+   ],
+   "grows": "faster than the ledger"
+  },
+  "chain_s": {
+   "ratio": 9.110715604234343,
+   "segments_ratio": 8.0,
+   "ms_per_added_segment": [
+    0.22376053384505212,
+    0.2305972326818543,
+    0.2744946834961108
+   ],
+   "grows": "about in step with the ledger"
+  }
+ },
+ "part 3": {
+  "live_records_removed": 314,
+  "declared_retention_days": 7,
+  "cases": [
+   {
+    "case": "first validation",
+    "live_records": "all there",
+    "retention_setting": "7 days",
+    "segments": 1,
+    "chain": "intact",
+    "result": "pass",
+    "passed": 56,
+    "failed": 0,
+    "live_comparison": "whole period"
+   },
+   {
+    "case": "validated again, nothing changed",
+    "live_records": "all there",
+    "retention_setting": "7 days",
+    "segments": 5,
+    "chain": "intact",
+    "result": "pass",
+    "passed": 56,
+    "failed": 0,
+    "live_comparison": "whole period"
+   },
+   {
+    "case": "validated again, live records removed, setting unchanged",
+    "live_records": "gone",
+    "retention_setting": "7 days",
+    "segments": 5,
+    "chain": "intact",
+    "result": "FAIL",
+    "passed": 55,
+    "failed": 1,
+    "live_comparison": "whole period"
+   },
+   {
+    "case": "validated again, live records aged out",
+    "live_records": "gone",
+    "retention_setting": "1 hour",
+    "segments": 5,
+    "chain": "intact",
+    "result": "pass",
+    "passed": 56,
+    "failed": 0,
+    "live_comparison": "not possible: no live access records remain for the ledger's period"
+   },
+   {
+    "case": "validated again, aged out, after one more seal",
+    "live_records": "gone up to that seal",
+    "retention_setting": "1 hour",
+    "segments": 6,
+    "chain": "intact",
+    "result": "pass",
+    "passed": 56,
+    "failed": 0,
+    "live_comparison": "from 2026-12-28T16:14:32.542992+00:00 only; earlier live records have expired"
+   }
+  ],
+  "checks_no_longer_made": [
+   "ledger matches the live access records both ways (N live; N live records missing from the seal, N sealed records missing from the live records, N that differ in status, version, protocol, transaction or store; whole period)"
+  ],
+  "changes_in_a_copy": [
+   {
+    "change": "segment 1 of 5 changed in place",
+    "live_records": "gone",
+    "chain": "broken at [1]",
+    "validation": "FAIL, caught",
+    "failing_checks": "access ledger: 5 segments chained without gaps from genesis (2026-12-28T16:14:31) to 2026-12-28T16:14:31, 271 "
+   },
+   {
+    "change": "segment 1 of 5 changed through the store",
+    "live_records": "gone",
+    "chain": "broken at [1]",
+    "validation": "FAIL, caught",
+    "failing_checks": "access ledger: 5 segments chained without gaps from genesis (2026-12-28T16:14:31) to 2026-12-28T16:14:31, 271 "
+   },
+   {
+    "change": "segment 1 of 5 changed in place, fingerprints recomputed",
+    "live_records": "gone",
+    "chain": "intact",
+    "validation": "pass, NOT CAUGHT",
+    "failing_checks": "-"
+   },
+   {
+    "change": "segment 1 of 5 changed in place, fingerprints recomputed",
+    "live_records": "all there",
+    "chain": "intact",
+    "validation": "FAIL, caught",
+    "failing_checks": "ledger matches the live access records both ways (271 live; 1 live records missing from the seal, 1 sealed rec"
+   }
+  ],
+  "change_in_the_stores_still_in_use": [
+   {
+    "step": "a new development (3.0) after the live records are gone, nothing changed",
+    "result": "pass",
+    "failing_checks": "-"
+   },
+   {
+    "step": "segment 1 of 9 changed in place, fingerprints recomputed: the chain verified",
+    "result": "intact",
+    "failing_checks": "-"
+   },
+   {
+    "step": "development 1.0 validated again after the change",
+    "result": "pass, NOT CAUGHT",
+    "failing_checks": "-"
+   },
+   {
+    "step": "a new development (4.0) after the change",
+    "result": "FAIL",
+    "failing_checks": "521 earlier data reads, from genesis to the start of that segment; 10 unattributed and not disposed"
+   }
+  ]
+ },
+ "part 4": {
+  "2": {
+   "seconds": 20.024884225000278,
+   "turns": 20,
+   "reads": 40,
+   "sealed": 40,
+   "bytes_each": 318.0,
+   "per_day": 172585.26746862885,
+   "declared_per_day": 172800.0
+  },
+  "1": {
+   "seconds": 20.051034264004556,
+   "turns": 20,
+   "reads": 20,
+   "sealed": 20,
+   "bytes_each": 319.0,
+   "per_day": 86180.09311879192,
+   "declared_per_day": 86400.0
+  }
+ },
+ "not as expected": [],
+ "run_seconds": 127
+}

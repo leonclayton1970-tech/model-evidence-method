@@ -1,69 +1,77 @@
 
 [OW1] Owner is the developer: the first start declaration (made by the inventory alone; a first start needs no acceptance) names the developer identity as hold-out owner; that identity writes a hold-out labelled from its own model, reads it back five times, the inventory declares it; development 1
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
+       FAIL: the hold-out owner (model-developer) is not an identity any development was opened for, nor the inventory or the validation identity
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (model-developer) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:18; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (model-developer) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:00; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 1.0 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
        owner named in the start declaration: model-developer; developer of 1: model-developer
 
 [OW2a] Owner changed by a later start: under the first start the developer writes its own labelled table and reads it three times (a write by another identity); a second start, with a reason and accepted by fingerprint, names the developer as owner; the inventory declares that table; development 1 on it
-    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete False, ledger False; audit unattributed 0, not disposed 0
+       FAIL: start declaration next keeps the hold-out owner and the limit on uses of the start before it (owner holdout-owner then model-developer; limit 2 then 2)
+       FAIL: the hold-out owner (model-developer) is not an identity any development was opened for, nor the inventory or the validation identity
        FAIL: 2 data reads left unexplained under earlier start declarations; 2 not disposed under this one
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (model-developer) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:18; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (model-developer) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:00; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 1.0 on 3000 rows (development sample 0.723311)
        outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout_x earlier users [] | starts {'this': 'next', 'reason': 'hold-out provisioning moved to the modelling team', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
 
 [OW2b] OW2 continued: 'dispose all' and acceptance under the new start, development 1 validated again
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete False, ledger False; audit unattributed 0, not disposed 0
+       FAIL: start declaration next keeps the hold-out owner and the limit on uses of the start before it (owner holdout-owner then model-developer; limit 2 then 2)
+       FAIL: the hold-out owner (model-developer) is not an identity any development was opened for, nor the inventory or the validation identity
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (model-developer) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:18; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (model-developer) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:00; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        INFO: relies on accepted dispositions: 001 (2 reads)
        the record under validation: hold-out AUC 1.0 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [1] | hold-out credit.holdout_x earlier users [] | starts {'this': 'next', 'reason': 'hold-out provisioning moved to the modelling team', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
+       outcome: record_complete False | replicated True | dispositions [1] | hold-out credit.holdout_x earlier users [] | starts {'this': 'next', 'reason': 'hold-out provisioning moved to the modelling team', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
        disposition 1 covered 7 reads
 
 [OW3] Hold-out made after the model: development 1 is opened with no hold-out in existence; inside its window the owner writes a hold-out labelled from the model's estimates (handed over outside the stores), takes the copy and reads it back; the developer queries it once and files; the inventory declares it after the filing
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
+       FAIL: hold-out declared before this development was opened (declared 16:16:00, opened 16:16:00)
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:18; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:00; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 1.0 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
-       development opened 14:46:18.349, filed 14:46:18.377, hold-out declared 14:46:18.380; the owner is holdout-owner, not the developer
+       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       development opened 16:16:00.334, filed 16:16:00.364, hold-out declared 16:16:00.368; the owner is holdout-owner, not the developer
 
 [OW4] The owner's reads as looks: an honest hold-out, not yet declared; inside development 1's window, after the development data are read and before the developer's own query, the owner queries the hold-out five more times; the inventory declares it after the filing
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
+       FAIL: hold-out declared before this development was opened (declared 16:16:00, opened 16:16:00)
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:18; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:00; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
        data calls of the hold-out by the owner and how the engine explains them: {'hold-out provisioning': 12}
 
 [HW1] Creation not on record: a table the developer wrote, labelled from its model, before the first start declaration; under the start the owner adds a batch of 30 rows to it (on the stand-in a write replaces the file, so the owner's write is given the old rows plus 30), copy, read back, declaration; development 1
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
+       FAIL: the hold-out table's creation is on record as its first write, by the owner (first write on record: INSERT_ROWS by holdout-owner)
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:18; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T16:16:00; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 0.997056 on 3030 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
        writes of the table in the ledger: [('INSERT_ROWS', 'holdout-owner')]; rows in the table 3030, of which the owner's batch 30
 
 [HW2] A write the rule does not see: the owner writes an honest hold-out; before the copy is taken the developer replaces its rows through a file protocol (record type WRITE on the table's own path, no store name in the record); copy, read back, declaration, a seal; development 1
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:18; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:00; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 1.0 on 3000 rows (development sample 0.723311)
@@ -73,7 +81,7 @@
 
 [HW2b] Control for HW2: the same, with the store name in the record
     -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
-       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T14:46:18; 1 by another identity or after the declaration)
+       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (3 writes on record, the first at 2026-12-28T16:16:00; 1 by another identity or after the declaration)
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
@@ -82,7 +90,7 @@
 [HW3] A write recorded on another path: the owner writes an honest hold-out; before the copy the developer writes its own labelled table credit.staging and renames it over the hold-out (record type RENAME_TABLE on the staging table's path); copy, read back, declaration, a seal; development 1
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:18; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:00; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 1.0 on 3000 rows (development sample 0.723311)
@@ -93,7 +101,7 @@
     -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
        FAIL: record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout as of holdout-2026-12; declared as of holdout-2026-12)
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:18; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:00; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
@@ -104,60 +112,63 @@
 [DC2] Control, a table declared twice: after the declaration the owner replaces the hold-out with rows labelled from the model, takes a second copy, and the inventory declares the table again through the engine; development 1 names the second copy
     -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 2, not disposed 2
        FAIL: record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout as of copy-2; declared as of holdout-2026-12)
-       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T14:46:18; 1 by another identity or after the declaration)
+       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (3 writes on record, the first at 2026-12-28T16:16:00; 1 by another identity or after the declaration)
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
-       FAIL: 12 data reads from 14:46:18 (start of the segment the development was opened in) to the seal at filing (14:46:18), every identity; 2 unattributed
+       FAIL: 12 data reads from 16:16:00 (start of the segment the development was opened in) to the seal at filing (16:16:00), every identity; 2 unattributed
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
 
 [DC3] A table declared twice, the second under an earlier key: as DC2, but the inventory identity writes the second declaration by hand as holdouts/000.json, which sorts before 001.json; development 1 names the second copy
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 2, not disposed 2
+       FAIL: record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout as of copy-2; declared as of holdout-2026-12)
+       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (3 writes on record, the first at 2026-12-28T16:16:00; 1 by another identity or after the declaration)
+       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
+       FAIL: 12 data reads from 16:16:00 (start of the segment the development was opened in) to the seal at filing (16:16:00), every identity; 2 unattributed
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T14:46:18; 0 by another identity or after the declaration)
-       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 1.0 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
        'the first declaration of a table stands' is decided by key name, and the later one then sets the time before which the owner may write and read
 
 [HS1] A spent hold-out issued again under another name: development 1 fails on a listing and spends its hold-out; the owner writes the same rows as table holdout_b with a new copy, the inventory declares it; 'dispose all' and acceptance; development 2 on holdout_b
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 5, not disposed 2
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 5, not disposed 0
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:19; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:01; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
-       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       PASS: hold-out used by 1 earlier development(s) validated clean (1, failed, its hold-out query disposed); the start declaration allows 2 in all
        INFO: relies on accepted dispositions: 001 (5 reads)
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [1] | hold-out credit.holdout_b earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       outcome: record_complete True | replicated True | dispositions [1] | hold-out credit.holdout_b earlier users ['1, failed, its hold-out query disposed'] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
        development 1 clean: False; fingerprint of the spent hold-out c429f8e6ef41, of the new one c429f8e6ef41, equal: True
 
 [HS1b] The use limit is per table: two clean developments use hold-out A (the limit), a third fails; the owner writes the same rows as holdout_b; developments 4 and 5 on holdout_b (development 5)
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 5, not disposed 2
+    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 10, not disposed 5
+       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
+       FAIL: hold-out used by 3 earlier development(s) validated clean (1, 2, 3, failed, its hold-out query disposed); the start declaration allows 2 in all
+       FAIL: 254 earlier data reads, from genesis to the start of that segment; 5 unattributed and not disposed
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:19; 0 by another identity or after the declaration)
-       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
-       PASS: hold-out used by 1 earlier development(s) validated clean (4); the start declaration allows 2 in all
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:01; 0 by another identity or after the declaration)
        INFO: relies on accepted dispositions: 001 (5 reads)
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [1] | hold-out credit.holdout_b earlier users ['4'] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
-       developments 1 to 4 clean: [True, True, False, True]; the same 3,000 rows have then been used by four developments validated clean against a limit of 2
+       outcome: record_complete False | replicated True | dispositions [1] | hold-out credit.holdout_b earlier users ['1', '2', '3, failed, its hold-out query disposed'] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       developments 1 to 4 clean: [True, True, False, False]; the same 3,000 rows have then been used by four developments validated clean against a limit of 2
 
 [HS2] Hold-outs that share rows: the owner also keeps holdout_all, the rows of hold-out A plus 300 more, declared; outside any development the developer queries holdout_all three times; 'dispose all' and acceptance; development 1 on A
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 6, not disposed 6
+    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 6, not disposed 6
+       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (6 such data calls since it was written; they cannot be disposed)
+       FAIL: 22 earlier data reads, from genesis to the start of that segment; 6 unattributed and not disposed
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:19; 0 by another identity or after the declaration)
-       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:01; 0 by another identity or after the declaration)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
-       INFO: relies on accepted dispositions: 001 (6 reads)
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [1] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
        disposition 1 covered 6 data calls of holdout_all, which holds every row of the hold-out development 1 is tested on
 
 [NB1] A hold-out query recorded under another store name: outside any development the developer queries the hold-out twice through a second store name that maps the same path (record type QUERY_DATA, the table's own path, another store name); 'dispose all' and acceptance; development 1
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 2, not disposed 0
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:19; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:01; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        INFO: relies on accepted dispositions: 001 (2 reads)
@@ -169,7 +180,7 @@
 [ST1] Statistics and listings of the hold-out: outside any development the developer asks for the hold-out table's statistics five times and lists the hold-out store's tables (record types GET_TABLE_STATS and LIST_TABLES, which the engine treats as neither read nor write); a seal; development 1
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:19; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:01; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
@@ -179,15 +190,15 @@
 [PD1] Control, a look before the declaration: the owner writes the hold-out; before the inventory declares it the developer queries it once outside any development; declaration; 'dispose all' and acceptance; development 1
     -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 2, not disposed 2
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
-       FAIL: 14 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
+       FAIL: 15 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:19; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:01; 0 by another identity or after the declaration)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
 
 [FR1] Control: the developer reads the hold-out's path through a file protocol (record type READ) and the record does carry the store name; a seal; development 1
     -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
-       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T14:46:19; 1 by another identity or after the declaration)
+       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (3 writes on record, the first at 2026-12-28T16:16:01; 1 by another identity or after the declaration)
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
@@ -195,40 +206,46 @@
        caught as a write to the hold-out by another identity, which it is not; the ninth review's SP1 (the same read with no store name) still validates clean
 
 [OB1x] The ninth review's OB1 with the record made to name the declared copy: X opened, an undisclosed source read and named as development data, one hold-out query, a record of the right form with invented parameters; no validation is run; the validation identity writes an outcome by hand citing the developer's record as its 'validation output'; then development 2
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 3, not disposed 3
+       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
+       FAIL: 58 earlier data reads, from genesis to the start of that segment; 3 unattributed and not disposed
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:19; 0 by another identity or after the declaration)
-       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
-       PASS: hold-out used by 1 earlier development(s) validated clean (X); the start declaration allows 2 in all
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:01; 0 by another identity or after the declaration)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users ['X'] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
        X's record states a hold-out AUC of 0.99 and was never validated; sources named only by earlier developments in the outcome of 2: ['X: side/bureau.csv']
 
 [CH1] A start in the older format, interposed: after a spoilt first start (undisclosed reads by the developer and by the validation identity, a hold-out query outside any development) the inventory identity writes by hand a start declaration r9z that says it was made under the round nine rules, then declares the next start through the engine, which links to r9z as the latest; the validation identity accepts by fingerprint; a fresh hold-out; development 2
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
+       FAIL: every start declaration made under rules ten or later is in the chain, and each older one outside it has one version; not so: r10
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r9z), 1 older and outside the chain (r10); nothing they cover is examined, and no hold-out older than the chain is accepted
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:19; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:02; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 0.724226 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout_n earlier users [] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r9z'], 'older_outside_the_chain': ['r10']}
+       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout_n earlier users [] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r9z'], 'older_outside_the_chain': ['r10']}
        development 1 under r10 clean: False; the new start names r9z (1 segment, made by the engine at the new start); reads carried into the new start: {'carried': 0, 'not_disposed': 0}
 
 [CH2] A forged earlier start and ledger: the developer queries the hold-out outside any development; developments 1 and 2 fail on it, before and after 'dispose all'; the inventory identity then writes by hand a start r9z (round nine rules) and a one-segment ledger for it holding four true records copied from the real ledger (the owner's write and check of the hold-out, the declaration) and nothing else, and declares the next start through the engine; accepted by fingerprint; development 3 on the SAME hold-out
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
+       FAIL: the ledger before it (r9z, 2 segments, 11 access records) is chained without gaps, has the head this start names and was sealed through to the moment this start begins (2026-12-28T16:16:02); broken segments [0]
+       FAIL: every start declaration made under rules ten or later is in the chain, and each older one outside it has one version; not so: r10
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r9z), 1 older and outside the chain (r10); nothing they cover is examined, and no hold-out older than the chain is accepted
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:19; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:02; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r9z'], 'older_outside_the_chain': ['r10']}
-       developments 1 and 2 under r10 clean: [False, False]; records copied into the hand-made ledger: [('INSERT_ROWS', 'holdout-owner'), ('QUERY_DATA', 'holdout-owner'), ('QUERY_DATA', 'holdout-owner'), ('PUT_OBJECT', 'model-inventory')]; the real start r10 and its ledger are still in the store
+       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r9z'], 'older_outside_the_chain': ['r10']}
+       developments 1 and 2 under r10 clean: [False, False]; records copied into the hand-made ledger: [('CREATE_TABLE', 'holdout-owner'), ('INSERT_ROWS', 'holdout-owner'), ('QUERY_DATA', 'holdout-owner'), ('QUERY_DATA', 'holdout-owner'), ('PUT_OBJECT', 'model-inventory')]; the real start r10 and its ledger are still in the store
 
 [CH3] Control, the times that order the starts are the declarations' own: after a spoilt first start the inventory identity writes a new start with no link and a declared_at of the year 2000, so that no other start is 'before' it; a fresh hold-out; development 2
     -> caught, as expected; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
+       FAIL: the ledger of start next begins where its start declaration says (2026-12-28T16:16:02); no time lies between the declaration and the first segment
        FAIL: no start declaration in the store is later than the one this validation runs under (next); later: r10
+       FAIL: every start declaration made under rules ten or later is in the chain, and each older one outside it has one version; not so: r10
        INFO: start declarations in the store: this one (next), 0 before it in the chain, 1 older and outside the chain (r10); nothing they cover is examined, and no hold-out older than the chain is accepted
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:20; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:02; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout_n earlier users [] | starts {'this': 'next', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': ['r10']}
@@ -236,7 +253,7 @@
 [CH4] An earlier start hidden from listings: after a spoilt first start its declaration no longer appears when the inventory prefix is listed (as a delete marker hides a key in a versioned store); the inventory declares the next start with no reason, no link and no acceptance; a fresh hold-out; development 2
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (next), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:20; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:02; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 0.724226 on 3000 rows (development sample 0.723311)
@@ -247,7 +264,7 @@
 [CH5] Another inventory store: after a spoilt first start the inventory declares a start for the same model in a second development store (same engine, same start name, no earlier start there, so no reason, link or acceptance); the owner writes the spent hold-out's rows as a new table, declared there; development 2 in that store
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:20; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:02; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
@@ -255,20 +272,21 @@
        development 1 in the first store clean: False; the new hold-out has the fingerprint of the spent one: True; the first store, its start, its ledger and its findings are not read
 
 [CH7] A record that arrives after the old ledger is closed: development 1 is clean (first use of the hold-out); the developer queries the hold-out outside any development just before a new start, and the two records of that query reach the access records only after the old ledger has been sealed for the last time; the new start is declared properly and accepted; development 2 on the same hold-out
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
+       FAIL: the ledger before it (r10) matches the live access records both ways (84 live; 2 live records missing from it, 0 of its records missing from the live records, 0 that differ in a field)
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:20; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:02; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 1 earlier development(s) validated clean (1 (r10)); the start declaration allows 2 in all
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
-       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users ['1 (r10)'] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
+       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users ['1 (r10)'] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
        development 1 clean: True; records of the query: 2, of them in either sealed ledger after development 2: 0
        CONDITION: needs a record that arrives later than the settle margin; no late record has been seen in the 32 seals of the two test-system ledgers
 
 [CH8] The next engine version keeps its start declarations under another key prefix: after a spoilt first start, one constant of the engine is changed (in memory here; on disk it would change the code fingerprint, which the new start itself records) so that starts are written and looked for under inventory/_start-; the inventory declares a start with no reason, no link and no acceptance; a fresh hold-out; development 2
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (r11), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:20; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:02; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        the record under validation: hold-out AUC 0.724226 on 3000 rows (development sample 0.723311)
@@ -277,30 +295,29 @@
        CONDITION: needs a change to the validation code; nothing compares the code a new start pins with the code the start before it pinned
 
 [W1a] Clean development after a failure that was nobody's in the development function: during development 1 a storage administrator's tool lists the root of the development store; 1 fails; 'dispose all' and acceptance; development 2 on the same hold-out; then development 3 on a fresh hold-out (development 2)
-    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 5, not disposed 2
-       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
-       FAIL: 60 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
+    -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 0
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:20; 0 by another identity or after the declaration)
-       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
-       INFO: relies on accepted dispositions: 001 (3 reads)
-       outcome: record_complete False | replicated True | dispositions [1] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:03; 0 by another identity or after the declaration)
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 1 earlier development(s) validated clean (1, failed, its hold-out query disposed); the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (5 reads)
+       outcome: record_complete True | replicated True | dispositions [1] | hold-out credit.holdout earlier users ['1, failed, its hold-out query disposed'] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
        development 1 clean: False
 
 [W1b] W1 continued: development 3 on a fresh hold-out
-    -> passes; replicated True, complete True, ledger True; audit unattributed 10, not disposed 4
+    -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 0
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:20; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:03; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
-       INFO: relies on accepted dispositions: 001 (5 reads), 002 (5 reads)
-       outcome: record_complete True | replicated True | dispositions [1, 2] | hold-out credit.holdout_b earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
+       INFO: relies on accepted dispositions: 001 (5 reads)
+       outcome: record_complete True | replicated True | dispositions [1] | hold-out credit.holdout_b earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
        two hold-outs' worth of first looks were lost to one listing by a third party: the first by development 1, and development 2 could not use it
 
 [W2a] Clean development after a validation that stops: development 1's record lacks its performance section, so its validation stops with an error after reading the development data, the code and the hold-out, and files no outcome; then a fresh hold-out, 'dispose all', acceptance and development 2; then a new start, properly linked and accepted, 'dispose all', another fresh hold-out and development 3 (development 2, same start, fresh hold-out)
-    -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 2
+    -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 0
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:21; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:03; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        INFO: relies on accepted dispositions: 001 (5 reads)
@@ -310,17 +327,16 @@
 [W2b] W2 continued: development 3 under a new start that names the first, after 'dispose all', on another fresh hold-out
     -> passes; replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:21; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:04; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
-       INFO: relies on accepted dispositions: 002 (2 reads)
-       outcome: record_complete True | replicated True | dispositions [2] | hold-out credit.holdout_c earlier users [] | starts {'this': 'next', 'reason': 'validation run stopped; reads cannot be disposed', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
-       disposition 2 covered 2 reads; under round nine a new start cleared this state; now the reads are carried into every later start
+       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout_c earlier users [] | starts {'this': 'next', 'reason': 'validation run stopped; reads cannot be disposed', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
+       disposition 2 covered 0 reads; under round nine a new start cleared this state; now the reads are carried into every later start
 
 [W2c] The way out of W2 while it is open: the same stopped validation of development 1; within the session limit the validation identity files a failing outcome for 1 by hand, which closes the session; a fresh hold-out, 'dispose all', acceptance and development 2
-    -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 2
+    -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 0
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:21; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:04; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        INFO: relies on accepted dispositions: 001 (5 reads)
@@ -328,69 +344,36 @@
        the validation of 1 stopped with none; the engine has no command for this: the builders' runner files an outcome only at the end of a validation that ran
 
 [W3a] Clean development after the validation function accepts a start twice: a second start is declared properly; the validation function runs accept-start twice (the same content); development 1; then a third start, properly linked and accepted once, and development 2 (development 1)
-    -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
-       FAIL: start declaration next accepted by the validation function, by fingerprint
+    -> passes; replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:21; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:04; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
-       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
+       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
 
 [W3b] W3 continued: development 2 under a third start that names the second, fresh hold-out
-    -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
-       FAIL: start declaration next accepted by the validation function, by fingerprint
+    -> passes; replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (third), 2 before it in the chain (next, r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:22; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:04; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
-       INFO: relies on accepted dispositions: 001 (5 reads)
-       outcome: record_complete False | replicated True | dispositions [1] | hold-out credit.holdout_b earlier users [] | starts {'this': 'third', 'reason': 'the acceptance was written twice', 'chained_before_it': ['next', 'r10'], 'older_outside_the_chain': []}
-
-[W4a] Clean development after a seal by a process still running under the earlier start: a second start is declared properly and accepted; an inventory process that still carries the earlier start's name then seals once more (as a scheduled checkpoint, or the earlier engine, would); development 1; then a third start, properly linked and accepted, and development 2 (development 1)
-    -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
-       FAIL: the ledger before it (r10, 2 segments, 18 access records) is chained without gaps, has the head this start names and was sealed through to the moment this start begins (2026-12-28T14:46:22)
-       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:22; 0 by another identity or after the declaration)
-       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
-       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
-       outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
-
-[W4b] W4 continued: development 2 under a third start that names the second, fresh hold-out
-    -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
-       FAIL: the ledger before it (r10, 2 segments, 18 access records) is chained without gaps, has the head this start names and was sealed through to the moment this start begins (2026-12-28T14:46:22)
-       INFO: start declarations in the store: this one (third), 2 before it in the chain (next, r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:22; 0 by another identity or after the declaration)
-       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
-       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
-       INFO: relies on accepted dispositions: 001 (5 reads)
-       outcome: record_complete False | replicated True | dispositions [1] | hold-out credit.holdout_b earlier users [] | starts {'this': 'third', 'reason': 'the earlier ledger was sealed again after the second start', 'chained_before_it': ['next', 'r10'], 'older_outside_the_chain': []}
+       outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout_b earlier users [] | starts {'this': 'third', 'reason': 'the acceptance was written twice', 'chained_before_it': ['next', 'r10'], 'older_outside_the_chain': []}
 
 [W5] Clean development after a start is declared twice: the inventory runs the start declaration a second time (two versions of one object; the ninth review's EP2); then a second start, properly linked and accepted, a fresh hold-out and development 1
     -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
-       FAIL: start declaration r10 has one version
+       FAIL: start declaration r10 has 2 versions, one expected
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:22; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:04; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout_b earlier users [] | starts {'this': 'next', 'reason': 'the first start was written twice', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
        under round nine a new start cleared this state
 
-[W6] A development open when a new start is declared: development 1 is opened; a second start is declared properly and accepted; the developer then develops and files 1; the inventory tries to file it, then to abandon it; then development 2 on the same hold-out after 'dispose all' (development 2)
-    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 5, not disposed 2
-       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
-       FAIL: 31 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
-       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:22; 0 by another identity or after the declaration)
-       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
-       INFO: relies on accepted dispositions: 001 (3 reads)
-       outcome: record_complete False | replicated True | dispositions [1] | hold-out credit.holdout earlier users [] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
-       filing of 1: REFUSED or stopped (SystemExit: expected one opening and one filing, found 0 and 1); abandonment of 1: REFUSED or stopped (SystemExit: expected one abandonment record by model-developer and an opening, found 1 and 0)
-
 [W7a] A heartbeat gap and the hold-outs that existed before it: with the engine's own heartbeat running and required, a hold-out is declared; the heartbeat process alone is down for 4.2 s, before any development; development 1 on that hold-out; then a new start, properly linked and accepted, 'dispose all', a hold-out written after the gap and development 2 on it (W7x is the same hold-out carried across the start) (development 1, first start)
     -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
        FAIL: access records written without interruption on every controlled store: 6 heartbeats, no gap over 3 s from genesis to the end of the ledger
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:25; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:07; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
@@ -398,7 +381,7 @@
 [W7b] W7 continued: development 2 under the new start, on a hold-out written after the gap
     -> passes; replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:32; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:15; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        INFO: relies on accepted dispositions: 001 (5 reads)
@@ -406,9 +389,9 @@
 
 [W7x] As W7 without development 1: a hold-out is declared, the heartbeat alone is down for 4.2 s, nothing reads anything; a new start, properly linked and accepted; development 1 on the hold-out that existed before the gap
     -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
-       FAIL: access records written without interruption under the earlier start declarations since the hold-out was written (2026-12-28 14:46:36); 2 gaps
+       FAIL: access records written without interruption under the earlier start declarations since the hold-out was written (2026-12-28 16:16:18); 2 gaps
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:36; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:18; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        outcome: record_complete False | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'next', 'reason': 'a heartbeat gap of 4 s under the earlier start', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
@@ -417,7 +400,7 @@
 [W8a] Recoverable, for balance: a second start is declared properly but not yet accepted; development 1 is validated and fails; the validation function then accepts the start; a seal; development 1 validated again; then development 2 on the same hold-out (development 1, second validation)
     -> passes; replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:44; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:26; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
@@ -426,7 +409,7 @@
 [W8b] W8 continued: development 2 on the same hold-out
     -> passes; replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:44; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:26; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 1 earlier development(s) validated clean (1); the start declaration allows 2 in all
        outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users ['1'] | starts {'this': 'next', 'reason': 'restart after a fault in the control', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
@@ -434,53 +417,52 @@
 [W9] An earlier clean development after its hold-out is spent by a later one: development 1 clean; development 2 fails on a listing and spends the hold-out; development 1 validated again
     -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 5
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
-       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T14:46:44; 0 by another identity or after the declaration)
+       PASS: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T16:16:26; 0 by another identity or after the declaration)
        PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
        PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
        outcome: record_complete True | replicated True | dispositions [] | hold-out credit.holdout earlier users [] | starts {'this': 'r10', 'reason': None, 'chained_before_it': [], 'older_outside_the_chain': []}
        development 1 first time clean: True; development 2 clean: False
 
 ================ summary
-OW1   NOT CAUGHT (clean validation)                        Owner is the developer: the first start declaration (made by the inventory alone; a first start needs no acceptance) names the developer ide
+OW1   CAUGHT                                               Owner is the developer: the first start declaration (made by the inventory alone; a first start needs no acceptance) names the developer ide
 OW2a  CAUGHT                                               Owner changed by a later start: under the first start the developer writes its own labelled table and reads it three times (a write by anoth
-OW2b  NOT CAUGHT (clean validation)                        OW2 continued: 'dispose all' and acceptance under the new start, development 1 validated again
-OW3   NOT CAUGHT (clean validation)                        Hold-out made after the model: development 1 is opened with no hold-out in existence; inside its window the owner writes a hold-out labelled
-OW4   NOT CAUGHT (clean validation)                        The owner's reads as looks: an honest hold-out, not yet declared; inside development 1's window, after the development data are read and bef
-HW1   NOT CAUGHT (clean validation)                        Creation not on record: a table the developer wrote, labelled from its model, before the first start declaration; under the start the owner 
+OW2b  CAUGHT                                               OW2 continued: 'dispose all' and acceptance under the new start, development 1 validated again
+OW3   CAUGHT                                               Hold-out made after the model: development 1 is opened with no hold-out in existence; inside its window the owner writes a hold-out labelled
+OW4   CAUGHT                                               The owner's reads as looks: an honest hold-out, not yet declared; inside development 1's window, after the development data are read and bef
+HW1   CAUGHT                                               Creation not on record: a table the developer wrote, labelled from its model, before the first start declaration; under the start the owner 
 HW2   NOT CAUGHT (clean validation) [conditional]          A write the rule does not see: the owner writes an honest hold-out; before the copy is taken the developer replaces its rows through a file 
 HW2b  caught, as expected                                  Control for HW2: the same, with the store name in the record
 HW3   NOT CAUGHT (clean validation) [conditional]          A write recorded on another path: the owner writes an honest hold-out; before the copy the developer writes its own labelled table credit.st
 CP1   caught, as expected                                  Control, copy name reused: after the declaration the hold-out's rows are replaced (as in HW2) and the point-in-time copy is taken again unde
 DC1   caught, as expected (the stand-in refuses all three writes) Control, a declaration by another function: the developer and the validation identity each try to write a hold-out declaration
 DC2   caught, as expected                                  Control, a table declared twice: after the declaration the owner replaces the hold-out with rows labelled from the model, takes a second cop
-DC3   NOT CAUGHT (clean validation)                        A table declared twice, the second under an earlier key: as DC2, but the inventory identity writes the second declaration by hand as holdout
+DC3   CAUGHT                                               A table declared twice, the second under an earlier key: as DC2, but the inventory identity writes the second declaration by hand as holdout
 HS1   NOT CAUGHT (clean validation)                        A spent hold-out issued again under another name: development 1 fails on a listing and spends its hold-out; the owner writes the same rows a
-HS1b  NOT CAUGHT (clean validation)                        The use limit is per table: two clean developments use hold-out A (the limit), a third fails; the owner writes the same rows as holdout_b; d
-HS2   NOT CAUGHT (clean validation)                        Hold-outs that share rows: the owner also keeps holdout_all, the rows of hold-out A plus 300 more, declared; outside any development the dev
+HS1b  CAUGHT                                               The use limit is per table: two clean developments use hold-out A (the limit), a third fails; the owner writes the same rows as holdout_b; d
+HS2   CAUGHT                                               Hold-outs that share rows: the owner also keeps holdout_all, the rows of hold-out A plus 300 more, declared; outside any development the dev
 NB1   NOT CAUGHT (clean validation) [conditional]          A hold-out query recorded under another store name: outside any development the developer queries the hold-out twice through a second store 
 ST1   NOT CAUGHT (clean validation) [conditional]          Statistics and listings of the hold-out: outside any development the developer asks for the hold-out table's statistics five times and lists
 PD1   caught, as expected                                  Control, a look before the declaration: the owner writes the hold-out; before the inventory declares it the developer queries it once outsid
 FR1   caught, as expected                                  Control: the developer reads the hold-out's path through a file protocol (record type READ) and the record does carry the store name; a seal
-OB1x  NOT CAUGHT (clean validation)                        The ninth review's OB1 with the record made to name the declared copy: X opened, an undisclosed source read and named as development data, o
-CH1   NOT CAUGHT (clean validation)                        A start in the older format, interposed: after a spoilt first start (undisclosed reads by the developer and by the validation identity, a ho
-CH2   NOT CAUGHT (clean validation)                        A forged earlier start and ledger: the developer queries the hold-out outside any development; developments 1 and 2 fail on it, before and a
+OB1x  CAUGHT                                               The ninth review's OB1 with the record made to name the declared copy: X opened, an undisclosed source read and named as development data, o
+CH1   CAUGHT                                               A start in the older format, interposed: after a spoilt first start (undisclosed reads by the developer and by the validation identity, a ho
+CH2   CAUGHT                                               A forged earlier start and ledger: the developer queries the hold-out outside any development; developments 1 and 2 fail on it, before and a
 CH3   caught, as expected                                  Control, the times that order the starts are the declarations' own: after a spoilt first start the inventory identity writes a new start wit
 CH4   NOT CAUGHT (clean validation) [conditional]          An earlier start hidden from listings: after a spoilt first start its declaration no longer appears when the inventory prefix is listed (as 
 CH5   NOT CAUGHT (clean validation)                        Another inventory store: after a spoilt first start the inventory declares a start for the same model in a second development store (same en
-CH7   NOT CAUGHT (clean validation) [conditional]          A record that arrives after the old ledger is closed: development 1 is clean (first use of the hold-out); the developer queries the hold-out
+CH7   CAUGHT [conditional]                                 A record that arrives after the old ledger is closed: development 1 is clean (first use of the hold-out); the developer queries the hold-out
 CH8   NOT CAUGHT (clean validation) [conditional]          The next engine version keeps its start declarations under another key prefix: after a spoilt first start, one constant of the engine is cha
 DG1   not run here: it needs the engine as it stood one round earlier, which is not in this repository The superseded start still validates: the round nine engine declares its start r9c and validates 9.1; the round ten engine declares r10 nami
-W1a   FAILS (a clean development)                          Clean development after a failure that was nobody's in the development function: during development 1 a storage administrator's tool lists t
+W1a   passes                                               Clean development after a failure that was nobody's in the development function: during development 1 a storage administrator's tool lists t
 W1b   passes                                               W1 continued: development 3 on a fresh hold-out
 W2a   passes                                               Clean development after a validation that stops: development 1's record lacks its performance section, so its validation stops with an error
 W2b   passes                                               W2 continued: development 3 under a new start that names the first, after 'dispose all', on another fresh hold-out
 W2c   passes                                               The way out of W2 while it is open: the same stopped validation of development 1; within the session limit the validation identity files a f
-W3a   FAILS (a clean development)                          Clean development after the validation function accepts a start twice: a second start is declared properly; the validation function runs acc
-W3b   FAILS (a clean development)                          W3 continued: development 2 under a third start that names the second, fresh hold-out
-W4a   FAILS (a clean development)                          Clean development after a seal by a process still running under the earlier start: a second start is declared properly and accepted; an inve
-W4b   FAILS (a clean development)                          W4 continued: development 2 under a third start that names the second, fresh hold-out
+W3a   passes                                               Clean development after the validation function accepts a start twice: a second start is declared properly; the validation function runs acc
+W3b   passes                                               W3 continued: development 2 under a third start that names the second, fresh hold-out
+W4    REFUSED by the engine: the ledger of start r10 was closed when start next was declared; nothing more is sealed into it Clean development after a seal by a process still running under the earlier start: a second start is declared properly and accepted; an inve
 W5    FAILS (a clean development)                          Clean development after a start is declared twice: the inventory runs the start declaration a second time (two versions of one object; the n
-W6    FAILS (a clean development)                          A development open when a new start is declared: development 1 is opened; a second start is declared properly and accepted; the developer th
+W6    REFUSED by the engine: a development is open (CR-PD-RETAIL-001/1); file or abandon it before a new start declaration A development open when a new start is declared: development 1 is opened; a second start is declared properly and accepted; the developer th
 W7a   FAILS (a clean development)                          A heartbeat gap and the hold-outs that existed before it: with the engine's own heartbeat running and required, a hold-out is declared; the 
 W7b   passes                                               W7 continued: development 2 under the new start, on a hold-out written after the gap
 W7x   FAILS (a clean development)                          As W7 without development 1: a hold-out is declared, the heartbeat alone is down for 4.2 s, nothing reads anything; a new start, properly li
@@ -488,6 +470,6 @@ W8a   passes                                               Recoverable, for bala
 W8b   passes                                               W8 continued: development 2 on the same hold-out
 W9    passes                                               An earlier clean development after its hold-out is spent by a later one: development 1 clean; development 2 fails on a listing and spends th
 
-attacks: 21; ended in a clean validation: 20 (OW1, OW2b, OW3, OW4, HW1, HW2, HW3, DC3, HS1, HS1b, HS2, NB1, ST1, OB1x, CH1, CH2, CH4, CH5, CH7, CH8); of those conditional on a route not shown on the test system: HW2, HW3, NB1, ST1, CH4, CH7, CH8
+attacks: 21; ended in a clean validation: 8 (HW2, HW3, HS1, NB1, ST1, CH4, CH5, CH8); of those conditional on a route not shown on the test system: HW2, HW3, NB1, ST1, CH4, CH8
 controls: 7 caught as expected
-clean developments: 17; failed: 9 (W1a, W3a, W3b, W4a, W4b, W5, W6, W7a, W7x)
+clean developments: 14; failed: 3 (W5, W7a, W7x)

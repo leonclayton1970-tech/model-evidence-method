@@ -86,8 +86,7 @@ def test_failed_development_spends_its_holdout():                            # a
     root, s = world()
     out, ok = dev_cycle(s, "1", during=lambda s: s[DEV].list_keys(B, "development/"))
     assert failed(out, "no object listings"), out
-    dispose_all(s, "development 1 rejected")
-    out, ok = dev_cycle(s, "2")
+    out, ok = dev_cycle(s, "2")                                               # nothing disposed: the hold-out is spent
     assert not clean(ok) and failed(out, SPENT) and "NOT VALIDATED 1" in str(out), out
 
 
@@ -98,8 +97,10 @@ def test_a_fresh_holdout_is_the_way_on():
     n, k = dispose_all(s, "development 1 rejected; hold-out spent, a fresh one declared")
     out, ok = cycle_on(s, "2", B_TAB, B_SNAP)
     assert clean(ok) and ok["dispositions_relied_on"] == [n] and ok["holdout"]["table"].endswith(B_TAB), out
-    out, ok = dev_cycle(s, "3")                                              # and the spent one stays spent
-    assert failed(out, SPENT), out
+    # Round eleven: development 1's own hold-out query was disposed with the rest, so it counts as one use of
+    # the first hold-out and no longer spends it (tests/test_round11.py has the rule and its limits).
+    out, ok = dev_cycle(s, "3")
+    assert clean(ok) and ok["holdout"]["earlier_users"] == ["1, failed, its hold-out query disposed"], out
 
 
 def test_validation_identity_cannot_accept_the_disposition_of_its_own_read():   # ninth review, DS4

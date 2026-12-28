@@ -1,0 +1,14 @@
+  models  how they take turns                     developments  validated clean  of them with nothing left unexplained  failed  first to fail
+  ------  --------------------------------------  ------------  ---------------  -------------------------------------  ------  -----------------------
+       1  one at a time                                      2                2                                      2       0  none
+       2  one at a time                                      4                0                                      0       4  model 1 development 1.0
+       4  one at a time                                      8                0                                      0       8  model 1 development 1.0
+       8  one at a time                                     16                0                                      0      16  model 1 development 1.0
+       1  all open at once                                   2                2                                      2       0  none
+       2  all open at once                                   4                0                                      0       4  model 1 development 1.0
+       4  all open at once                                   8                0                                      0       8  model 1 development 1.0
+       8  all open at once                                  16                0                                      0      16  model 1 development 1.0
+       1  one at a time, others' reads set aside             2                2                                      2       0  none
+       2  one at a time, others' reads set aside             4                1                                      1       3  model 2 development 1.0
+       4  one at a time, others' reads set aside             8                1                                      1       7  model 2 development 1.0
+       8  one at a time, others' reads set aside            16                1                                      1      15  model 2 development 1.0

@@ -3,7 +3,7 @@ import importlib.util, os, sys, time, traceback
 root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(root, "engine")); sys.path.insert(0, os.path.join(root, "tests"))
 tot = {}
-for name in ("test_round5", "test_round9", "test_round10", "test_review_outside", "test_offline"):
+for name in ("test_round5", "test_round9", "test_round10", "test_round11", "test_conformance", "test_review_outside", "test_offline"):
     spec = importlib.util.spec_from_file_location(name, os.path.join(root, "tests", name + ".py"))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     ok = bad = 0

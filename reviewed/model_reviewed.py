@@ -64,6 +64,9 @@ def design(t):
     return X, t[TARGET].to_numpy().astype(np.float64)
 
 
+LAST_FIT = {}       # how the last call of estimate ended, for the record and for the validation
+
+
 def estimate(t, iters=25):
     X, y = design(t)
     mu, sd = X[:, 1:].mean(0), X[:, 1:].std(0)
@@ -72,7 +75,9 @@ def estimate(t, iters=25):
     for _ in range(iters):
         p = 1 / (1 + np.exp(-Xs @ b))
         w = p * (1 - p)
-        b = b + np.linalg.solve(Xs.T @ (Xs * w[:, None]), Xs.T @ (y - p))
+        step = np.linalg.solve(Xs.T @ (Xs * w[:, None]), Xs.T @ (y - p))
+        b = b + step
+    LAST_FIT.update(iterations=iters, last_step=float(np.abs(step).max()))      # on the standardised scale
     return {"intercept": float(b[0] - (b[1:] * mu / sd).sum()), **{c: float(b[i + 1] / sd[i]) for i, c in enumerate(FEATURES)}}
 
 
@@ -110,12 +115,18 @@ def develop(store, cfg):
         k = f"{cfg['prefix']}-undisclosed/bureau-extract.csv"
         v, _ = store.put_object(dev_bucket, k, csv_bytes(synthetic(500, seed=7, start_id=9 * 10**6)))
         store.get_object(dev_bucket, k, v)
+    # The model is finished before the hold-out is looked at: the estimates are filed as a candidate first, so
+    # the access records show that write before the hold-out query (outside review, 28 Dec 2026).
+    coef, fit = estimate(dev), dict(LAST_FIT)
+    cand_key = f"model-candidates/{cfg['model_id']}/{cfg['version']}.json"
+    cand = json.dumps({"model_id": cfg["model_id"], "version": cfg["version"], "parameter_estimates": coef, "fit": fit},
+                      indent=1, allow_nan=False).encode()
+    cand_version, _ = store.put_object(dev_bucket, cand_key, cand)
     # Hold-out sample as a table, read as it stood in a named snapshot.
     held, rid = store.read_table(db_bucket, cfg["schema"], cfg["table"], snapshot=snap)
     data_used.append({"kind": "table", "bucket": db_bucket, "schema": cfg["schema"], "table": cfg["table"],
                       "snapshot": snap, "rows": held.num_rows, "digest": table_digest(held), "request_id": rid,
                       "purpose": "hold-out sample for performance testing"})
-    coef = estimate(dev)
     code = open(__file__, "rb").read()
     code_key = f"code/{sha256(code)}/model.py"
     code_version, _ = store.put_object(dev_bucket, code_key, code)      # the code, filed beside the data it ran on
@@ -123,11 +134,12 @@ def develop(store, cfg):
         "model_id": cfg["model_id"], "version": cfg["version"], "model_owner": cfg["model_owner"],
         "intended_use": cfg["intended_use"], "model_tier": cfg["model_tier"],
         "development": {"started": started.isoformat(), "finished": now().isoformat(), "developer_identity": store.login,
-                        "method": "logistic regression, IRLS, float64, 25 iterations", "code_sha256": sha256(code),
+                        "method": "logistic regression, IRLS, float64, 25 iterations", "fit": fit, "code_sha256": sha256(code),
                         "code_commit": cfg.get("commit", "uncommitted"), "python": platform.python_version(),
                         "numpy": np.__version__, "pyarrow": pa.__version__},
         "code_filed": {"bucket": dev_bucket, "key": code_key, "version_id": code_version, "sha256": sha256(code)},
         "data_used_in_development": data_used,
+        "candidate_filed": {"bucket": dev_bucket, "key": cand_key, "version_id": cand_version, "sha256": sha256(cand)},
         "parameter_estimates": coef,
         "performance": {"development": performance(coef, dev), "hold_out": performance(coef, held)},
     }

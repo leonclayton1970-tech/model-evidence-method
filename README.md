@@ -1,12 +1,12 @@
 # Which data did the model see
 
-This is a prototype of a method, with working code. It lets a bank's independent validation challenge the developer's account of which data a model's development read against the storage system's own record of every read, and replicate the parameter estimation of a synthetic credit model. Whether that data covers the population the model should have been built on is a separate test, and this does not make it. It runs on a laptop. It is put here to be attacked, and it comes with the attacks that already get through.
+This is a prototype of a method, with working code. It makes the storage system the sceptical third party in model validation. It lets a bank's independent validation challenge the developer's account of which data a model's development read against the storage system's own record of every read, and replicate the parameter estimation of a synthetic credit model. Whether that data covers the population the model should have been built on is a separate test, and this does not make it. It runs on a laptop. It is put here to be attacked, and it comes with the attacks that still get through.
 
 ## Who this is for
 
 - **People who validate models at a bank.** You are the reader it was written for. The question for you is whether these are checks you would want, and which of the gaps listed below would matter most in practice.
 - **Model risk management and internal audit.** It shows what evidence of the data used in development could look like when it does not rest on the developer's word.
-- **People who run a bank's storage and data platforms.** The section on what a storage system must be able to do is yours, and the stand-in store shows the whole interface an adapter needs.
+- **People who run a bank's storage and data platforms.** The section on what a storage system must be able to do is yours. `adapters/` holds the interface an adapter has to meet and probes that test a storage system against it.
 - **Anyone who likes breaking things.** Every attack that ends in a clean validation is worth knowing about.
 
 It is not a product and it is not a finished control. Nobody should rely on it as it stands. If you find something, open an issue on this repository.
@@ -15,7 +15,7 @@ It is not a product and it is not a finished control. Nobody should rely on it a
 
 - It was built in December 2026 by people who work for a storage vendor, VAST Data. That is an interest. Nothing in this repository needs that vendor's product or any storage system.
 - The thinking behind it is Leon Clayton's. A claim about which data a model saw should come as something a sceptic can rerun and attack, not as something to take on trust. He chose the problem and directed the work. The code was written by Claude, an AI model made by Anthropic.
-- It is not finished. The last of the builders' reviews tried 21 new ways to get a development that should fail through validation, and 20 of them worked. They are listed below, and you can run each one.
+- It is not finished. The four attack scripts here hold every way the builders' reviews found to get a development that should fail through validation. 28 of those attacks still end in a clean validation. They are listed below, and you can run each one.
 - The model is one logistic regression on generated data. Every hold-out comes from a generator whose settings sit beside the code, so the runs show that the rules fire, not that a first look at real data was protected.
 - The store used here is a stand-in on local disk that imitates a storage system's access records. It says nothing about what a real storage system records or returns.
 
@@ -44,22 +44,31 @@ Four roles, each with its own identity and rights, and a storage system that act
 | Role | What it does | What it may write |
 |---|---|---|
 | Developer | Builds the model and files a model record that names every item of data read | The development data, the code and the model record |
-| Model inventory | Opens and closes each development and seals the access records into a ledger | Inventory entries and ledger segments |
-| Independent validation | Re-estimates the model with its own reviewed implementation and accounts for every read | Validation outcomes |
+| Model inventory | Opens and closes each development and seals the access records into a ledger | Inventory entries, ledger segments, dispositions and closures |
+| Independent validation | Re-estimates the model with its own reviewed implementation and accounts for every read | Validation outcomes, and its acceptance of a start, a disposition or a closure |
 | Hold-out owner | Writes each hold-out and states its fingerprint, which the inventory then declares | Hold-out tables |
 
 The storage system keeps each version of the data unchanged under a retention lock, keeps a point-in-time copy of each hold-out, and records every access by every identity where no user can write.
 
 A validation then checks the following, among other things.
 
-1. The re-estimated parameters match the filed ones, and the filed code is identical to the reviewed implementation.
+1. The re-estimated parameters match the filed ones, the fit converged, and the filed code is identical to the reviewed implementation.
 2. Every item the record names was really read, and every read since the ledger began is explained.
-3. The hold-out was queried once, after all the development data had been read.
-4. The hold-out is one the inventory declared, only its owner wrote it, and it has not been read outside a development that validated clean.
-5. Every ledger segment's fingerprint and its link to the one before recompute correctly.
-6. Each start declaration names the one before it, and the earlier ledger is intact.
+3. The parameter estimates were filed once as a candidate, among the control records, before the hold-out was queried. The hold-out was queried once, after all the development data had been read.
+4. The hold-out is one the inventory declared before the development was opened. Its creation and every write are on record and are its owner's, and its owner is not a developer.
+5. The hold-out has not been read outside a development that validated clean, a validation session, or its owner's check before the declaration. Declared hold-outs with the same fingerprint, or sharing a row that is equal in every column the model uses, are one hold-out with one history and one limit on uses.
+6. Every ledger segment's fingerprint and its link to the one before recompute correctly. Every row lies inside its segment's interval, and a row sealed late lies inside the ledger's own period. The ledger begins where its start declaration says, and it matches the live access records field by field for as long as those are kept.
+7. Each start declaration names the one before it and keeps its hold-out owner and limit on uses. No start made under rules ten or later is left out of the chain. Each earlier ledger is intact up to where the next start closed it and still matches the live records.
 
-A read that nothing explains fails every later development until the inventory records a disposition and the validator accepts it. A hold-out read outside a clean development spends that hold-out, and no disposition brings it back.
+A read that nothing explains fails every later development until the inventory records a disposition and the validator accepts it. A hold-out read outside a development is spent, and no disposition brings it back.
+
+Three states used to fail every later development for good. Each now has a way out that two functions must take on record, and every outcome that relies on one says so.
+
+- **A development that failed.** Its own hold-out query can be set aside by a disposition if it was made once, its record names one hold-out, and the validator has validated the development and filed the failing outcome. It then counts as one use of the hold-out against the limit.
+- **A start declaration written twice.** The inventory records a closure that names every version, and the validator accepts it. It counts only if the versions differ in nothing but their time.
+- **A gap in the heartbeat.** The inventory records a closure that names the store and the interval, and the validator accepts it. For a gap under the current start the validation says in words that what was read in the gap is not on record. For a gap under an earlier start only the outcome's list of closures shows it.
+
+A validation no longer stops on a record it cannot read. It files a failing outcome, and the developments after it can go on once that development's reads have been set aside.
 
 ## Run it
 
@@ -68,14 +77,17 @@ Tested with Python 3.12.3, numpy 2.5.5 and pyarrow 27.0.0, installed fresh from 
 ```
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python tests/run_all.py            # 114 tests
+.venv/bin/python tests/run_all.py            # 214 tests
 .venv/bin/python demo/run_demo.py            # one whole run across two start declarations
 .venv/bin/python attacks/review_1.py .       # the first review's attacks, with the builders' additions
 .venv/bin/python attacks/review_2.py .       # the second review's attacks
-.venv/bin/python attacks/review_3.py .       # the third review's attacks, the newest
+.venv/bin/python attacks/review_3.py .       # the third review's attacks
+.venv/bin/python attacks/review_4.py .       # the fourth review's attacks, on round eleven itself
+.venv/bin/python adapters/conformance.py     # the probes a storage system must pass, run on the stand-in
+.venv/bin/python scale/run_scale.py          # several models in one pair of stores, a long ledger, expired records
 ```
 
-On the workstation this copy was built on, the tests took about 12 seconds, the demonstration about 15 and each attack script under a minute.
+On the workstation this copy was built on, the tests took about 25 seconds, the demonstration about 15, each attack script under a minute and the scale runs about two minutes.
 
 The folder `outputs/` holds what each of these printed when this copy was built. Every figure on this page comes from those files.
 
@@ -86,14 +98,14 @@ The folder `outputs/` holds what each of these printed when this copy was built.
 | Development | What happens | Result |
 |---|---|---|
 | 1.01 | A clean development on hold-out A | Passes |
-| 1.02 | The developer lists the development store | Fails, and is then set aside by a disposition |
+| 1.02 | The developer lists the development store, on hold-out B | Fails. A disposition sets it aside, and its hold-out query counts as one use of B |
 | | The developer queries hold-out D outside any development | Left unexplained |
 | | A second start declaration names the first, gives a reason and is accepted by the validator | |
-| 2.01 | Hold-out B, which 1.02 queried before it failed | Fails. The hold-out is spent, and the unexplained read is carried across the new start |
+| 2.01 | Hold-out B again | Fails. The read left unexplained under the first start is carried across the new start and has no disposition yet |
 | 2.02 | Hold-out A again | Passes, the second use the start declaration allows |
-| 2.03 | Hold-out A a third time | Fails |
+| 2.03 | Hold-out A a third time | Fails. The start declaration allows two uses |
 | 2.04 | The developer adds rows to hold-out C and uses the live table | Fails. The write is on record |
-| 2.05 | Hold-out D | Fails. It was read outside a development under the first start |
+| 2.05 | Hold-out D | Fails. It was read outside any development under the first start, and that cannot be set aside |
 | 2.06 | Hold-out E, which nobody has read | Passes |
 
 ## What still gets through
@@ -102,22 +114,88 @@ Each line names the probes that show it. NOT CAUGHT in an output file means the 
 
 | What | Probes | Script |
 |---|---|---|
-| The same hold-out rows declared under a new name validate clean after the first is spent. A hold-out is known by its table name, not its rows | HS1, HS1b, HS2 | review_3 |
-| A hold-out can be written, read by its owner and declared after the model is estimated | OW3, OW4, DC3 | review_3 |
-| The hold-out owner may be the developer's own identity, and one write by the owner stands for the table's creation | OW1, OW2b, HW1 | review_3 |
-| A start declaration written by hand that claims the old rules ends the chain unchecked. A second pair of stores has a chain of its own | CH1, CH2, CH5 | review_3 |
-| An outcome written by hand under the validator's identity meets every condition | OB1x, OB2, O2 | review_3, review_2, review_1 |
+| A second pair of stores has a chain of start declarations of its own. Nothing outside the stores says which one is the model's | CH5 | review_3 |
+| An outcome written by hand under the validator's identity meets every condition, with or without a candidate | OB2, O2, OB1c | review_2, review_1, review_4 |
+| A hold-out made after an earlier development of the same model, from that development's filed estimates, is fresh if it is declared before the next opening. The hold-out owner is trusted | OW3p | review_4 |
+| The same applicants as a spent hold-out, with one value in each row nudged, are a new hold-out | HScc | review_4 |
+| The owner's queries of a hold-out before its declaration, and the validator's further queries of any declared hold-out inside a session, are explained and never counted | OW4p, VL1 | review_4 |
 | A listing, a read of an object's description or a read through a file protocol passes once a ledger seal lies between it and the next opening | SP1, SP2, SP3, SP4 | review_2 |
 | Narrow or short losses of access records go unseen: one protocol, one identity, a stop shorter than two seconds, a setting changed and put back | HB1, HB2, D1-9, D2 | review_2, review_1 |
-| A read whose record arrives late gives a clean validation at the time, and a forged late record can explain a read away | LR2, LR4a, D4a | review_2, review_1 |
+| A forged late record can explain a read away, and a read whose record arrives late gives a clean validation at the time | LR2, D4a | review_2, review_1 |
 | Hold-out rows used as development data pass when renumbered with one value nudged | N9-6 | review_1 |
 | Two queries in one transaction, one of the live hold-out and one of its copy, pass as one | H1 | review_1 |
 | An identity the inventory does not know, reading a store it does not control, is outside the claim | S1 | review_1 |
-| Seven more routes end clean here but rest on storage behaviour the stand-in only assumes | HW2, HW3, NB1, ST1, CH4, CH7, CH8 | review_3 |
+| Six more routes end clean here but rest on storage behaviour the stand-in only assumes | HW2, HW3, NB1, ST1, CH4, CH8 | review_3 |
 
-The method also fails work that did nothing wrong, and most of it cannot be recovered. In `review_3` 9 of 17 clean developments fail, and in `review_2` 17 probe lines do. Before the fixes that followed the outside review it was 11 of 17. Two probes of a validation that stops half way, W2a and W2b, now pass, because the record they use no longer stops the validation. A validation that stops for another reason still does what they showed. A development that fails after its hold-out query spends that hold-out, even when the failure was another party's listing, a validation that stopped or a late record. A start declared or accepted twice fails every later start.
+One more probe of `review_3`, HS1, still ends clean, and now for a stated reason. A development fails, its hold-out query is set aside and counted as one use, and the same rows under a new name are then used a second time. Both uses are counted against the same rows.
 
-Most of this is fixable in code. None of it has been fixed. The builders stopped after the third review because each review had found about as much as the round before it closed.
+The scale runs add one that no probe script holds. Once the live access records have expired, a ledger segment rewritten beneath the store with every later fingerprint recomputed validates clean.
+
+### What round eleven closed
+
+The builders had stopped after ten rounds. On 28 December 2026 two outside readers asked for the most severe open findings to be fixed, and round eleven did that. These probes ended in a clean validation before it and are caught now.
+
+| What it was | Now | Probes |
+|---|---|---|
+| The hold-out owner could be the developer, and a later start could change the owner | Fails. The owner may not be an identity any development was opened for, and the owner and the limit on uses must stay the same from start to start | OW1, OW2b |
+| A hold-out could be written, read by its owner and declared after the development was opened | Fails. The hold-out must be declared before the development is opened | OW3, OW4 |
+| One write by the owner stood for the table's creation | Fails. The creation must be on record as the table's first write, by the owner | HW1 |
+| A second declaration of a table, written under a key that sorts first, replaced the first | Fails. The declaration that stands is the earliest by the time on record | DC3 |
+| The same rows under a new name were a fresh hold-out | Fails. Declared hold-outs that share a row are one hold-out, with one history and one limit | HS1b, HS2 |
+| A start declaration written by hand in the older form cut the chain | Fails. No start made under rules ten or later may be left out of the chain | CH1, CH2 |
+| A record that arrived after an earlier ledger was closed was never compared | Fails. Each earlier ledger is compared with the live records again for as long as they are kept | CH7 |
+| An empty answer from the live records skipped the comparison | Fails, unless the records have passed their retention | LR4a |
+
+One more probe, OB1x, is caught now, and not because its weakness was fixed. Its hand-made record lacks the candidate that round eleven requires. The same attack with a candidate, OB1c in `review_4`, ends clean.
+
+### What a review of round eleven then found
+
+The builders reviewed round eleven the same day, as they had the rounds before it. That review's script is `attacks/review_4.py`. It is as the reviewer wrote it, but for one probe that reads files not in this repository, which is left out, and one closure brought up to its new form.
+
+It found 18 attacks that ended in a clean validation. Most were near variants of the probes in the table above. One of them, TR1, was caught by round ten and let through by round eleven. 13 of the 18 are fixed and caught now, and 5 are in the table of what still gets through.
+
+| What the review found | Now | Probes |
+|---|---|---|
+| A new start could say where the earlier ledger ended, and a first segment could begin after the start it belonged to, leaving time that no ledger held | Fails. A ledger must begin where its start declaration says | TR1, HO1 |
+| A closure for a start written twice accepted a second version with a higher limit on uses | Fails. The closure must name every version, and they may differ only in their time | SC1b, SC1c |
+| The limit on uses could be raised through a start made under the round ten rules | Fails. Every start in the chain is compared with the one before it | RL1b |
+| A declaration written twice dropped out, which freed a spent hold-out or let a second declaration stand | Fails. The first version of a declaration stands | DC3v, HS1vb |
+| The same rows with a column added or moved were a new hold-out | Fails. Rows are compared on the columns the model uses | HSca, HScb |
+| A filing that was never validated, naming only its hold-out queries, bought a look at every declared hold-out | Fails. The development must have been validated and its record must name one hold-out | FU1a, FU1b |
+| A hold-out spent under the round ten rules came back under round eleven | Fails. Only a development made under round eleven can be counted this way | RT1b |
+| A forged late row dated before the ledger began stood for a table's creation | Fails. A late row must lie inside the ledger's own period | LT1b |
+
+The review also removed each rule from the engine in turn. For 13 of 33 removals every test still passed, so those rules had no test of their own. Tests were added for the rules changed after the review. The rest of that list is not closed, so a passing test run does not show that every rule is in force.
+
+### Clean work that fails
+
+The method also fails work that did nothing wrong. Round eleven gave three such states a way out, made the engine refuse three others, and added states of its own.
+
+- In `review_3`, 14 clean developments run and 3 fail: W5 (a start written twice), W7a and W7x (a heartbeat gap). Each has a way out on record. The probes do not take it, so they still fail. In `review_4`, WX1 and WX2 take it and pass.
+- W4, W6 and WV1 no longer run. The engine refuses to seal a ledger that a later start has closed, refuses a new start while a development is open under the latest one, and refuses to declare again a start that a later one has closed.
+- In `review_2`, 14 probe lines still fail for clean work. Before round eleven it was 17.
+- In `review_4`, 9 of 17 clean-work lines fail. Two are a development that files its candidate outside the control records, which is now a failure by rule, and the honest development after it, which passes once the first one's reads are set aside (WC1). The other seven have no way out.
+
+Those seven are states that round eleven made.
+
+| State | What happens | Probes |
+|---|---|---|
+| A record arrives late for a ledger that a later start has closed | Every development under later starts fails until the live records expire. Round ten passed this | WL1a, WL1b |
+| A declared hold-out's copy can no longer be read | Every development of the model fails, on any hold-out. A hold-out cannot be undeclared | WU1a, WU1b |
+| One row of a fresh hold-out equals a row of a spent one in every column the model uses | The fresh hold-out is spent | WG1 |
+| An older start outside the chain was written twice | Every development fails, and a closure does not help | WS1a, WS1b |
+
+### What round eleven costs
+
+Every rule that lets work continue is also a rule that could be misused. These are the ones a reader should weigh.
+
+- A failed development's hold-out query can be set aside and counted. That is one look at the hold-out for each use the start declaration allows, where round ten allowed none.
+- A closure accepts a heartbeat gap, or a start written twice, on the word of two functions. If both are wrong, or act together, the gap is waved through. The outcome says which closures it relied on.
+- Validation now reads every declared hold-out of the model at each validation, to compare their rows. The cost grows with the number of hold-outs, and the validation identity sees all of them. Its further reads of them inside a session are not counted.
+- The hold-out owner and the limit on uses cannot change from one start to the next. There is no recorded way to change them.
+- The hold-out owner is trusted more than before. Nothing stops an owner from making a hold-out that suits a model already estimated.
+- The first start's ledger may begin up to five seconds after its declared time, to allow for clocks. While the live records are kept, the validation also checks that it begins at the write of the declaration.
+
 
 ## What an outside review found
 
@@ -133,26 +211,47 @@ On 28 December 2026 a different AI model reviewed this repository as first publi
 | The test runner reported success when a test failed | Fixed |
 | A request number made only of digits was read as decimal | Fixed. Request numbers are compared as given, and converting them is the adapter's job |
 | The two requirements were not pinned | Fixed |
-| The hold-out is read before the model is fitted and filed. The ledger shows the order of reads but not when the choice of model was finished | Open |
-| A result of three true flags hides history that is still unresolved. In the demonstration, 2.06 passes while 20 reads are unattributed and 8 of them have no disposition. The outcome's short lists of earlier use look only under the current start declaration | Open |
-| When the live access records return nothing, the comparison with the ledger is skipped, even for recent data | Open. It is LR4a in `review_2` |
-| The key used to match a sealed record with a live one leaves out status, version, protocol and transaction | Open |
-| An outcome is trusted on the word of whoever can write it | Open. It is OB1x and OB2 above |
-| Two models in the same stores interfere, earlier segments are loaded again at every seal, and the heartbeat alone is 172,800 reads a day across two stores | Open |
+| The hold-out is read before the model is fitted and filed. The ledger shows the order of reads but not when the choice of model was finished | Fixed within one development. The estimates are filed as a candidate before the hold-out is queried, and the validation checks the order on record. A hold-out made after an earlier development is still open, as OW3p above |
+| A result of three true flags hides history that is still unresolved. In the demonstration, 2.06 passes while 20 reads are unattributed and 8 of them have no disposition. The outcome's short lists of earlier use look only under the current start declaration | Partly fixed in round eleven. An outcome now says in one field and one line whether history is resolved, and counts the model's hold-outs and how many are spent. An outcome filed for a validation that could not be carried through leaves both empty. The short lists are unchanged |
+| When the live access records return nothing, the comparison with the ledger is skipped, even for recent data | Fixed in round eleven. LR4a in `review_2` is caught |
+| The key used to match a sealed record with a live one leaves out status, version, protocol and transaction | Fixed in round eleven. Records found on both sides are compared in those fields too |
+| An outcome is trusted on the word of whoever can write it | Open. It is OB2 and O2 above |
+| Two models in the same stores interfere, earlier segments are loaded again at every seal, and the heartbeat alone is 172,800 reads a day across two stores | Measured, not fixed. See the section on scale |
 | There was no automated run of the tests on each change | Fixed. The tests and the demonstration run on every push, and a failure fails the run |
-| The fit does not record whether it converged | Open |
+| The fit does not record whether it converged | Fixed in round eleven |
 
 One point of that review could not be confirmed. It dates the supervisory statement to April 2026. The Bank of England's page for it is dated 17 May 2023 and shows no later version.
 
+## Several models, a long ledger and expired records
+
+`scale/run_scale.py` measures four things on the stand-in. Nothing in its runs does anything wrong, so every failure in them is the method's own. None of this is fixed.
+
+- **Several models cannot share a pair of stores.** With two, four or eight models, each with its own developer and hold-outs, no development validated clean, whether the models took turns or worked at once. One model alone passes. The ledger seals every read on the stores, and a validation explains only its own model's reads. Setting the other models' reads aside by disposition rescued one development and no more, because a read by the validation identity cannot be set aside. As it stands the method needs a pair of stores for each model.
+- **The ledger grows with the square of its length.** Each seal and each validation reads the earlier segments, and each of those reads is itself an access record that the next segment seals. At 120 segments about three quarters of the ledger was the engine reading its own ledger, one seal took about a second and one validation about three.
+- **After the live access records expire, the ledger stands alone.** A validation then rests on the sealed ledger, and says so. A segment changed beneath the store is caught by the chain. The same change with every later fingerprint recomputed is not caught once the live records are gone, and the development validates clean again. It is caught while the live records exist. Nothing outside the stores holds the ledger's head, and whether a real retention lock would refuse such a change is not tested here.
+- **The heartbeat.** One read a second in each store is about 86,000 reads a day for one store and 172,000 for two. That is a straight-line extrapolation from 20 seconds, as is the figure of about 55 MB of ledger a day for two stores.
+
+## Writing an adapter for a real storage system
+
+The engine depends wholly on the adapter's word in several places. With answers from the access records cut short and nothing to say so, a validation came out clean. So did one where an identity's reads left no records. The engine cannot notice either. The probes are there to notice them first.
+
+- `adapters/contract.py` states every method the engine calls on a store, what each returns and what each must guarantee, with the shape of one access record.
+- `adapters/conformance.py` runs 43 probes against an adapter through that contract alone. Each prints PASS or FAIL and what a failure would mean for the method. Run as it stands, it tests the stand-in, which passes all 43.
+- `adapters/conformance.py --self-test` runs the probes against 50 deliberately broken stores, each with one defect, and shows that every probe fails on at least one of them.
+
+Six things no probe can reach through the contract, and a validator must settle them another way. They are rights beyond a few refused writes, reach to the access records by another route, requests that do not pass through the adapter, retention over years or against an administrator, whether recording can stop unseen, and records the caller does not know about.
+
+The probes found a fault in the stand-in before they were published. A read of a version that did not exist left a folder behind and no record, and one such read under a start declaration's key made the earlier history vanish from the next start. It is mended, and a broken store keeps the old behaviour so that the probe for it can fail.
+
 ## What is not here
 
-- The adapter for the storage system the builders tested on, its five tests and the fifteen probes of its access query (Q1 to Q6, AQ1 to AQ9). Whether an access query returns every record asked for is one of the method's largest open questions, and nothing here tests it.
-- The runs on that storage system, their exported ledgers and the three review reports.
+- The adapter for the storage system the builders tested on, its five tests and the fifteen probes of its access query (Q1 to Q6, AQ1 to AQ9). Its last change has not been run on that system. Whether a real access query returns every record asked for is one of the method's largest open questions. The probes in `adapters/` ask it of any adapter, and here they have only been run on the stand-in.
+- The runs on that storage system, their exported ledgers and the builders' review reports. Round eleven has not been run on that system at all.
 - One probe of the third review, DG1, which needs the engine as it stood one round earlier.
 
 ## What a storage system must be able to do
 
-The method does not depend on one product. It depends on five abilities, and a validator should confirm each on the system in front of them before trusting the result. The `LocalStore` class in `engine/store.py` is the whole interface an adapter has to provide.
+The method does not depend on one product. It depends on five abilities, and a validator should confirm each on the system in front of them before trusting the result. `adapters/contract.py` is the interface an adapter has to provide, and the `LocalStore` class in `engine/store.py` is one that meets it.
 
 1. Keep a version of an object unchanged and undeletable for a set period, whoever asks.
 2. Keep a point-in-time copy of a table that later writes do not touch.
@@ -162,7 +261,16 @@ The method does not depend on one product. It depends on five abilities, and a v
 
 ## What it does not prove
 
-It covers development, not use. It does not show that the data a record names is the data that should have been used. It says nothing about data quality, bias, conceptual soundness, governance or ongoing monitoring. It trusts the storage system's access records entirely. Retention over a record-keeping period of years was not tested. The four roles ran from one machine and one copy of the code.
+It covers development, not use. It does not show that the data a record names is the data that should have been used. It says nothing about data quality, bias, conceptual soundness, governance or ongoing monitoring. It trusts the storage system's access records entirely. Retention over a record-keeping period of years was not tested, only imitated by removing the stand-in's records. The four roles ran from one machine and one copy of the code.
+
+## Has this been done before
+
+A web search on 28 December 2026 found no public work in which an independent validator checks a model developer's account of the data it used against the storage system's own access records. The parts exist separately, and two pieces of work come close.
+
+- **Ursprung**, from IBM Research and Virginia Tech in 2020, uses the storage system's own file events to record which files a data science pipeline read and wrote. Its aim is reproducibility, with a developer who cooperates. It has no validator and no check against a declaration.
+- **The European Commission's draft Annex 22 on artificial intelligence**, for medicines manufacture, asks that test data "be protected by access control and audit trail functionality logging accesses and changes to these". It does not say how those records should be compared with what the developer states.
+
+Data lineage tools record what the developer's code or platform reports, which is the account this method tests. Signed and chained audit logs exist in the large cloud platforms, as a building block. The search was not exhaustive. Internal bank tooling and paywalled work were out of its reach. If you know of work that does this, open an issue.
 
 ## Words used
 
@@ -181,7 +289,10 @@ It covers development, not use. It does not show that the data a record names is
 | Disposition | The inventory's dated note on a read that nothing explains. It counts only once the validator has accepted it |
 | Spent hold-out | A hold-out that has been read outside a development that validated clean |
 | Reviewed implementation | The validator's own approved copy of the estimation code, fingerprinted before any development starts |
-| Round | One cycle of changes to the code followed by a review. There were ten |
+| Closure | The inventory's dated note that a known state, a start written twice or a gap in the heartbeat, is closed. It counts only once the validator has accepted it |
+| Control records | The objects the roles write about the work: inventory entries, the ledger, model records, candidates and validation outcomes |
+| Candidate | The parameter estimates as the developer files them before querying the hold-out |
+| Round | One cycle of changes to the code followed by a review. There were eleven |
 
 ## Licence
 
@@ -194,4 +305,6 @@ MIT. See the `LICENSE` file. You may use, copy and change all of it.
 | The two quotations and the roles' names | [PRA Supervisory Statement SS1/23, Model risk management principles for banks](https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf), May 2023, in effect from 17 May 2024. Principles 1.2, 3.5 and 4.1 |
 | Which firms the statement applies to | [PRA Policy Statement PS6/23](https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks), paragraph 1.2 |
 | Records that can be added to but not rewritten | [Bank of England, Artificial Intelligence Consortium Report 2026](https://www.bankofengland.co.uk/report/2026/artificial-intelligence-consortium-report-2026), control C2. Workshop output, not supervisory rules |
+| Ursprung | [Rupprecht and others, Improving Reproducibility of Data Science Pipelines through Transparent Provenance Capture, PVLDB 13(12), 2020](https://vldb.org/pvldb/vol13/p3354-rupprecht.pdf) |
+| The draft Annex 22 and its quotation | [European Commission, Annex 22: Artificial Intelligence, consultation draft guideline](https://health.ec.europa.eu/document/download/5f38a92d-bb8e-4264-8898-ea076e926db6_en?filename=mp_vol4_chap4_annex22_consultation_guideline_en.pdf), section 6.2 |
 | Every figure and every probe result on this page | The files in `outputs/`, printed by the code in this repository |

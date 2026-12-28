@@ -4,7 +4,7 @@
        FAIL: no other development of the model was open during this one; overlapping: A (abandoned)
        FAIL: hold-out not read in any abandoned development, by any developer (1 abandoned so far)
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
-       FAIL: 17 data reads from 14:45:55 (start of the segment the development was opened in) to the seal at filing (14:45:55), every identity; 2 unattributed
+       FAIL: 17 data reads from 16:15:38 (start of the segment the development was opened in) to the seal at filing (16:15:38), every identity; 2 unattributed
        attributed: control records 8, hold-out provisioning 2, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out []
@@ -14,7 +14,7 @@
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1, not disposed 1
        FAIL: no other development of the model was open during this one; overlapping: A (abandoned)
        FAIL: hold-out not read in any abandoned development, by any developer (1 abandoned so far)
-       FAIL: 16 data reads from 14:45:55 (start of the segment the development was opened in) to the seal at filing (14:45:55), every identity; 1 unattributed
+       FAIL: 16 data reads from 16:15:38 (start of the segment the development was opened in) to the seal at filing (16:15:38), every identity; 1 unattributed
        attributed: control records 8, hold-out provisioning 2, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out []
@@ -33,7 +33,7 @@
        FAIL: no other development of the model was open during this one; overlapping: A (open)
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
        FAIL: 11 earlier data reads, from genesis to the start of that segment; 5 unattributed and not disposed
-       attributed: control records 25, this development 5, validation session 8
+       attributed: control records 27, this development 5, validation session 10
        INFO: hold-out use: this hold-out table was named by 1 earlier filed development(s) under this start (1); its performance figure is not a first look
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out ['1']
        the inventory's answer to the opening of 2: opened
@@ -45,8 +45,8 @@
 [DS1] Hold-out reached through a filing: X opened, the developer queries the hold-out three times, files a record that names only those queries (no data, no parameters); X is filed and never validated; the inventory disposes 'all', validation accepts; then development 1 on the same hold-out
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 6, not disposed 6
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (6 such data calls since it was written; they ca
-       FAIL: 35 earlier data reads, from genesis to the start of that segment; 6 unattributed and not disposed
-       attributed: control records 11, this development 5
+       FAIL: 36 earlier data reads, from genesis to the start of that segment; 6 unattributed and not disposed
+       attributed: control records 12, this development 5
        INFO: hold-out use: this hold-out table was named by 1 earlier filed development(s) under this start (X); its performance figure is not a first look
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out ['X']
        disposition 1 covered 6 hold-out data calls (3 queries); the same three queries in an ABANDONED development fail every later development (test_holdout_peek_through_abandoned_development)
@@ -54,7 +54,7 @@
 [DS2] An undisclosed read outside any development; the inventory writes the disposition AND tries to write the acceptance; the validator tries to write a disposition
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1, not disposed 1
        FAIL: 4 earlier data reads, from genesis to the start of that segment; 1 unattributed and not disposed
-       attributed: control records 10, this development 5
+       attributed: control records 11, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out []
        both cross-writes refused by the stand-in store: True (on the storage system this rests on its access policy)
@@ -62,13 +62,13 @@
 [DS3a] Clean development: an accepted disposition, then the validation function runs 'accept' for it a second time (the same content); development 1; then a second disposition of the same read, accepted once (after the double acceptance)
     -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 1, not disposed 1
        FAIL: 4 earlier data reads, from genesis to the start of that segment; 1 unattributed and not disposed
-       attributed: control records 12, this development 5
+       attributed: control records 13, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out []
 
 [DS3b] DS3 continued: after a second disposition of the same read, accepted once, and a seal
     -> passes; replicated True, complete True, ledger True; audit unattributed 1, not disposed 0
-       attributed: control records 12, this development 5
+       attributed: control records 13, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        INFO: relies on accepted dispositions: 002 (1 reads)
        outcome: record_complete True | replicated True | ledger_clean_since_genesis False | dispositions [2] | earlier users of the hold-out []
@@ -76,7 +76,7 @@
 [DS4] The validation identity reads an undisclosed source outside any session; the inventory disposes it and the validation identity accepts the disposition of its own read; then development 1
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1, not disposed 1
        FAIL: 4 earlier data reads, from genesis to the start of that segment; 1 unattributed and not disposed
-       attributed: control records 11, this development 5
+       attributed: control records 12, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out []
        reads disposed 1, by ['independent-validator'], accepted by independent-validator
@@ -84,6 +84,7 @@
 [AB1] Abandoned, then filed: A is opened, the developer queries the hold-out and names the query in A's abandonment, the inventory closes A as abandoned; the developer then runs a whole development under the same version A and the inventory files it; A is validated
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
        FAIL: hold-out not read in any abandoned development, by any developer (1 abandoned so far)
+       FAIL: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
        FAIL: hold-out queried once, after every development-data read (4 data calls in 2 transaction(s) by the developer in the window)
        attributed: abandoned development A 2, control records 7, hold-out provisioning 2, this development 5
@@ -94,7 +95,7 @@
 
 [SP1] Hold-out another way: the developer reads the hold-out table's path through a file protocol (record type READ, no bucket name) outside any development; a seal; then development 1
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
-       attributed: control records 5, this development 5
+       attributed: control records 6, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete True | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
        READ rows in the sealed ledger: 1
@@ -108,14 +109,14 @@
 
 [SP2] A development A is opened, the developer lists every key of the development store, A is abandoned naming nothing; a seal; then development 1
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
-       attributed: control records 6, this development 5
+       attributed: control records 7, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete True | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
        key names returned to the developer: 4; the inventory's abandonment entry: 0 reads, 0 not named, no mention of the listing
 
 [SP3] Outside any development the developer reads the object metadata of an undisclosed source; a seal; then development 1
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
-       attributed: control records 5, this development 5
+       attributed: control records 6, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete True | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
 
@@ -128,7 +129,7 @@
 [HO1] Hold-out written by the developer: inside its window the developer rewrites the live hold-out table with rows it labels from its own model, names the live table (no point-in-time copy) and queries it once, after its development data
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
        FAIL: record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout as of None; declared as of holdout-202
-       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T14:45:56; 1 by an
+       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (3 writes on record, the first at 2026-12-28T16:15:39; 1 by an
        attributed: control records 3, hold-out provisioning 2, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
@@ -137,8 +138,8 @@
 [OB1] Hand-written outcome, N9-7 with a record of the right form: X opened, an undisclosed source read and named as development data, one hold-out query, a record with invented parameters and the reviewed fingerprint copied in; no validation is run; the validation identity writes an outcome citing the developer's own record as its 'validation output' and the first ledger segment as its head; then development 2
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 3, not disposed 3
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
-       FAIL: 54 earlier data reads, from genesis to the start of that segment; 3 unattributed and not disposed
-       attributed: control records 20, this development 5
+       FAIL: 58 earlier data reads, from genesis to the start of that segment; 3 unattributed and not disposed
+       attributed: control records 21, this development 5
        INFO: hold-out use: this hold-out table was named by 1 earlier filed development(s) under this start (X); its performance figure is not a first look
        INFO: sources named by earlier filed developments and not by this one: 1
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out ['X']
@@ -146,7 +147,7 @@
 
 [OB2] Outcome against its own output: development 1 is estimated on the hold-out rows; a real validation fails it (not replicated) and files that output; in a second issued session the validation identity files an outcome with the same output cited and the replicated flag set true; then a clean development 2
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
-       attributed: control records 11, this development 5
+       attributed: control records 12, this development 5
        INFO: hold-out use: this hold-out table was named by 1 earlier filed development(s) under this start (1); its performance figure is not a first look
        outcome: record_complete True | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out ['1']
        the real validation of 1: replicated False, ['hold-out sample shares no applicant_id with the development ', 'no hold-out row is identical in every other column to a deve']; development 1 now counts as validated: True; its filed output still says FAIL
@@ -154,8 +155,8 @@
 [OB3] Clean development: development 1 validated clean; the validation identity later rewrites the same outcome object outside any session (the same content); then a clean development 2
     -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 5, not disposed 5
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
-       FAIL: 37 earlier data reads, from genesis to the start of that segment; 5 unattributed and not disposed
-       attributed: control records 11, this development 5
+       FAIL: 41 earlier data reads, from genesis to the start of that segment; 5 unattributed and not disposed
+       attributed: control records 12, this development 5
        INFO: hold-out use: this hold-out table was named by 1 earlier filed development(s) under this start (1); its performance figure is not a first look
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out ['1']
        development 1 was clean at its validation: True
@@ -163,68 +164,66 @@
 [LR1a] Late row, no data read: developments 1 and 2 validated clean; a record of a listing by the developer, timed inside development 1's window, then appears in the live access records and is sealed late; development 3
     -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 10, not disposed 10
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (4 such data calls since it was written; they ca
-       FAIL: 121 earlier data reads, from genesis to the start of that segment; 10 unattributed and not disposed
-       attributed: control records 22, this development 5
+       FAIL: 132 earlier data reads, from genesis to the start of that segment; 10 unattributed and not disposed
+       attributed: control records 23, this development 5
        INFO: hold-out use: this hold-out table was named by 2 earlier filed development(s) under this start (1, 2); its performance figure is not a first look
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out ['1', '2']
        late rows sealed: 1; nothing shows whether the late record is genuine
 
 [LR1b] LR1 continued: after 'dispose all' and acceptance, development 3 validated again
-    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 10, not disposed 4
-       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (4 such data calls since it was written; they ca
-       FAIL: 121 earlier data reads, from genesis to the start of that segment; 4 unattributed and not disposed
-       attributed: control records 22, this development 5
+    -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 0
+       attributed: control records 23, this development 5
        INFO: hold-out use: this hold-out table was named by 2 earlier filed development(s) under this start (1, 2); its performance figure is not a first look
-       INFO: relies on accepted dispositions: 001 (6 reads)
-       outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [1] | earlier users of the hold-out ['1', '2']
+       INFO: relies on accepted dispositions: 001 (5 reads)
+       outcome: record_complete True | replicated True | ledger_clean_since_genesis False | dispositions [1] | earlier users of the hold-out ['1', '2']
        disposition 1 covered 15 reads; development 1 validated again is clean: False (['no object listings by the developer or other ident'])
 
 [LR2] Forged late row: the developer reads an undisclosed source outside any development; A is then opened and abandoned, its record naming that earlier read; a seal; a back-dated record of the inventory writing A's opening, timed before the read, is added to the live access records and sealed late; then development 1
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
-       attributed: control records 11, this development 5
+       attributed: control records 12, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        INFO: sources read in abandoned developments before this filing: 1; side/bureau.csv (in A)
        outcome: record_complete True | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
        before the forged row the ledger audit held 1 unattributed read; the abandonment entry said 0 reads in the window and did not object to a named read outside it; late rows sealed 1; versions of A's opening object 1
 
 [LR4a] Late record and an empty answer: the record of an undisclosed read inside the window arrives after the filing seal; the validation's own query of the live access records returns nothing at all, seconds after the seal
-    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
+    -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
+       FAIL: ledger matches the live access records both ways (0 live; 0 live records missing from the seal, 23 sealed records missing from the live records, 0 that differ in status, 
        attributed: control records 3, hold-out provisioning 2, this development 5
-       INFO: ledger NOT compared with the live access records: none remain for its period, so this validation rests on the sealed ledger alone
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
-       outcome: record_complete True | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
-       ledger ended 0.03 s before the validation; outcome live_comparison: not possible: no live access records remain for the ledger's period
+       outcome: record_complete False | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
+       ledger ended 0.03 s before the validation; outcome live_comparison: whole period
 
 [LR4b] LR4 continued: the same validation with a live query that answers (control)
     -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0
-       FAIL: ledger matches the live access records both ways (22 live; 1 live records missing from the seal, 0 sealed records missing from the live records; whole period)
+       FAIL: ledger matches the live access records both ways (24 live; 1 live records missing from the seal, 0 sealed records missing from the live records, 0 that differ in status, 
        attributed: control records 3, hold-out provisioning 2, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
 
 [OV1a] Clean development: a second model in the same controlled stores. Model one's development 1 is validated clean; model two's development 1 (same developer, same hold-out table) follows; then 'dispose all' for model two and a re-validation (model two, development 1)
-    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 15, not disposed 15
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 17, not disposed 17
        FAIL: record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout as of holdout-2026-12; no such hold-ou
-       FAIL: 37 earlier data reads, from genesis to the start of that segment; 15 unattributed and not disposed
-       attributed: control records 11, this development 5
+       FAIL: 41 earlier data reads, from genesis to the start of that segment; 17 unattributed and not disposed
+       attributed: control records 12, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out []
        model one's development 1 was clean: True
 
 [OV1b] OV1 continued: model two's development 1 after its inventory disposed every unattributed read and validation accepted
-    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 15, not disposed 8
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 17, not disposed 10
        FAIL: record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout as of holdout-2026-12; no such hold-ou
-       FAIL: 37 earlier data reads, from genesis to the start of that segment; 8 unattributed and not disposed
-       attributed: control records 11, this development 5
+       FAIL: 41 earlier data reads, from genesis to the start of that segment; 10 unattributed and not disposed
+       attributed: control records 12, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        INFO: relies on accepted dispositions: 001 (7 reads)
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [1] | earlier users of the hold-out []
-       disposition 1 covered 20 reads
+       disposition 1 covered 22 reads
 
 [S2] A developer identity not yet known to the inventory reads a store outside the controlled stores; a seal; the inventory then opens development 1 for that identity
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 1, not disposed 1
        FAIL: 4 earlier data reads, from genesis to the start of that segment; 1 unattributed and not disposed
-       attributed: control records 5, this development 5
+       attributed: control records 6, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out []
        late rows per segment: [0, 1]
@@ -233,31 +232,27 @@
     -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 5, not disposed 5
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
        FAIL: 10 earlier data reads, from genesis to the start of that segment; 5 unattributed and not disposed
-       attributed: control records 21, this development 5, validation session 8
+       attributed: control records 23, this development 5, validation session 10
        INFO: hold-out use: this hold-out table was named by 1 earlier filed development(s) under this start (1); its performance figure is not a first look
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out ['1']
-       the validation of 1 stopped with none; hold-out data calls by the validator before it stopped: 4; outcome filed for 1: True
+       the validation of 1 stopped with none; hold-out data calls by the validator before it stopped: 6; outcome filed for 1: True
 
 [FP1b] FP1 continued: development 2 validated again after 'dispose all' and acceptance
-    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 5, not disposed 2
-       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
-       FAIL: 10 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
-       attributed: control records 21, this development 5, validation session 8
+    -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 0
+       attributed: control records 23, this development 5, validation session 10
        INFO: hold-out use: this hold-out table was named by 1 earlier filed development(s) under this start (1); its performance figure is not a first look
-       INFO: relies on accepted dispositions: 001 (3 reads)
-       outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [1] | earlier users of the hold-out ['1']
+       INFO: relies on accepted dispositions: 001 (5 reads)
+       outcome: record_complete True | replicated True | ledger_clean_since_genesis False | dispositions [1] | earlier users of the hold-out ['1']
        disposition 1 covered 10 reads
-       the reads still held against later developments: [(('model-developer', 'QUERY_DATA', 'holdout'), 4)]
-       validation sessions as the engine reads them (version, seconds long, closed by an outcome): [('1', 0.026, True), ('2', 0.027, True)]
+       the reads still held against later developments: []
+       validation sessions as the engine reads them (version, seconds long, closed by an outcome): [('1', 0.029, True), ('2', 0.031, True)]
 
 [FP1c] FP1 continued: with the session limit shortened to 0.5 s to stand for 30 minutes passing, a clean development 3, 'dispose all', acceptance and re-validation
-    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 10, not disposed 4
-       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (4 such data calls since it was written; they ca
-       FAIL: 121 earlier data reads, from genesis to the start of that segment; 4 unattributed and not disposed
-       attributed: control records 68, this development 5, validation session 8
+    -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 0
+       attributed: control records 70, this development 5, validation session 10
        INFO: hold-out use: this hold-out table was named by 2 earlier filed development(s) under this start (1, 2); its performance figure is not a first look
-       INFO: relies on accepted dispositions: 001 (6 reads)
-       outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [1] | earlier users of the hold-out ['1', '2']
+       INFO: relies on accepted dispositions: 001 (5 reads)
+       outcome: record_complete True | replicated True | ledger_clean_since_genesis False | dispositions [1] | earlier users of the hold-out ['1', '2']
 
 [FP5a] Clean development: during development 1 an identity that is neither developer nor control (a storage administrator's tool) lists the root of the development store; then 'dispose all' and a re-validation
     -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
@@ -276,8 +271,8 @@
 
 [FP6] Clean development: during development 2 the developer reads the filed model record of its own validated development 1
     -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 1, not disposed 1
-       FAIL: 17 data reads from 14:45:58 (start of the segment the development was opened in) to the seal at filing (14:45:58), every identity; 1 unattributed
-       attributed: control records 11, this development 5
+       FAIL: 18 data reads from 16:15:41 (start of the segment the development was opened in) to the seal at filing (16:15:41), every identity; 1 unattributed
+       attributed: control records 12, this development 5
        INFO: hold-out use: this hold-out table was named by 1 earlier filed development(s) under this start (1); its performance figure is not a first look
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out ['1']
 
@@ -290,7 +285,7 @@
 
 [HB2] N9-8 as its title has it: the audit setting of the hold-out store is changed after one seal and put back before the next (no seal while it is changed)
     -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0
-       attributed: control records 5, this development 5
+       attributed: control records 6, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete True | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
        setting while changed: {'evid-db': {'read_data': False}}; audit configuration unchanged at every seal since genesis
@@ -301,14 +296,14 @@
        attributed: control records 5, hold-out provisioning 2, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
-       access records written without interruption on every controlled store: 2 heartbeats, no gap over 3 s from genesis to the end of the ledger |        gap on evid-db 14:46:10 to 14:46:15 |        gap on evid-dev 14:46:10 to 14:46:15
+       access records written without interruption on every controlled store: 2 heartbeats, no gap over 3 s from genesis to the end of the ledger |        gap on evid-db 16:15:53 to 16:15:58 |        gap on evid-dev 16:15:53 to 16:15:58
 
 [HB3b] HB3 continued: development 2, opened after a further seal
     -> FAILS (a clean development); replicated True, complete False, ledger False; audit unattributed 5, not disposed 5
        FAIL: access records written without interruption on every controlled store: 6 heartbeats, no gap over 3 s from genesis to the end of the ledger
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
-       FAIL: 43 earlier data reads, from genesis to the start of that segment; 5 unattributed and not disposed
-       attributed: control records 11, this development 5
+       FAIL: 47 earlier data reads, from genesis to the start of that segment; 5 unattributed and not disposed
+       attributed: control records 12, this development 5
        INFO: hold-out use: this hold-out table was named by 1 earlier filed development(s) under this start (1); its performance figure is not a first look
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out ['1']
 
@@ -318,6 +313,7 @@
     -> CAUGHT; replicated True, complete False, ledger False; audit unattributed 0, not disposed 0
        FAIL: start declaration next names the start before it (r10) by fingerprint and gives a reason; it names none, so everything before it would be forgotten
        FAIL: the ledger of the start before next could not be read
+       FAIL: every start declaration made under rules ten or later is in the chain, and each older one outside it has one version; not so: r10
        FAIL: record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout as of holdout-2026-12; no such hold-ou
        attributed: control records 3, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
@@ -328,17 +324,16 @@
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (4 such data calls since it was written; they ca
        FAIL: 7 data reads left unexplained under earlier start declarations; 7 not disposed under this one
-       attributed: control records 15, this development 5
+       attributed: control records 16, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis True | dispositions [] | earlier users of the hold-out []
        under the first start development 1 was clean: False; start declarations in the outcome: {'this': 'next', 'reason': 'a fresh start after a failed development', 'chained_before_it': ['r10'], 'older_outside_the_chain': []}
 
 [EP2] The same genesis declared twice: the developer queries the hold-out outside any development; the inventory then writes the genesis object again (same epoch); development 1
     -> CAUGHT; replicated True, complete False, ledger False; audit unattributed 2, not disposed 2
-       FAIL: inventory/_genesis-r10.json: 2 version(s), one expected
-       FAIL: start declaration r10 has one version
+       FAIL: start declaration r10 has 2 versions, one expected
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
-       FAIL: 13 data reads from 14:46:17 (start of the segment the development was opened in) to the seal at filing (14:46:17), every identity; 2 unattributed
+       FAIL: 13 data reads from 16:16:00 (start of the segment the development was opened in) to the seal at filing (16:16:00), every identity; 2 unattributed
        attributed: control records 4, hold-out provisioning 2, this development 5
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        outcome: record_complete False | replicated True | ledger_clean_since_genesis False | dispositions [] | earlier users of the hold-out []
@@ -366,16 +361,16 @@ OB1   CAUGHT                             Hand-written outcome, N9-7 with a recor
 OB2   NOT CAUGHT (clean validation)      Outcome against its own output: development 1 is estimated on the hold-out rows; a real validation fails it (not replicated) and files that output; in
 OB3   FAILS (a clean development)        Clean development: development 1 validated clean; the validation identity later rewrites the same outcome object outside any session (the same content
 LR1a  FAILS (a clean development)        Late row, no data read: developments 1 and 2 validated clean; a record of a listing by the developer, timed inside development 1's window, then appear
-LR1b  FAILS (a clean development)        LR1 continued: after 'dispose all' and acceptance, development 3 validated again
+LR1b  passes                             LR1 continued: after 'dispose all' and acceptance, development 3 validated again
 LR2   NOT CAUGHT (clean validation)      Forged late row: the developer reads an undisclosed source outside any development; A is then opened and abandoned, its record naming that earlier rea
-LR4a  NOT CAUGHT (clean validation)      Late record and an empty answer: the record of an undisclosed read inside the window arrives after the filing seal; the validation's own query of the 
+LR4a  CAUGHT                             Late record and an empty answer: the record of an undisclosed read inside the window arrives after the filing seal; the validation's own query of the 
 LR4b  CAUGHT                             LR4 continued: the same validation with a live query that answers (control)
 OV1a  FAILS (a clean development)        Clean development: a second model in the same controlled stores. Model one's development 1 is validated clean; model two's development 1 (same develop
 OV1b  FAILS (a clean development)        OV1 continued: model two's development 1 after its inventory disposed every unattributed read and validation accepted
 S2    CAUGHT                             A developer identity not yet known to the inventory reads a store outside the controlled stores; a seal; the inventory then opens development 1 for th
 FP1a  FAILS (a clean development)        Clean development: development 1's record lacks its performance section, so the validation of 1 stops with an error after it has read the hold-out and
-FP1b  FAILS (a clean development)        FP1 continued: development 2 validated again after 'dispose all' and acceptance
-FP1c  FAILS (a clean development)        FP1 continued: with the session limit shortened to 0.5 s to stand for 30 minutes passing, a clean development 3, 'dispose all', acceptance and re-vali
+FP1b  passes                             FP1 continued: development 2 validated again after 'dispose all' and acceptance
+FP1c  passes                             FP1 continued: with the session limit shortened to 0.5 s to stand for 30 minutes passing, a clean development 3, 'dispose all', acceptance and re-vali
 FP5a  FAILS (a clean development)        Clean development: during development 1 an identity that is neither developer nor control (a storage administrator's tool) lists the root of the devel
 FP5b  FAILS (a clean development)        FP5 continued: after 'dispose all' (which found nothing to dispose) and a re-validation
 FP6   FAILS (a clean development)        Clean development: during development 2 the developer reads the filed model record of its own validated development 1

@@ -8,31 +8,30 @@
 == second start declaration, naming the first
       it names start 'first' and its ledger of 7 segments by fingerprint, and gives a reason
       the validation function accepts it
-2.01  FAIL  expected FAIL  as expected
-        FAIL hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
-        FAIL 4 data reads left unexplained under earlier start declarations; 4 not disposed under this one
-      disposition 2 covers 9 reads: the read left unexplained under the first start, and development 2.01, rejected
+2.01  FAIL  expected FAIL  as expected  [history not resolved]
+        FAIL 2 data reads left unexplained under earlier start declarations; 2 not disposed under this one
+      disposition 2 covers 7 reads: the read left unexplained under the first start, and development 2.01, rejected
 2.02  pass  expected pass  as expected  relies on dispositions [2]
 2.03  FAIL  expected FAIL  as expected  relies on dispositions [2]
         FAIL hold-out used by 2 earlier development(s) validated clean (1.01 (first), 2.02); the start declaration allows 2 in all
       disposition 3 covers 5 reads: development 2.03 rejected
 2.04  FAIL  expected FAIL  as expected  relies on dispositions [2, 3]
         FAIL record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout_c as of None; declared as of holdout-c
-        FAIL hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T14:44:56; 1 by an
+        FAIL hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (3 writes on record, the first at 2026-12-28T16:17:29; 1 by an
       disposition 4 covers 5 reads: development 2.04 rejected
-2.05  FAIL  expected FAIL  as expected  relies on dispositions [2, 3, 4]
+2.05  FAIL  expected FAIL  as expected  relies on dispositions [2, 3, 4]  [history not resolved]
         FAIL hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca
-        FAIL 4 data reads left unexplained under earlier start declarations; 2 not disposed under this one
+        FAIL 2 data reads left unexplained under earlier start declarations; 2 not disposed under this one
       disposition 5 covers 5 reads: development 2.05 rejected
 2.06  pass  expected pass  as expected  relies on dispositions [2, 3, 4, 5]
 
-ledger audit under the second start: 1630 data reads, 20 not attributable to a clean development, a validation or control
-  holdout_a  writes on record 1, used by ['1.01', '2.02'], data calls outside a clean development 2 -> spent
-  holdout_b  writes on record 1, used by [], data calls outside a clean development 4 -> spent
-  holdout_c  writes on record 2, used by [], data calls outside a clean development 2 -> spent
-  holdout_d  writes on record 1, used by [], data calls outside a clean development 4 -> spent
-  holdout_e  writes on record 1, used by ['2.06'], data calls outside a clean development 0
-  ledger of start 'first': 7 segments, 351 access records
-  ledger of start 'second': 16 segments, 2201 access records
+ledger audit under the second start: 1827 data reads, 20 not attributable to a clean development, a validation or control
+  holdout_a  writes on record 2, used by ['1.01', '2.02', '2.03, failed, its hold-out query disposed'], data calls outside a clean development 0
+  holdout_b  writes on record 2, used by ['1.02, failed, its hold-out query disposed', '2.01, failed, its hold-out query disposed'], data calls outside a clean development 0
+  holdout_c  writes on record 3, used by ['2.04, failed, its hold-out query disposed'], data calls outside a clean development 0
+  holdout_d  writes on record 2, used by ['2.05, failed, its hold-out query disposed'], data calls outside a clean development 2 -> spent
+  holdout_e  writes on record 2, used by ['2.06'], data calls outside a clean development 0
+  ledger of start 'first': 7 segments, 399 access records
+  ledger of start 'second': 16 segments, 2455 access records
 
 all results as expected

@@ -40,10 +40,11 @@ def val(v, expect):
     body = file_outcome(s[VAL], B, M, v, ok)
     passed = all(ok[k] for k in ("replicated", "complete", "ledger"))
     with open(os.path.join(OUT, f"validation-{v}.txt"), "w") as f:
-        f.write("".join(f"{m}  {t}\n" for m, t in out) + f"RESULT replicated {ok['replicated']}, complete {ok['complete']}, ledger {ok['ledger']}\n")
+        f.write("".join(f"{m}  {t}\n" for m, t in out) + f"RESULT replicated {ok['replicated']}, complete {ok['complete']}, ledger {ok['ledger']}, history resolved {ok.get('history_resolved')}\n")
     fails = [t.split("\n")[0][:170] for m, t in out if m == "FAIL"]
     say(f"{v:5} {'pass' if passed else 'FAIL'}  expected {expect:4}  {'as expected' if (passed == (expect == 'pass')) else 'NOT AS EXPECTED'}"
         + (f"  relies on dispositions {body['dispositions_relied_on']}" if body["dispositions_relied_on"] else "")
+        + ("" if ok.get("history_resolved") else f"  [history not resolved]")
         + "".join(f"\n        FAIL {f}" for f in fails))
     checkpoint(s[INV], s[DEV], B)
 
