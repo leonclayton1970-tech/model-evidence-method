@@ -5,10 +5,15 @@ This is a method, with working code, by which a bank's independent validation ca
 ## Read this first
 
 - It was built in December 2026 by people who work for a storage vendor, VAST Data. That is an interest. Nothing in this repository needs that vendor's product or any storage system.
-- The code was written by Claude, an AI model made by Anthropic, under one person's direction. Each of the three reviews was made by a fresh instance of the same AI model, Claude, given the code, the evidence and the supervisors' texts but not the builders' conclusions. So every review is the builders' own. No model validator and no supervisor has examined any of it.
-- It does not yet do what it sets out to do. After the last changes, 20 of the third review's 21 attacks in this repository still end in a clean validation. They are listed below and you can run each one.
+- The thinking behind it is Leon Clayton's. A claim about which data a model saw should come as something a sceptic can rerun and attack, not as something to take on trust. He chose the problem and directed the work. The code was written by Claude, an AI model made by Anthropic.
+- It has been reviewed three times. Each review was done by a new session of Claude that was shown the code, the evidence and the supervisors' texts, and was not shown what the builders thought of the work. That is a second look, not an independent one. No model validator and no supervisor has examined it.
+- It is not finished. The last review tried 21 new ways to get a development that should fail through validation, and 20 of them worked. They are listed below, and you can run each one.
 - The model is one logistic regression on generated data. Every hold-out comes from a generator whose settings sit beside the code, so the runs show that the rules fire, not that a first look at real data was protected.
 - The store used here is a stand-in on local disk that imitates a storage system's access records. It says nothing about what a real storage system records or returns.
+
+## The idea in one picture
+
+![On the left, a model record written by the developer lists four items of data. On the right, a ledger of access records kept by the storage system lists five reads. Independent validation compares the two. Four match, and the fifth read was never declared, so the development fails.](docs/how-it-works.svg)
 
 ## The rule it serves
 

@@ -18,7 +18,7 @@
       disposition 3 covers 5 reads: development 2.03 rejected
 2.04  FAIL  expected FAIL  as expected  relies on dispositions [2, 3]
         FAIL record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout_c as of None; declared as of holdout-c
-        FAIL hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T13:19:14; 1 by an
+        FAIL hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (2 writes on record, the first at 2026-12-28T13:38:15; 1 by an
       disposition 4 covers 5 reads: development 2.04 rejected
 2.05  FAIL  expected FAIL  as expected  relies on dispositions [2, 3, 4]
         FAIL hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they ca

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The developer's own account of what it read, set against the storage system's record of every read</title>
+<desc>On the left a model record, written by the developer, lists four items of data. On the right a ledger, kept by the storage system and sealed by the model inventory, lists five reads by the developer. Four pairs match. The fifth read is in the ledger and not in the model record, so independent validation, in the middle, fails the development.</desc>
+<rect x="0" y="0" width="960" height="560" rx="14" fill="#f6f7f9" stroke="#d5d9e0"/>
+
+<!-- the model record -->
+<rect x="28" y="70" width="300" height="330" rx="10" fill="#ffffff" stroke="#c9ced8"/>
+<rect x="28" y="70" width="300" height="46" rx="10" fill="#2f6fb5"/>
+<rect x="28" y="100" width="300" height="16" fill="#2f6fb5"/>
+<text x="46" y="100" font-size="18" font-weight="700" fill="#ffffff">Model record</text>
+<text x="28" y="60" font-size="15" fill="#3d4654">What the developer says it read</text>
+<g font-size="15" fill="#1f2630">
+<text x="46" y="153">Development data, September</text>
+<text x="46" y="203">Development data, October</text>
+<text x="46" y="253">Development data, November</text>
+<text x="46" y="303">Hold-out, point-in-time copy</text>
+</g>
+<g stroke="#e3e6ec"><line x1="40" y1="172" x2="316" y2="172"/><line x1="40" y1="222" x2="316" y2="222"/><line x1="40" y1="272" x2="316" y2="272"/><line x1="40" y1="322" x2="316" y2="322"/></g>
+<text x="46" y="353" font-size="14" fill="#8a93a3">Nothing else is named.</text>
+<text x="46" y="386" font-size="13" fill="#5b6575">Written by the developer.</text>
+
+<!-- the ledger -->
+<rect x="632" y="70" width="300" height="330" rx="10" fill="#ffffff" stroke="#c9ced8"/>
+<rect x="632" y="70" width="300" height="46" rx="10" fill="#27855a"/>
+<rect x="632" y="100" width="300" height="16" fill="#27855a"/>
+<text x="650" y="100" font-size="18" font-weight="700" fill="#ffffff">Ledger of access records</text>
+<text x="632" y="60" font-size="15" fill="#3d4654">What the storage system saw it read</text>
+<g font-size="15" fill="#1f2630">
+<text x="650" y="153">Development data, September</text>
+<text x="650" y="203">Development data, October</text>
+<text x="650" y="253">Development data, November</text>
+<text x="650" y="303">Hold-out, point-in-time copy</text>
+</g>
+<g stroke="#e3e6ec"><line x1="644" y1="172" x2="920" y2="172"/><line x1="644" y1="222" x2="920" y2="222"/><line x1="644" y1="272" x2="920" y2="272"/><line x1="644" y1="322" x2="920" y2="322"/></g>
+<rect x="640" y="330" width="284" height="34" rx="6" fill="#fde9e7" stroke="#c9372c"/>
+<text x="650" y="353" font-size="15" font-weight="700" fill="#a12a21">One more file, read at 14:02</text>
+<text x="650" y="386" font-size="13" fill="#5b6575">The developer cannot write here.</text>
+
+<!-- independent validation, in the middle -->
+<text x="480" y="32" font-size="17" font-weight="700" fill="#1f2630" text-anchor="middle">Independent validation compares two accounts of the same development</text>
+<g stroke="#27855a" stroke-width="2.5">
+<line x1="336" y1="148" x2="624" y2="148"/><line x1="336" y1="198" x2="624" y2="198"/><line x1="336" y1="248" x2="624" y2="248"/><line x1="336" y1="298" x2="624" y2="298"/>
+</g>
+<g fill="#27855a">
+<circle cx="480" cy="148" r="13"/><circle cx="480" cy="198" r="13"/><circle cx="480" cy="248" r="13"/><circle cx="480" cy="298" r="13"/>
+</g>
+<g stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M474 148 l4 5 l8 -10"/><path d="M474 198 l4 5 l8 -10"/><path d="M474 248 l4 5 l8 -10"/><path d="M474 298 l4 5 l8 -10"/>
+</g>
+<line x1="494" y1="347" x2="632" y2="347" stroke="#c9372c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle cx="480" cy="347" r="13" fill="#c9372c"/>
+<g stroke="#ffffff" stroke-width="3" stroke-linecap="round"><line x1="475" y1="342" x2="485" y2="352"/><line x1="485" y1="342" x2="475" y2="352"/></g>
+<text x="462" y="345" font-size="14" font-weight="700" fill="#a12a21" text-anchor="end">A read nobody</text>
+<text x="462" y="363" font-size="14" font-weight="700" fill="#a12a21" text-anchor="end">declared</text>
+
+<!-- what makes the right-hand side trustworthy, and the result -->
+<rect x="28" y="424" width="904" height="112" rx="10" fill="#ffffff" stroke="#c9ced8"/>
+<g font-size="15" fill="#1f2630">
+<text x="48" y="456"><tspan font-weight="700">The storage system</tspan> records every read by every identity, where no user can write.</text>
+<text x="48" y="484"><tspan font-weight="700">The model inventory</tspan> seals those records in linked segments, so a missing or altered line shows.</text>
+<text x="48" y="512"><tspan font-weight="700">Independent validation</tspan> re-estimates the model from the named data, then fails it for the fifth read.</text>
+</g>
+</svg>
