@@ -2,11 +2,20 @@
 
 This is a method, with working code, by which a bank's independent validation can establish which data a model's development read, and replicate its parameter estimation, from records the developer cannot write. It runs on a laptop. It is put here to be attacked, and it comes with the attacks that already get through.
 
+## Who this is for
+
+- **People who validate models at a bank.** You are the reader it was written for. The question for you is whether these are checks you would want, and which of the gaps listed below would matter most in practice.
+- **Model risk management and internal audit.** It shows what evidence of the data used in development could look like when it does not rest on the developer's word.
+- **People who run a bank's storage and data platforms.** The section on what a storage system must be able to do is yours, and the stand-in store shows the whole interface an adapter needs.
+- **Anyone who likes breaking things.** Every attack that ends in a clean validation is worth knowing about.
+
+It is not a product and it is not a finished control. Nobody should rely on it as it stands. If you find something, open an issue on this repository.
+
 ## Read this first
 
 - It was built in December 2026 by people who work for a storage vendor, VAST Data. That is an interest. Nothing in this repository needs that vendor's product or any storage system.
 - The thinking behind it is Leon Clayton's. A claim about which data a model saw should come as something a sceptic can rerun and attack, not as something to take on trust. He chose the problem and directed the work. The code was written by Claude, an AI model made by Anthropic.
-- It has been reviewed three times. Each review was done by a new session of Claude that was shown the code, the evidence and the supervisors' texts, and was not shown what the builders thought of the work. That is a second look, not an independent one. No model validator and no supervisor has examined it.
+- It has been reviewed three times. Each review was done by a new session of Claude that was shown the code, the evidence and the supervisors' texts, and was not shown what the builders thought of the work. That is a second look, not an independent one. No model validator and no supervisor has examined it. An outside review is the next step, and what it finds will be added here.
 - It is not finished. The last review tried 21 new ways to get a development that should fail through validation, and 20 of them worked. They are listed below, and you can run each one.
 - The model is one logistic regression on generated data. Every hold-out comes from a generator whose settings sit beside the code, so the runs show that the rules fire, not that a first look at real data was protected.
 - The store used here is a stand-in on local disk that imitates a storage system's access records. It says nothing about what a real storage system records or returns.
