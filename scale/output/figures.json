@@ -269,13 +269,13 @@
    "heartbeat_records": 0,
    "records_of_the_ledger_being_read": 492,
    "bytes": 524691,
-   "seal_s": 0.03820075800467748,
-   "seal_s_in_the_store": 0.023382883999147452,
+   "seal_s": 0.037662746995920315,
+   "seal_s_in_the_store": 0.02358567900955677,
    "ledger_objects_read_by_the_seal": 42,
-   "validation_s": 0.11500962800346315,
-   "validation_s_in_the_store": 0.012188947992399335,
+   "validation_s": 0.11253811098868027,
+   "validation_s_in_the_store": 0.011603029997786507,
    "ledger_objects_read_by_the_validation": 42,
-   "chain_s": 0.0032973670022329316
+   "chain_s": 0.00310525500390213
   },
   {
    "segments": 30,
@@ -284,93 +284,93 @@
    "heartbeat_records": 4,
    "records_of_the_ledger_being_read": 1952,
    "bytes": 1323661,
-   "seal_s": 0.09673032999853604,
-   "seal_s_in_the_store": 0.06186634498590138,
+   "seal_s": 0.09590149800351355,
+   "seal_s_in_the_store": 0.061673047006479464,
    "ledger_objects_read_by_the_seal": 87,
-   "validation_s": 0.20415388299443293,
-   "validation_s_in_the_store": 0.032687176993931644,
+   "validation_s": 0.19983104600396473,
+   "validation_s_in_the_store": 0.03145570801279973,
    "ledger_objects_read_by_the_validation": 87,
-   "chain_s": 0.006653775009908713
+   "chain_s": 0.006423352999263443
   },
   {
    "segments": 60,
    "developments": 13,
-   "records": 11972,
-   "heartbeat_records": 20,
+   "records": 11970,
+   "heartbeat_records": 18,
    "records_of_the_ledger_being_read": 7570,
-   "bytes": 3990924,
-   "seal_s": 0.29921513199224137,
-   "seal_s_in_the_store": 0.17282606197113637,
+   "bytes": 3990288,
+   "seal_s": 0.28651486699527595,
+   "seal_s_in_the_store": 0.176612590032164,
    "ledger_objects_read_by_the_seal": 177,
-   "validation_s": 0.5747572249965742,
-   "validation_s_in_the_store": 0.09969429398188367,
+   "validation_s": 0.5356691600027261,
+   "validation_s_in_the_store": 0.10085399200033862,
    "ledger_objects_read_by_the_validation": 177,
-   "chain_s": 0.013571691990364343
+   "chain_s": 0.013792859012028202
   },
   {
    "segments": 120,
    "developments": 25,
-   "records": 40904,
-   "heartbeat_records": 132,
+   "records": 40900,
+   "heartbeat_records": 128,
    "records_of_the_ledger_being_read": 29604,
-   "bytes": 13621030,
-   "seal_s": 1.132758770007058,
-   "seal_s_in_the_store": 0.7071438350103563,
+   "bytes": 13619758,
+   "seal_s": 1.1356008110014955,
+   "seal_s_in_the_store": 0.715653424980701,
    "ledger_objects_read_by_the_seal": 357,
-   "validation_s": 3.0937206230009906,
-   "validation_s_in_the_store": 0.4542264079937013,
+   "validation_s": 2.883793153989245,
+   "validation_s_in_the_store": 0.4264749599969946,
    "ledger_objects_read_by_the_validation": 357,
-   "chain_s": 0.03004137300013099
+   "chain_s": 0.030886594991898164
   }
  ],
  "part 2 growth": {
   "records": {
-   "ratio": 25.88860759493671,
+   "ratio": 25.88607594936709,
    "segments_ratio": 8.0,
    "records_per_added_segment": [
     159.4,
-    266.7,
-    482.2
+    266.6333333333333,
+    482.1666666666667
    ],
    "grows": "faster than the ledger"
   },
   "bytes": {
-   "ratio": 25.960098419831862,
+   "ratio": 25.957674135824703,
    "segments_ratio": 8.0,
    "bytes_per_added_segment": [
     53264.666666666664,
-    88908.76666666666,
-    160501.76666666666
+    88887.56666666667,
+    160491.16666666666
    ],
    "grows": "faster than the ledger"
   },
   "seal_s": {
-   "ratio": 29.65278254081654,
+   "ratio": 30.151831758966107,
    "segments_ratio": 8.0,
    "ms_per_added_segment": [
-    3.901971466257237,
-    6.749493399790178,
-    13.89239396691361
+    3.8825834005062156,
+    6.35377896639208,
+    14.151432400103658
    ],
    "grows": "faster than the ledger"
   },
   "validation_s": {
-   "ratio": 26.89966637321732,
+   "ratio": 25.62503607581714,
    "segments_ratio": 8.0,
    "ms_per_added_segment": [
-    5.942950332731319,
-    12.353444733404709,
-    41.98272330007361
+    5.819529001018964,
+    11.194603799958713,
+    39.135399899775315
    ],
    "grows": "faster than the ledger"
   },
   "chain_s": {
-   "ratio": 9.110715604234343,
+   "ratio": 9.946556708896825,
    "segments_ratio": 8.0,
    "ms_per_added_segment": [
-    0.22376053384505212,
-    0.2305972326818543,
-    0.2744946834961108
+    0.22120653302408755,
+    0.245650200425492,
+    0.28489559966449934
    ],
    "grows": "about in step with the ledger"
   }
@@ -432,7 +432,7 @@
     "result": "pass",
     "passed": 56,
     "failed": 0,
-    "live_comparison": "from 2026-12-28T16:14:32.542992+00:00 only; earlier live records have expired"
+    "live_comparison": "from 2026-12-28T17:23:53.011412+00:00 only; earlier live records have expired"
    }
   ],
   "checks_no_longer_made": [
@@ -444,14 +444,14 @@
     "live_records": "gone",
     "chain": "broken at [1]",
     "validation": "FAIL, caught",
-    "failing_checks": "access ledger: 5 segments chained without gaps from genesis (2026-12-28T16:14:31) to 2026-12-28T16:14:31, 271 "
+    "failing_checks": "access ledger: 5 segments chained without gaps from genesis (2026-12-28T17:23:52) to 2026-12-28T17:23:52, 271 "
    },
    {
     "change": "segment 1 of 5 changed through the store",
     "live_records": "gone",
     "chain": "broken at [1]",
     "validation": "FAIL, caught",
-    "failing_checks": "access ledger: 5 segments chained without gaps from genesis (2026-12-28T16:14:31) to 2026-12-28T16:14:31, 271 "
+    "failing_checks": "access ledger: 5 segments chained without gaps from genesis (2026-12-28T17:23:52) to 2026-12-28T17:23:52, 271 "
    },
    {
     "change": "segment 1 of 5 changed in place, fingerprints recomputed",
@@ -493,24 +493,24 @@
  },
  "part 4": {
   "2": {
-   "seconds": 20.024884225000278,
+   "seconds": 20.031024394003907,
    "turns": 20,
    "reads": 40,
    "sealed": 40,
    "bytes_each": 318.0,
-   "per_day": 172585.26746862885,
+   "per_day": 172532.3643974254,
    "declared_per_day": 172800.0
   },
   "1": {
-   "seconds": 20.051034264004556,
+   "seconds": 20.04042138699151,
    "turns": 20,
    "reads": 20,
    "sealed": 20,
    "bytes_each": 319.0,
-   "per_day": 86180.09311879192,
+   "per_day": 86225.73181628139,
    "declared_per_day": 86400.0
   }
  },
  "not as expected": [],
- "run_seconds": 127
+ "run_seconds": 125
 }

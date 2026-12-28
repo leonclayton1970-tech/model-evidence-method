@@ -15,7 +15,7 @@ It is not a product and it is not a finished control. Nobody should rely on it a
 
 - It was built in December 2026 by people who work for a storage vendor, VAST Data. That is an interest. Nothing in this repository needs that vendor's product or any storage system.
 - The thinking behind it is Leon Clayton's. A claim about which data a model saw should come as something a sceptic can rerun and attack, not as something to take on trust. He chose the problem and directed the work. The code was written by Claude, an AI model made by Anthropic.
-- It is not finished. The four attack scripts here hold every way the builders' reviews found to get a development that should fail through validation. 28 of those attacks still end in a clean validation. They are listed below, and you can run each one.
+- It is not finished. The five attack scripts here hold every way the builders' reviews found to get a development that should fail through validation. 41 of those attacks still end in a clean validation. The last check found that most of the newest fixes can be got round by a near variant. All of it is listed below, and you can run each one.
 - The model is one logistic regression on generated data. Every hold-out comes from a generator whose settings sit beside the code, so the runs show that the rules fire, not that a first look at real data was protected.
 - The store used here is a stand-in on local disk that imitates a storage system's access records. It says nothing about what a real storage system records or returns.
 
@@ -68,7 +68,9 @@ Three states used to fail every later development for good. Each now has a way o
 - **A start declaration written twice.** The inventory records a closure that names every version, and the validator accepts it. It counts only if the versions differ in nothing but their time.
 - **A gap in the heartbeat.** The inventory records a closure that names the store and the interval, and the validator accepts it. For a gap under the current start the validation says in words that what was read in the gap is not on record. For a gap under an earlier start only the outcome's list of closures shows it.
 
-A validation no longer stops on a record it cannot read. It files a failing outcome, and the developments after it can go on once that development's reads have been set aside.
+A validation no longer stops on a record it cannot read. It files a failing outcome, and the developments after it can go on once that development's reads have been set aside. Some malformed records still stop every later validation, as the check of the fixes below shows.
+
+Several of the checks and ways out above have known ways round them. They are set out under what still gets through, and nothing in this list should be read without that section.
 
 ## Run it
 
@@ -83,6 +85,7 @@ python3 -m venv .venv
 .venv/bin/python attacks/review_2.py .       # the second review's attacks
 .venv/bin/python attacks/review_3.py .       # the third review's attacks
 .venv/bin/python attacks/review_4.py .       # the fourth review's attacks, on round eleven itself
+.venv/bin/python attacks/review_5.py .       # a check of the fixes made after the fourth review
 .venv/bin/python adapters/conformance.py     # the probes a storage system must pass, run on the stand-in
 .venv/bin/python scale/run_scale.py          # several models in one pair of stores, a long ledger, expired records
 ```
@@ -152,7 +155,7 @@ One more probe, OB1x, is caught now, and not because its weakness was fixed. Its
 
 The builders reviewed round eleven the same day, as they had the rounds before it. That review's script is `attacks/review_4.py`. It is as the reviewer wrote it, but for one probe that reads files not in this repository, which is left out, and one closure brought up to its new form.
 
-It found 18 attacks that ended in a clean validation. Most were near variants of the probes in the table above. One of them, TR1, was caught by round ten and let through by round eleven. 13 of the 18 are fixed and caught now, and 5 are in the table of what still gets through.
+It found 18 attacks that ended in a clean validation. Most were near variants of the probes in the table above. One of them, TR1, was caught by round ten and let through by round eleven. 13 of the 18 are caught now as the reviewer wrote them, and 5 are in the table of what still gets through. The check in the next section then found near variants of most of the 13 that still end clean.
 
 | What the review found | Now | Probes |
 |---|---|---|
@@ -167,11 +170,44 @@ It found 18 attacks that ended in a clean validation. Most were near variants of
 
 The review also removed each rule from the engine in turn. For 13 of 33 removals every test still passed, so those rules had no test of their own. Tests were added for the rules changed after the review. The rest of that list is not closed, so a passing test run does not show that every rule is in force.
 
+### What a check of those fixes found
+
+The fixes in the table above were then checked once, in the same way, and the check's script is `attacks/review_5.py`. The fixes do not hold. The engine was not changed again after this check. What it found is stated here as limits.
+
+Of its 15 attacks, 13 end in a clean validation. Four of those are kinds already listed above (HStt, HStm, FU5, LT2b). The rest are new.
+
+| What still ends clean | Gets round | Probes |
+|---|---|---|
+| A start declaration written by hand that names the start before it and states rules below ten is never checked as a link. Through it the limit on uses was raised to 99, three hold-out queries were left in no ledger, and a sealed segment was rewritten without its two query rows | The rules on the chain, the limit, and where a ledger begins | CH9a, CH9b, CH9c |
+| A start written by hand says the earlier ledger closed after its first segment and carries the later records itself. A hold-out spent under the round ten rules is released. Round ten caught this | The rule that only a round eleven development can be counted as a failed use | RT2 |
+| A failed filing names one hold-out as its table and a second hold-out's query as an object. Both queries are set aside and counted, so one filing looks at two hold-outs | The rule that the record names one hold-out | FU4a, FU4b |
+| Where the first start was made under the round ten rules, a declaration written again as an empty object still drops out, and the same rows pass under a new name | The rule that a declaration's first version stands | DV1 |
+| A closure names one version twice under two spellings that the store answers alike, so a second version with a higher limit stands. This needs a store that does so. The stand-in does | The rule that a closure names every version | SC1v, SC1v4 |
+| A declared table that gives the outcome column another name shares no row with the same rows properly named. Round eleven as first written caught this | The comparison of rows on the model's columns | HStm |
+
+The fixes also broke clean work that passed before them.
+
+- A hold-out declaration with a slip in it, declared again correctly, fails every development of the model, on any hold-out and under a new start (WD4). Writing a declaration again used to void it.
+- Any identity that can write among the candidates can write a development's candidate key first, or again, and the honest development fails. Setting its reads aside is a way on, and it costs one use of the hold-out (CN2).
+- If the host that declares the first start is more than five seconds behind the storage system's clock, every development fails, under later starts too (WK1). This one is conditional on such a clock.
+
+Some states the fixes were meant to close are still open.
+
+- A record whose hold-out item lacks its request number, or an abandonment record with an incomplete item, stops every later validation, under a new start too (WM2, WM3).
+- The way out for a start written twice works only if no development was validated before the second writing. One that was can no longer be validated again, and the developments after it fail (W5b).
+- If the start is declared again while a development is open, that development can be neither filed nor abandoned, and no new start can be declared (WD1).
+
+In all, 24 of the script's 27 clean-work lines fail.
+
+The check also removed parts of each fix in turn. Seven of the twelve tests added for the fixes still pass with part of their rule removed, and the test for the limit across starts passes with that fix taken out whole.
+
+One finding is about the stand-in alone. It does not check the form of a version name, and a name that is a path returns another file's bytes under the wrong record (F11b).
+
 ### Clean work that fails
 
 The method also fails work that did nothing wrong. Round eleven gave three such states a way out, made the engine refuse three others, and added states of its own.
 
-- In `review_3`, 14 clean developments run and 3 fail: W5 (a start written twice), W7a and W7x (a heartbeat gap). Each has a way out on record. The probes do not take it, so they still fail. In `review_4`, WX1 and WX2 take it and pass.
+- In `review_3`, 14 clean developments run and 3 fail: W5 (a start written twice), W7a and W7x (a heartbeat gap). Each has a way out on record, with the limit on W5 that the check of the fixes found. The probes do not take it, so they still fail. In `review_4`, WX1 and WX2 take it and pass.
 - W4, W6 and WV1 no longer run. The engine refuses to seal a ledger that a later start has closed, refuses a new start while a development is open under the latest one, and refuses to declare again a start that a later one has closed.
 - In `review_2`, 14 probe lines still fail for clean work. Before round eleven it was 17.
 - In `review_4`, 9 of 17 clean-work lines fail. Two are a development that files its candidate outside the control records, which is now a failure by rule, and the honest development after it, which passes once the first one's reads are set aside (WC1). The other seven have no way out.

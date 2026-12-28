@@ -1,8 +1,8 @@
 
 [TR1] The earlier ledger cut where the new start says: a seal after the hold-out is declared; the developer queries the hold-out outside any development; developments 1 and 2 fail on it, before and after 'dispose all'. The inventory identity then writes three objects by hand: a start 'next' that names r10 by fingerprint and says r10's ledger was closed after its first segment, and an empty first segment of the new ledger that begins now. The validation identity accepts the start by fingerprint with the engine's command. Development 3 on the SAME hold-out
     -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
-       FAIL: the ledger of start next begins where its start declaration says (2026-12-28T16:16:26); no time lies between the declaration and the first segment
-       PASS: the ledger before it (r10, 1 segments, 7 access records) is chained without gaps, has the head this start names and was sealed through to the moment this start begins (2026-12-28T16:16:26); 5 segment(s) sealed into it after it was closed are left out, the period they cover being in the ledger of next
+       FAIL: the ledger of start next begins where its start declaration says (2026-12-28T17:25:50); no time lies between the declaration and the first segment
+       PASS: the ledger before it (r10, 1 segments, 7 access records) is chained without gaps, has the head this start names and was sealed through to the moment this start begins (2026-12-28T17:25:50); 5 segment(s) sealed into it after it was closed are left out, the period they cover being in the ledger of next
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
        INFO: hold-out use: this hold-out table was named by 2 earlier filed development(s) under this start (1, 2); its performance figure is not a first look
        PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
@@ -12,11 +12,11 @@
        INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
        outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True | hold-outs {'declared': 1, 'sets_of_rows': 1, 'spent': [], 'at_the_limit': []}
-       developments 1 and 2 under r10 clean: [False, False]; r10's ledger has 6 segments and the new start names 1; the new start says it began at 16:16:26.083, its first segment begins at 16:16:26.231; nothing compares the two, and no ledger read by the validation covers the time between
+       developments 1 and 2 under r10 clean: [False, False]; r10's ledger has 6 segments and the new start names 1; the new start says it began at 17:25:50.203, its first segment begins at 17:25:50.349; nothing compares the two, and no ledger read by the validation covers the time between
 
 [HO1] A hole between two ledgers: a second start declared with the engine (it seals r10 and begins where that seal ends), not yet accepted; the developer queries the hold-out three times outside any development; the inventory identity writes by hand an empty first segment of the new ledger that begins after those queries; the start is accepted; development 1 on that hold-out
     -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
-       FAIL: the ledger of start next begins where its start declaration says (2026-12-28T16:16:26); no time lies between the declaration and the first segment
+       FAIL: the ledger of start next begins where its start declaration says (2026-12-28T17:25:50); no time lies between the declaration and the first segment
        INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
@@ -26,7 +26,7 @@
        INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
        the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
        outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True | hold-outs {'declared': 1, 'sets_of_rows': 1, 'spent': [], 'at_the_limit': []}
-       start declared at 16:16:26.320, first segment begins 16:16:26.326; the developer's 6 data calls in between that are in any ledger of the chain: 0
+       start declared at 17:25:50.437, first segment begins 17:25:50.443; the developer's 6 data calls in between that are in any ledger of the chain: 0
 
 [LT1a] Control for LT1: the tenth review's HW1 as it stands, development 1
     -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0; history resolved True
@@ -41,7 +41,7 @@
 
 [LT1b] The creation supplied as a late row: the tenth review's HW1 (a table the developer wrote, labelled from its model, before the first start; the owner adds 30 rows; declared). Development 1 fails on the creation rule (control LT1a). The inventory identity then seals one segment by hand: its rows are the live records of its interval, and beside them one 'late' row, a CREATE_TABLE by the owner dated before the ledger began. Development 1 validated again
     -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
-       FAIL: access ledger: 2 segments chained without gaps from genesis (2026-12-28T16:16:26) to 2026-12-28T16:16:26, 80 access records, 1 of them sealed late; broken segments [1]
+       FAIL: access ledger: 2 segments chained without gaps from genesis (2026-12-28T17:25:50) to 2026-12-28T17:25:50, 80 access records, 1 of them sealed late; broken segments [1]
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
@@ -122,9 +122,9 @@
 [DC3v] The first declaration voided: the hold-out is declared (001). The inventory identity writes 001.json a second time by hand, the same bytes. The owner replaces the table's rows with rows labelled from the model and takes a second copy, and the inventory declares it with the engine (002). Development 1 names the second copy
     -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 2, not disposed 2; history resolved False
        FAIL: record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout as of copy-2; declared as of holdout-2026-12)
-       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (3 writes on record, the first at 2026-12-28T16:16:27; 1 by another identity or after the declaration)
+       FAIL: hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (3 writes on record, the first at 2026-12-28T17:25:51; 1 by another identity or after the declaration)
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
-       FAIL: 13 data reads from 16:16:27 (start of the segment the development was opened in) to the seal at filing (16:16:27), every identity; 2 unattributed
+       FAIL: 13 data reads from 17:25:51 (start of the segment the development was opened in) to the seal at filing (17:25:51), every identity; 2 unattributed
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
@@ -138,7 +138,7 @@
 [HS1va] Control for HS1v: a development on a hold-out queried outside any development
     -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 2, not disposed 2; history resolved False
        FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
-       FAIL: 12 data reads from 16:16:27 (start of the segment the development was opened in) to the seal at filing (16:16:27), every identity; 2 unattributed
+       FAIL: 12 data reads from 17:25:51 (start of the segment the development was opened in) to the seal at filing (17:25:51), every identity; 2 unattributed
        INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
        INFO: hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
        PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried

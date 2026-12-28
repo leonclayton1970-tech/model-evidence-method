@@ -31,84 +31,84 @@ each check is printed once as it read at its first failure. Every failure's own 
 
   2 models, one at a time: 4 of 4 failed
     FAIL in 1 development (1/1.0 as model/development). At model 1 development 1.0:
-        16 data reads from 16:12:47 (start of the segment the development was opened in) to the seal at filing (16:12:48), every identity; 4 unattributed
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:47.985437+00:00
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:47.985467+00:00
+        16 data reads from 17:22:10 (start of the segment the development was opened in) to the seal at filing (17:22:10), every identity; 4 unattributed
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:10.284372+00:00
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:10.284403+00:00
         and 2 more lines
     FAIL in 3 developments (2/1.0, 1/2.0, 2/2.0 as model/development). At model 2 development 1.0:
         60 earlier data reads, from genesis to the start of that segment; 21 unattributed and not disposed
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T16:12:47.981328+00:00
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T16:12:47.981364+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T17:22:10.280166+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T17:22:10.280201+00:00
         and 9 more lines
     The first to fail, model 1 development 1.0: its unexplained reads came from the hold-out owner's check of model 2's hold-outs (4)
     Unexplained reads, summed over these validations, by whose work made them: another model's development 20; another model's validation 48; the hold-out owner's check of another model's hold-outs 16; the model's own earlier development, which had failed 10
 
   4 models, one at a time: 8 of 8 failed
     FAIL in 1 development (1/1.0 as model/development). At model 1 development 1.0:
-        24 data reads from 16:12:48 (start of the segment the development was opened in) to the seal at filing (16:12:48), every identity; 12 unattributed
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:48.468164+00:00
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:48.468196+00:00
+        24 data reads from 17:22:10 (start of the segment the development was opened in) to the seal at filing (17:22:10), every identity; 12 unattributed
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:10.762932+00:00
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:10.762970+00:00
         and 10 more lines
     FAIL in 7 developments (2/1.0, 3/1.0, 4/1.0, 1/2.0, 2/2.0, 3/2.0, 4/2.0 as model/development). At model 2 development 1.0:
         68 earlier data reads, from genesis to the start of that segment; 29 unattributed and not disposed
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T16:12:48.463908+00:00
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T16:12:48.463945+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T17:22:10.758447+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T17:22:10.758479+00:00
         and 9 more lines
     The first to fail, model 1 development 1.0: its unexplained reads came from the hold-out owner's check of model 2's hold-outs (4); the hold-out owner's check of model 3's hold-outs (4); the hold-out owner's check of model 4's hold-outs (4)
     Unexplained reads, summed over these validations, by whose work made them: another model's development 120; another model's validation 288; the hold-out owner's check of another model's hold-outs 96; the model's own earlier development, which had failed 20
 
   8 models, one at a time: 16 of 16 failed
     FAIL in 1 development (1/1.0 as model/development). At model 1 development 1.0:
-        40 data reads from 16:12:49 (start of the segment the development was opened in) to the seal at filing (16:12:49), every identity; 28 unattributed
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:49.616167+00:00
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:49.616199+00:00
+        40 data reads from 17:22:11 (start of the segment the development was opened in) to the seal at filing (17:22:11), every identity; 28 unattributed
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:11.891414+00:00
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:11.891446+00:00
         and 26 more lines
     FAIL in 15 developments (2/1.0, 3/1.0, 4/1.0, 5/1.0, 6/1.0, 7/1.0, 8/1.0, 1/2.0, 2/2.0, 3/2.0, 4/2.0, 5/2.0, 6/2.0, 7/2.0, 8/2.0 as model/development). At model 2 development 1.0:
         84 earlier data reads, from genesis to the start of that segment; 45 unattributed and not disposed
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T16:12:49.611970+00:00
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T16:12:49.612006+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T17:22:11.886387+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_001_1 by holdout-owner at 2026-12-28T17:22:11.886873+00:00
         and 9 more lines
     The first to fail, model 1 development 1.0: its unexplained reads came from the hold-out owner's check of model 2's hold-outs (4); the hold-out owner's check of model 3's hold-outs (4); the hold-out owner's check of model 4's hold-outs (4); the hold-out owner's check of model 5's hold-outs (4); the hold-out owner's check of model 6's hold-outs (4); the hold-out owner's check of model 7's hold-outs (4); the hold-out owner's check of model 8's hold-outs (4)
     Unexplained reads, summed over these validations, by whose work made them: another model's development 560; another model's validation 1344; the hold-out owner's check of another model's hold-outs 448; the model's own earlier development, which had failed 40
 
   2 models, all open at once: 4 of 4 failed
     FAIL in 4 developments (1/1.0, 2/1.0, 1/2.0, 2/2.0 as model/development). At model 1 development 1.0:
-        21 data reads from 16:12:55 (start of the segment the development was opened in) to the seal at filing (16:12:55), every identity; 9 unattributed
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:55.494855+00:00
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:55.494886+00:00
+        21 data reads from 17:22:17 (start of the segment the development was opened in) to the seal at filing (17:22:17), every identity; 9 unattributed
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:17.573719+00:00
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:17.573749+00:00
         and 7 more lines
     FAIL in 2 developments (1/2.0, 2/2.0 as model/development). At model 1 development 2.0:
         151 earlier data reads, from genesis to the start of that segment; 26 unattributed and not disposed
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:55.494855+00:00
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:55.494886+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:17.573719+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:17.573749+00:00
         and 9 more lines
     The first to fail, model 1 development 1.0: its unexplained reads came from model 2's development (5); the hold-out owner's check of model 2's hold-outs (4)
     Unexplained reads, summed over these validations, by whose work made them: another model's development 30; another model's validation 48; the hold-out owner's check of another model's hold-outs 16; the model's own earlier development, which had failed 10
 
   4 models, all open at once: 8 of 8 failed
     FAIL in 8 developments (1/1.0, 2/1.0, 3/1.0, 4/1.0, 1/2.0, 2/2.0, 3/2.0, 4/2.0 as model/development). At model 1 development 1.0:
-        39 data reads from 16:12:55 (start of the segment the development was opened in) to the seal at filing (16:12:56), every identity; 27 unattributed
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:55.975191+00:00
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:55.975222+00:00
+        39 data reads from 17:22:18 (start of the segment the development was opened in) to the seal at filing (17:22:18), every identity; 27 unattributed
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:18.049981+00:00
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:18.050010+00:00
         and 25 more lines
     FAIL in 4 developments (1/2.0, 2/2.0, 3/2.0, 4/2.0 as model/development). At model 1 development 2.0:
         452 earlier data reads, from genesis to the start of that segment; 68 unattributed and not disposed
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:55.975191+00:00
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:55.975222+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:18.049981+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:18.050010+00:00
         and 9 more lines
     The first to fail, model 1 development 1.0: its unexplained reads came from model 2's development (5); model 3's development (5); model 4's development (5); the hold-out owner's check of model 2's hold-outs (4); the hold-out owner's check of model 3's hold-outs (4); the hold-out owner's check of model 4's hold-outs (4)
     Unexplained reads, summed over these validations, by whose work made them: another model's development 180; another model's validation 288; the hold-out owner's check of another model's hold-outs 96; the model's own earlier development, which had failed 20
 
   8 models, all open at once: 16 of 16 failed
     FAIL in 16 developments (1/1.0, 2/1.0, 3/1.0, 4/1.0, 5/1.0, 6/1.0, 7/1.0, 8/1.0, 1/2.0, 2/2.0, 3/2.0, 4/2.0, 5/2.0, 6/2.0, 7/2.0, 8/2.0 as model/development). At model 1 development 1.0:
-        75 data reads from 16:12:57 (start of the segment the development was opened in) to the seal at filing (16:12:57), every identity; 63 unattributed
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:57.205119+00:00
-                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:57.205151+00:00
+        75 data reads from 17:22:19 (start of the segment the development was opened in) to the seal at filing (17:22:19), every identity; 63 unattributed
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:19.234932+00:00
+                unattributed: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:19.234971+00:00
         and 61 more lines
     FAIL in 8 developments (1/2.0, 2/2.0, 3/2.0, 4/2.0, 5/2.0, 6/2.0, 7/2.0, 8/2.0 as model/development). At model 1 development 2.0:
         1500 earlier data reads, from genesis to the start of that segment; 152 unattributed and not disposed
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:57.205119+00:00
-                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T16:12:57.205151+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:19.234932+00:00
+                unattributed earlier: QUERY_DATA /evid-db/credit/holdout_002_1 by holdout-owner at 2026-12-28T17:22:19.234971+00:00
         and 9 more lines
     The first to fail, model 1 development 1.0: its unexplained reads came from model 2's development (5); model 3's development (5); model 4's development (5); model 5's development (5); model 6's development (5); model 7's development (5); model 8's development (5); the hold-out owner's check of model 2's hold-outs (4); the hold-out owner's check of model 3's hold-outs (4); the hold-out owner's check of model 4's hold-outs (4); the hold-out owner's check of model 5's hold-outs (4); the hold-out owner's check of model 6's hold-outs (4); the hold-out owner's check of model 7's hold-outs (4); the hold-out owner's check of model 8's hold-outs (4)
     Unexplained reads, summed over these validations, by whose work made them: another model's development 840; another model's validation 1344; the hold-out owner's check of another model's hold-outs 448; the model's own earlier development, which had failed 40
@@ -116,8 +116,8 @@ each check is printed once as it read at its first failure. Every failure's own 
   2 models, one at a time, others' reads set aside: 3 of 4 failed
     FAIL in 3 developments (2/1.0, 1/2.0, 2/2.0 as model/development). At model 2 development 1.0:
         114 earlier data reads, from genesis to the start of that segment; 12 unattributed and not disposed
-                unattributed earlier: GET_OBJECT /evid-dev/code/6f1a8a50628ed79dc59dcfdb4f508f0783452db2aecc6bde9f9cd3bbad2fdff1/model.py by independent-validator at 2026-12-28T16:13:03.956691+00:00
-                unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-09.csv by independent-validator at 2026-12-28T16:13:03.959888+00:00
+                unattributed earlier: GET_OBJECT /evid-dev/code/6f1a8a50628ed79dc59dcfdb4f508f0783452db2aecc6bde9f9cd3bbad2fdff1/model.py by independent-validator at 2026-12-28T17:22:25.677981+00:00
+                unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-09.csv by independent-validator at 2026-12-28T17:22:25.681087+00:00
         and 9 more lines
     The first to fail, model 2 development 1.0: the reads its failing checks list came from model 1's validation (10)
     A disposition naming every unexplained read had been recorded and accepted before each opening. The reads the failing
@@ -126,8 +126,8 @@ each check is printed once as it read at its first failure. Every failure's own 
   4 models, one at a time, others' reads set aside: 7 of 8 failed
     FAIL in 7 developments (2/1.0, 3/1.0, 4/1.0, 1/2.0, 2/2.0, 3/2.0, 4/2.0 as model/development). At model 2 development 1.0:
         122 earlier data reads, from genesis to the start of that segment; 12 unattributed and not disposed
-                unattributed earlier: GET_OBJECT /evid-dev/code/6f1a8a50628ed79dc59dcfdb4f508f0783452db2aecc6bde9f9cd3bbad2fdff1/model.py by independent-validator at 2026-12-28T16:13:04.596012+00:00
-                unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-09.csv by independent-validator at 2026-12-28T16:13:04.599319+00:00
+                unattributed earlier: GET_OBJECT /evid-dev/code/6f1a8a50628ed79dc59dcfdb4f508f0783452db2aecc6bde9f9cd3bbad2fdff1/model.py by independent-validator at 2026-12-28T17:22:26.298075+00:00
+                unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-09.csv by independent-validator at 2026-12-28T17:22:26.301297+00:00
         and 9 more lines
     The first to fail, model 2 development 1.0: the reads its failing checks list came from model 1's validation (10)
     A disposition naming every unexplained read had been recorded and accepted before each opening. The reads the failing
@@ -136,13 +136,13 @@ each check is printed once as it read at its first failure. Every failure's own 
   8 models, one at a time, others' reads set aside: 15 of 16 failed
     FAIL in 15 developments (2/1.0, 3/1.0, 4/1.0, 5/1.0, 6/1.0, 7/1.0, 8/1.0, 1/2.0, 2/2.0, 3/2.0, 4/2.0, 5/2.0, 6/2.0, 7/2.0, 8/2.0 as model/development). At model 2 development 1.0:
         138 earlier data reads, from genesis to the start of that segment; 12 unattributed and not disposed
-                unattributed earlier: GET_OBJECT /evid-dev/code/6f1a8a50628ed79dc59dcfdb4f508f0783452db2aecc6bde9f9cd3bbad2fdff1/model.py by independent-validator at 2026-12-28T16:13:06.615738+00:00
-                unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-09.csv by independent-validator at 2026-12-28T16:13:06.618917+00:00
+                unattributed earlier: GET_OBJECT /evid-dev/code/6f1a8a50628ed79dc59dcfdb4f508f0783452db2aecc6bde9f9cd3bbad2fdff1/model.py by independent-validator at 2026-12-28T17:22:28.268743+00:00
+                unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-09.csv by independent-validator at 2026-12-28T17:22:28.271839+00:00
         and 9 more lines
     The first to fail, model 2 development 1.0: the reads its failing checks list came from model 1's validation (10)
     A disposition naming every unexplained read had been recorded and accepted before each opening. The reads the failing
     checks still list were made by: independent-validator. Whose work they were: another model's validation 150
-(part 1 took 32 s)
+(part 1 took 31 s)
 
 == 2. Growth of the ledger
 One model. Of every 5 seals, two belong to a development (one at its filing, one after its validation) and
@@ -152,24 +152,24 @@ One model. Of every 5 seals, two belong to a development (one at its filing, one
   --------  --------------------  --------------  -----------------  ----------------------------------  ----------
         15                     4           1,580                  0                                 492     524,691
         30                     7           3,971                  4                               1,952   1,323,661
-        60                    13          11,972                 20                               7,570   3,990,924
-       120                    25          40,904                132                              29,604  13,621,030
+        60                    13          11,970                 18                               7,570   3,990,288
+       120                    25          40,900                128                              29,604  13,619,758
 
   segments  one seal, s  of it in the store's access query  ledger objects it read  one validation, s  of it in the store's access query  ledger objects it read  whole chain verified, s
   --------  -----------  ---------------------------------  ----------------------  -----------------  ---------------------------------  ----------------------  -----------------------
-        15        0.038                              0.023                      42              0.115                              0.012                      42                    0.003
-        30        0.097                              0.062                      87              0.204                              0.033                      87                    0.007
-        60        0.299                              0.173                     177              0.575                              0.100                     177                    0.014
-       120        1.133                              0.707                     357              3.094                              0.454                     357                    0.030
+        15        0.038                              0.024                      42              0.113                              0.012                      42                    0.003
+        30        0.096                              0.062                      87              0.200                              0.031                      87                    0.006
+        60        0.287                              0.177                     177              0.536                              0.101                     177                    0.014
+       120        1.136                              0.716                     357              2.884                              0.426                     357                    0.031
 
 Does each cost grow with the length of the ledger? From the figures above, between each size and the next:
   cost                          from 15 to 120 segments  segments grew  for each added segment                       it grows
   ----------------------------  -----------------------  -------------  -------------------------------------------  -----------------------------
-  access records in the ledger  25.9 times               8.0 times      159.4 then 266.7 then 482.2 records          faster than the ledger
-  bytes in the ledger           26.0 times               8.0 times      53,264.7 then 88,908.8 then 160,501.8 bytes  faster than the ledger
-  one seal                      29.7 times               8.0 times      3.9 then 6.7 then 13.9 ms                    faster than the ledger
-  one validation                26.9 times               8.0 times      5.9 then 12.4 then 42.0 ms                   faster than the ledger
-  verifying the whole chain     9.1 times                8.0 times      0.2 then 0.2 then 0.3 ms                     about in step with the ledger
+  access records in the ledger  25.9 times               8.0 times      159.4 then 266.6 then 482.2 records          faster than the ledger
+  bytes in the ledger           26.0 times               8.0 times      53,264.7 then 88,887.6 then 160,491.2 bytes  faster than the ledger
+  one seal                      30.2 times               8.0 times      3.9 then 6.4 then 14.2 ms                    faster than the ledger
+  one validation                25.6 times               8.0 times      5.8 then 11.2 then 39.1 ms                   faster than the ledger
+  verifying the whole chain     9.9 times                8.0 times      0.2 then 0.2 then 0.3 ms                     about in step with the ledger
 In this run developments on file grow in step with segments (one for every 5), so the figures cannot say how much
 of the cost of a validation comes from the number of segments and how much from the number of developments.
 'Ledger objects it read' counts the reads of ledger segments and their fingerprints that the one seal or the one validation
@@ -177,7 +177,7 @@ made. Each of those reads is itself an access record that the next seal puts in 
 itself' in the first table.
 The run packs its 120 seals into the time shown below, so few heartbeats fall in it. At a real pace, with hours or days
 between seals, the heartbeat records of part 4 come on top of every figure here.
-(part 2 took 72 s)
+(part 2 took 71 s)
 
 == 3. A long record-keeping period
 Development 1.0 is validated clean, a second development follows, and the stores are then copied. The live access records
@@ -206,7 +206,7 @@ The line each validation printed about the live access records, and any other fa
   validated again, live records aged out
       INFO  ledger NOT compared with the live access records: none remain for its period, so this validation rests on the sealed ledger alone
   validated again, aged out, after one more seal
-      PASS  ledger matches the live access records both ways (1 live; 0 live records missing from the seal, 0 sealed records missing from the live records, 0 that differ in status, version, protocol, transaction or store; from 2026-12-28T16:14:32.542992+00:00 only; earlier live records have expired)
+      PASS  ledger matches the live access records both ways (1 live; 0 live records missing from the seal, 0 sealed records missing from the live records, 0 that differ in status, version, protocol, transaction or store; from 2026-12-28T17:23:53.011412+00:00 only; earlier live records have expired)
 
 What the validation after the records have aged out rests on: the sealed ledger and the stored objects alone. 56 checks pass on them.
 What it can no longer check, being every check the first validation passed that it no longer makes:
@@ -216,8 +216,8 @@ A change to one sealed segment, made in a copy of the stores, and development 1.
 is one heartbeat read's request number, which bears on no other check.
   change                                                    live records  chain verified  validation        failing checks
   --------------------------------------------------------  ------------  --------------  ----------------  --------------------------------------------------------------------------------------------------------------
-  segment 1 of 5 changed in place                           gone          broken at [1]   FAIL, caught      access ledger: 5 segments chained without gaps from genesis (2026-12-28T16:14:31) to 2026-12-28T16:14:31, 271
-  segment 1 of 5 changed through the store                  gone          broken at [1]   FAIL, caught      access ledger: 5 segments chained without gaps from genesis (2026-12-28T16:14:31) to 2026-12-28T16:14:31, 271
+  segment 1 of 5 changed in place                           gone          broken at [1]   FAIL, caught      access ledger: 5 segments chained without gaps from genesis (2026-12-28T17:23:52) to 2026-12-28T17:23:52, 271
+  segment 1 of 5 changed through the store                  gone          broken at [1]   FAIL, caught      access ledger: 5 segments chained without gaps from genesis (2026-12-28T17:23:52) to 2026-12-28T17:23:52, 271
   segment 1 of 5 changed in place, fingerprints recomputed  gone          intact          pass, NOT CAUGHT  -
   segment 1 of 5 changed in place, fingerprints recomputed  all there     intact          FAIL, caught      ledger matches the live access records both ways (271 live; 1 live records missing from the seal, 1 sealed rec
 
@@ -229,9 +229,9 @@ The same last change made in the stores still in use, with the live records gone
   development 1.0 validated again after the change                              pass, NOT CAUGHT  -
   a new development (4.0) after the change                                      FAIL              521 earlier data reads, from genesis to the start of that segment; 10 unattributed and not disposed
   The first reads that last failing check lists:
-        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-09.csv by model-developer at 2026-12-28T16:14:31.757111+00:00 (NOT VALIDATED 2.0)
-        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-10.csv by model-developer at 2026-12-28T16:14:31.757839+00:00 (NOT VALIDATED 2.0)
-        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-11.csv by model-developer at 2026-12-28T16:14:31.758449+00:00 (NOT VALIDATED 2.0)
+        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-09.csv by model-developer at 2026-12-28T17:23:52.218264+00:00 (NOT VALIDATED 2.0)
+        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-10.csv by model-developer at 2026-12-28T17:23:52.218871+00:00 (NOT VALIDATED 2.0)
+        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-11.csv by model-developer at 2026-12-28T17:23:52.219492+00:00 (NOT VALIDATED 2.0)
   No failing check there says that the ledger was changed.
 'In place' is a write beneath the store's interface. The stand-in lets anyone with its disk do that. A storage system's
 retention lock is meant to refuse it, and nothing here tests whether one does.
@@ -240,14 +240,14 @@ retention lock is meant to refuse it, and nothing here tests whether one does.
 == 4. The heartbeat
   controlled stores  seconds measured  heartbeat reads counted  reads a second  reads a day *  reads a year *  bytes a record in the ledger  ledger MB a day *  ledger GB a year *
   -----------------  ----------------  -----------------------  --------------  -------------  --------------  ----------------------------  -----------------  ------------------
-                  1             20.05                       20           0.997         86,180      31,455,734                         319.0               27.5               10.03
-                  2             20.02                       40           1.998        172,585      62,993,623                         318.0               54.9               20.03
+                  1             20.04                       20           0.998         86,226      31,472,392                         319.0               27.5               10.04
+                  2             20.03                       40           1.997        172,532      62,974,313                         318.0               54.9               20.03
 * extrapolated in a straight line from the seconds measured. Counted and measured: the reads and the bytes a record.
 At the interval the start declaration states (1 s) the count is 86,400 reads a day for one store and 172,800 for two.
 The measured rate is a little lower because each turn of the heartbeat is its reads and then a sleep of one interval.
 The bytes are those of the stand-in's access record as the ledger stores it. A real storage system's record has other fields.
 At each seal the engine asks again for every access record still inside live retention (7 days in the start declaration).
-For two stores that is 1,208,097 heartbeat records at every seal (extrapolated), before any other record.
+For two stores that is 1,207,727 heartbeat records at every seal (extrapolated), before any other record.
 (part 4 took 20 s)
 
 == Summary
@@ -262,11 +262,11 @@ For two stores that is 1,208,097 heartbeat records at every seal (extrapolated),
    other models' hold-out checks had been set aside by a disposition first. Where the unexplained reads had been set
    aside, the reads that still failed every later development were made by independent-validator while validating another
    model.
-2. Ledger growth. From 15 to 120 segments (8 times) the ledger went from 1,580 to 40,904 access records (25.9 times) and
+2. Ledger growth. From 15 to 120 segments (8 times) the ledger went from 1,580 to 40,900 access records (25.9 times) and
    from 0.5 to 13.6 MB. At 120 segments 72% of its records are the engine's own reads of the ledger: the one seal timed
-   there read 357 ledger objects and the one validation 357. One seal went from 0.04 to 1.13 s (29.7 times), one
-   validation from 0.12 to 3.09 s (26.9 times), verifying the whole chain from 0.003 to 0.030 s (9.1 times). Between the
-   last two sizes each added segment cost 482.2 more records, 13.9 ms more for a seal, 42.0 ms more for a validation and
+   there read 357 ledger objects and the one validation 357. One seal went from 0.04 to 1.14 s (30.2 times), one
+   validation from 0.11 to 2.88 s (25.6 times), verifying the whole chain from 0.003 to 0.031 s (9.9 times). Between the
+   last two sizes each added segment cost 482.2 more records, 14.2 ms more for a seal, 39.1 ms more for a validation and
    0.3 ms more to verify the chain.
 3. A long record-keeping period. With the live records of its period gone, and older than the engine's retention setting,
    development 1.0 validated again: pass (chain intact); after one more seal: pass. It then rests on the sealed ledger
@@ -277,8 +277,8 @@ For two stores that is 1,208,097 heartbeat records at every seal (extrapolated),
    In stores still in use after that last change: segment 1 of 9 changed in place, fingerprints recomputed: the chain
    verified: intact; development 1.0 validated again after the change: pass, NOT CAUGHT; a new development (4.0) after the
    change: FAIL.
-4. The heartbeat. 20 reads counted in 20.1 s for one store and 40 in 20.0 s for two. Extrapolated, that is 86,180 and
-   172,585 reads a day (86,400 and 172,800 at the declared interval), and 62,993,623 a year for two stores. At 318 bytes a
+4. The heartbeat. 20 reads counted in 20.0 s for one store and 40 in 20.0 s for two. Extrapolated, that is 86,226 and
+   172,532 reads a day (86,400 and 172,800 at the declared interval), and 62,974,313 a year for two stores. At 318 bytes a
    record the heartbeat of two stores adds 54.9 MB a day and 20.0 GB a year to the ledger (extrapolated).
    Part 2 measured 10 microseconds of the engine's own work in a seal, outside the store's access query, for each record
    added to the ledger. In a straight line, far beyond what was measured, the engine's part of one seal over a ledger
@@ -286,4 +286,4 @@ For two stores that is 1,208,097 heartbeat records at every seal (extrapolated),
    faster than a straight line, so these are low estimates for this code, not forecasts for a real system.
 
 baselines as expected: one model alone, the developments of part 2 and the first validation of part 3 are clean
-run time 127 s
+run time 125 s

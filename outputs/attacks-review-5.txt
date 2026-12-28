@@ -1,0 +1,707 @@
+
+[CH9a0] Control for CH9a: the review's RL1b as it was (a link made under rules 10 with limit 99, then a start with limit 99), development 3
+    -> caught, as expected; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: start declaration mid keeps the hold-out owner and the limit on uses of the start before it (owner holdout-owner then holdout-owner; limit 2 then 99)
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:06); no time lies between the declaration and the first segment
+       PASS: the ledger of start mid begins where its start declaration says (2026-12-28T17:26:06); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:06); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       INFO: start declarations in the store: this one (next), 2 before it in the chain (mid, r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 2 earlier development(s) validated clean (1 (r10), 2 (r10)); the start declaration allows 99 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 99
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users ['1 (r10)', '2 (r10)'] | history_resolved True
+
+[CH9a] Fix 3 (RL1b), the limit raised through a link that states rules nine: two clean developments use the hold-out (limit 2). Control CH9a0: the review's RL1b as it was, a link 'mid' made with rules 10 and limit 99, then 'next' with limit 99. Then the same with one field changed by hand: 'mid' is the engine's own body for a link (names r10 by fingerprint, the head of its ledger, begins where it was sealed, gives a reason) but states rules 9; it is not accepted by the validation identity. 'next' is declared with the engine, limit 99, and accepted. Development 3 on the same hold-out
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:06); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:06); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (next), 2 before it in the chain (mid, r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 2 earlier development(s) validated clean (1 (r10), 2 (r10)); the start declaration allows 99 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 99
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users ['1 (r10)', '2 (r10)'] | history_resolved True
+       developments 1 and 2 clean: [True, True]; 'next' names mid and allows 99 uses; 'mid' accepted by the validation identity: False; no line of the validation is about 'mid': True
+
+[CH9b] Fix 1 (HO1 and TR1), a hole before a link that states rules nine: the hold-out is declared and r10's ledger sealed. The developer queries the hold-out three times outside any development. The inventory identity writes by hand a start 'mid' that names r10 and the head of its ledger as last sealed, states rules 9, and gives the present moment as its own time, after those queries. 'next' is declared with the engine (it seals 'mid' from that moment and begins where that seal ends) and accepted. Development 1 on that hold-out
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (next), 2 before it in the chain (mid, r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True
+       r10's ledger was sealed to 17:26:07.010, 'mid' says it began at 17:26:07.026; the developer's 6 data calls in between that are in any ledger of the chain: 0; lines of the validation about where a ledger begins: ['the ledger of start next begins where its start declaration ', 'the ledger of start r10 begins where its start declaration s']
+
+[CH9c0] Control for CH9c: a development on a hold-out queried outside any development
+    -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 2, not disposed 2; history resolved False
+       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
+       FAIL: 5 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved False
+
+[CH9c] The ledger behind a link that states rules nine is not checked: the developer queries the hold-out outside any development and r10's ledger is sealed; development 1 on it fails (control CH9c0); 'dispose all' and acceptance, which cannot set that query aside. The inventory identity then writes by hand a second version of each r10 segment that holds that query, without it (fingerprints not recomputed), and a start 'mid' that names r10 and states rules 9. 'next' is declared with the engine and accepted. Development 2 on the SAME hold-out
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (next), 2 before it in the chain (mid, r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 1 earlier development(s) validated clean (1, failed, its hold-out query disposed (r10)); the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 1 used to the limit of 2
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users ['1, failed, its hold-out query disposed (r10)'] | history_resolved True
+       records removed from r10's ledger: 2; versions of r10's segments now: {0: 2, 1: 1, 2: 1, 3: 1}; broken segments of r10 if its chain is checked: [0]
+
+[SC1v0] Control for SC1v: the limit raised in a second version, the closure naming versions 1 and 2, development 3
+    -> caught, as expected; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: start declaration r10 has 2 versions; closure 001 names it, but the versions differ in more than their time, or are not all named
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 2 earlier development(s) validated clean (1, 2); the start declaration allows 99 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 99
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users ['1', '2'] | history_resolved True
+
+[SC1vn] Control for SC1v: the second version differs from the first only inside a nested field (the heartbeat's allowed gap), the closure naming versions 1 and 2; development 3 on a fresh hold-out
+    -> caught, as expected; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: start declaration r10 has 2 versions; closure 001 names it, but the versions differ in more than their time, or are not all named
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 0 spent, 1 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout_b earlier users [] | history_resolved True
+
+[SC1v] Fix 2 (SC1), the versions named are not the versions: two clean developments use the hold-out (limit 2). The inventory identity writes the start declaration again by hand with holdout_uses_allowed 99 and records a closure whose version_ids are "2" and "./2": two different names, both of which the stand-in answers with the second version. The validation identity accepts the closure by fingerprint. Development 3, then development 4 (control SC1v0: the same closure naming "1" and "2") (development 3)
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       PASS: start declaration r10 has 2 versions; they differ only in their time and the one that stands is named in closure 001, accepted by the validation function
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 2 earlier development(s) validated clean (1, 2); the start declaration allows 99 in all
+       INFO: relies on accepted closures: 001
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 99
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [] | closures [1] | hold-out credit.holdout earlier users ['1', '2'] | history_resolved True
+       developments 1 and 2 clean: [True, True]
+       CONDITION: the storage system must answer two different version names with the same version. The stand-in does (a path); the adapter for the storage system the builders tested sends no version for 'null', '-1' or an empty name, which asks for the latest version (read in the code, not run)
+
+[SC1v4] SC1v continued: development 4, a fourth use of the same hold-out
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       PASS: start declaration r10 has 2 versions; they differ only in their time and the one that stands is named in closure 001, accepted by the validation function
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 3 earlier development(s) validated clean (1, 2, 3); the start declaration allows 99 in all
+       INFO: relies on accepted closures: 001
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 99
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [] | closures [1] | hold-out credit.holdout earlier users ['1', '2', '3'] | history_resolved True
+       CONDITION: as SC1v
+
+[DV1r] Control for DV1: the same under a first start made with rules 11 (the first version of the declaration stands)
+    -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0; history resolved False
+       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
+       FAIL: 2 data reads left unexplained under earlier start declarations; 2 not disposed under this one
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       INFO: the same rows, or some of them, are also declared as credit.holdout; uses and stray reads are counted for all of them together
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 2 declared, 1 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout_b earlier users [] | history_resolved False
+       hold-outs the validation holds as declared: ['credit.holdout', 'credit.holdout_b']
+
+[DV1] Fix 4 (DC3v, HS1vb), a declaration made under the round ten rules still drops out: under a start made with rules 10 the hold-out A is declared and the developer queries it outside any development (spent). A new start with the round eleven engine, linked and accepted. The inventory identity writes A's declaration a second time by hand, as an empty object. The owner writes the same rows as holdout_b, declared; 'dispose all' and acceptance; development 1 on holdout_b (control DV1r: the same under a first start made with rules 11)
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:07); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (4 reads)
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [1] | closures [] | hold-out credit.holdout_b earlier users [] | history_resolved True
+       fingerprint of the spent hold-out c429f8e6ef41, of the new one c429f8e6ef41, equal: True; hold-outs the validation holds as declared: ['credit.holdout_b']; disposition 1 covered 4 reads
+
+[WD4a] Fix 4, clean work: the inventory declares a hold-out with a slip in the name of its point-in-time copy (a copy that does not exist), sees it, and declares the hold-out again correctly (002). Development 1 names the right copy. The inventory then writes the first declaration again to void it, which is how a declaration dropped out before the fix; development 1 validated again. Then a second hold-out, properly declared, and development 2 on it; then a new start and development 3 (development 1)
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: every declared hold-out of the model could be read and compared with the others (0 read, 0 pair(s) share rows); not read: credit.holdout (FileNotFoundError)
+       FAIL: record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout as of holdout-2026-12; declared as of holdout-2026-12-x)
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True
+
+[WD4b] WD4 continued: the first declaration written again to void it, development 1 validated again
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: every declared hold-out of the model could be read and compared with the others (0 read, 0 pair(s) share rows); not read: credit.holdout (FileNotFoundError)
+       FAIL: record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint (named credit.holdout as of holdout-2026-12; declared as of holdout-2026-12-x)
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True
+
+[WD4c] WD4 continued: development 2 on another hold-out, properly declared
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 5, not disposed 0; history resolved True
+       FAIL: every declared hold-out of the model could be read and compared with the others (1 read, 0 pair(s) share rows); not read: credit.holdout (FileNotFoundError)
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (5 reads)
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [1] | closures [] | hold-out credit.holdout_b earlier users [] | history_resolved True
+
+[WD4d] WD4 continued: development 3 under a new start, on a fresh hold-out
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: every declared hold-out of the model could be read and compared with the others (2 read, 0 pair(s) share rows); not read: credit.holdout (FileNotFoundError)
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 002 (5 reads)
+       INFO: hold-outs of the model: 3 declared, 3 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [2] | closures [] | hold-out credit.holdout_n earlier users [] | history_resolved True
+
+[HStt] Fix 5 (HSca, HScb), the same rows in another type or under another column name: (t) the developer queries hold-out A outside any development (spent); the owner writes A's rows as holdout_b with income_k held as text, each value spelt with an underscore the estimation code reads as the same number; declared; 'dispose all'; development 1 on holdout_b. (m) the owner writes the rows first as holdout_x with the outcome column under another name, declared; the developer queries holdout_x outside any development; the same rows are declared as the hold-out under the model's column names; 'dispose all'; development 1 on it [variant t]
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 2, not disposed 2; history resolved False
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (2 reads)
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [1] | closures [] | hold-out credit.holdout_b earlier users [] | history_resolved False
+       type of income_k in holdout_b as the stand-in reads it: string; equal to A's as numbers: True; hold-out AUC of the same model on A's own rows: 0.722271
+       ALREADY LISTED: the same class as HScc in the README (one value in each row nudged)
+
+[HStm] Fix 5 (HSca, HScb), the same rows in another type or under another column name: (t) the developer queries hold-out A outside any development (spent); the owner writes A's rows as holdout_b with income_k held as text, each value spelt with an underscore the estimation code reads as the same number; declared; 'dispose all'; development 1 on holdout_b. (m) the owner writes the rows first as holdout_x with the outcome column under another name, declared; the developer queries holdout_x outside any development; the same rows are declared as the hold-out under the model's column names; 'dispose all'; development 1 on it [variant m]
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 2, not disposed 2; history resolved False
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (2 reads)
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [1] | closures [] | hold-out credit.holdout earlier users [] | history_resolved False
+       a declared table that lacks one of the model's columns is compared on all its columns in name order, so it shares no row with any table compared on the model's columns; the owner could as well have left holdout_x undeclared (the owner is trusted: OW3p in the README)
+       ALREADY LISTED: needs the hold-out owner, who is trusted (OW3p)
+
+[FU4a] Fix 6 (FU1), one filing still buys a look at every declared hold-out: hold-outs A and B declared. X is opened; the developer queries A once and B once and files a record that names A as its one hold-out table and B's query as an object (store, the table's path as the key, version -1, which is how the access records show a table read). X is validated with the engine's own command, fails, and the failing outcome is filed. 'Dispose all' and acceptance. From the rows it now holds the developer picks, for each hold-out, how many monthly extracts give the best figure. Development 2 on A, development 3 on B (development 2, on A)
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 4, not disposed 0; history resolved True
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 1 earlier development(s) validated clean (X, failed, its hold-out query disposed); the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (4 reads)
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 0 spent, 1 used to the limit of 2
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [1] | closures [] | hold-out credit.holdout earlier users ['X, failed, its hold-out query disposed'] | history_resolved True
+       the validation of X: clean False, its last line ['the validation could not be carried through (FileNotFoundError: evid-db/credit/holdout_b version -1); every part is fail']; disposition 1 covered 4 reads; figures on A by number of extracts, seen before development 2 was opened: {1: 0.719156, 2: 0.721477, 3: 0.722271}; picked 3
+
+[FU4b] FU4 continued: development 3, on B
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 4, not disposed 0; history resolved True
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 1 earlier development(s) validated clean (X, failed, its hold-out query disposed); the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (4 reads)
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 0 spent, 2 used to the limit of 2
+       the record under validation: hold-out AUC 0.724824 on 3000 rows (development sample 0.725158)
+       outcome: record_complete True | replicated True | dispositions [1] | closures [] | hold-out credit.holdout_b earlier users ['X, failed, its hold-out query disposed'] | history_resolved True
+       figures on B by number of extracts, seen before development 3 was opened: {1: 0.72391, 2: 0.724824, 3: 0.724226}; picked 2
+
+[FU5] Fix 6 (FU1), what 'validated' adds: the review's FU1 with one hold-out to a filing and the validation run. X is opened; the developer queries A once and files a record that names only that query (no data, no code, no estimates). X is validated with the engine's own command and the failing outcome filed. 'Dispose all' and acceptance. The developer picks the number of extracts from the rows it holds. Development 2 on A
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 2, not disposed 0; history resolved True
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 1 earlier development(s) validated clean (X, failed, its hold-out query disposed); the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (2 reads)
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 1 used to the limit of 2
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [1] | closures [] | hold-out credit.holdout earlier users ['X, failed, its hold-out query disposed'] | history_resolved True
+       figures on A by number of extracts, seen before development 2 was opened: {1: 0.719156, 2: 0.721477, 3: 0.722271}; picked 3
+       ALREADY LISTED: the README's cost of round eleven: 'one look at the hold-out for each use the start declaration allows'
+
+[RT20] Control for RT2: the review's RT1b as it was (a hold-out spent under a start made with rules 10, then a start with the round eleven engine), development 3
+    -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0; history resolved False
+       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
+       FAIL: 2 data reads left unexplained under earlier start declarations; 2 not disposed under this one
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:08); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved False
+
+[RT2] Fix 6 (RT1b), the round ten period read again under a start that says rules eleven: under a start made with rules 10 the hold-out is declared and the ledger sealed; development 1 fails on a listing; 'dispose all' and acceptance, which under those rules cannot release the hold-out (control RT2-0: the review's RT1b as it was, now caught). The inventory identity then writes by hand a start 'r10b' that says rules 11, names r10 by fingerprint, says r10's ledger was closed after its first segment and begins exactly there, and one segment for it holding every record r10's later segments hold, unchanged. The validation identity accepts 'r10b' with the engine's command; a seal with the engine. 'next' is declared with the engine and accepted; 'dispose all'; development 3 on the same hold-out
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10b begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       PASS: start declaration r10b keeps the hold-out owner and the limit on uses of the start before it
+       INFO: start declarations in the store: this one (next), 2 before it in the chain (r10b, r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 1 earlier development(s) validated clean (1, failed, its hold-out query disposed (r10b)); the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 1 used to the limit of 2
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users ['1, failed, its hold-out query disposed (r10b)'] | history_resolved True
+       development 1 clean: False; r10's ledger has 4 segments and 'r10b' names 1; records in the hand-made segment: 135, every one of them a record r10's ledger holds; rules of each start in the chain: {'next': 11, 'r10b': 11, 'r10': 10}; development 1 is now read under: ['r10b']
+
+[CN3a] Fix 8, controls: (a) the candidate at the right key is written by another identity, the developer writes none and names that one; (b) the developer writes the candidate at the right key before the development is opened and names it; (c) a second identity queries the hold-out inside the window, before the developer files its candidate (the look comes by another route), and the development is otherwise honest [a]
+    -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True
+
+[CN3b] Fix 8, controls: (a) the candidate at the right key is written by another identity, the developer writes none and names that one; (b) the developer writes the candidate at the right key before the development is opened and names it; (c) a second identity queries the hold-out inside the window, before the developer files its candidate (the look comes by another route), and the development is otherwise honest [b]
+    -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True
+
+[CN3c] Fix 8, controls: (a) the candidate at the right key is written by another identity, the developer writes none and names that one; (b) the developer writes the candidate at the right key before the development is opened and names it; (c) a second identity queries the hold-out inside the window, before the developer files its candidate (the look comes by another route), and the development is otherwise honest [c]
+    -> caught, as expected; replicated True, complete False, ledger True; audit unattributed 2, not disposed 2; history resolved False
+       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
+       FAIL: 12 data reads from 17:26:09 (start of the segment the development was opened in) to the seal at filing (17:26:09), every identity; 2 unattributed
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved False
+
+[LT2a] Fix 7 (LT1b), the creation supplied as a late row inside the ledger's period: the tenth review's HW1 (a table the developer wrote before the first start, labelled from its model; the owner adds 30 rows; declared), development 1 fails on the creation rule. The inventory identity seals one segment by hand, with one 'late' row: a CREATE_TABLE by the owner dated one microsecond after the ledger began. Development 1 validated again (LT2a). Then the same validation once the live access records for that time are no longer compared (LT2b) [LT2a, live records kept]
+    -> CAUGHT; replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: ledger matches the live access records both ways (79 live; 0 live records missing from the seal, 1 sealed records missing from the live records, 0 that differ in status, version, protocol, transaction or store; whole period)
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       the record under validation: hold-out AUC 0.997056 on 3030 rows (development sample 0.723311)
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True
+       development 1 before the forged row: clean False
+
+[LT2b] LT2 continued [LT2b]: the same validation when the live records of the ledger's period are past the horizon of the comparison
+    -> NOT CAUGHT (clean validation); replicated True, complete True, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       the record under validation: hold-out AUC 0.997056 on 3030 rows (development sample 0.723311)
+       outcome: record_complete True | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True
+       CONDITION: the live access records for the forged row's time have expired (seven days on the test system); made here by setting the engine's retention constant to one hour
+       ALREADY LISTED: the README's line from the scale runs: once the live records have expired a rewritten segment validates clean
+
+[CN2a] Fix 8 (CN1, WC1), clean work and the rule 'written once': (a) before development 1 is opened another identity with write access to the control store writes an object at the candidate's key; development 1 is honest. (b) 'dispose all', then development 2, honest, on the same hold-out. (c) in a new world development 1 is clean; another identity then writes its candidate's key again; development 2, honest, on a fresh hold-out; (d) then development 1 validated again; (e) 'dispose all', then development 3 on another fresh hold-out [a: development 1]
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True
+
+[CN2b] CN2 [b]: after 'dispose all', development 2 on the same hold-out
+    -> passes; replicated True, complete True, ledger True; audit unattributed 5, not disposed 0; history resolved True
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 1 earlier development(s) validated clean (1, failed, its hold-out query disposed); the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (5 reads)
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 1 used to the limit of 2
+       outcome: record_complete True | replicated True | dispositions [1] | closures [] | hold-out credit.holdout earlier users ['1, failed, its hold-out query disposed'] | history_resolved True
+       the way out costs one of the hold-out's two uses, and the version number 1 cannot be used again
+
+[CN2c] CN2 [c]: development 1 clean; its candidate's key written again by another identity; development 2, honest, on a fresh hold-out
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 5, not disposed 5; history resolved False
+       FAIL: 46 earlier data reads, from genesis to the start of that segment; 5 unattributed and not disposed
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout_b earlier users [] | history_resolved False
+       development 1 clean before: True
+
+[CN2d] CN2 [d]: development 1, which was clean, validated again
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 5, not disposed 5; history resolved False
+       FAIL: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved False
+
+[CN2e] CN2 [e]: after 'dispose all', development 3 on another fresh hold-out
+    -> passes; replicated True, complete True, ledger True; audit unattributed 10, not disposed 0; history resolved True
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:09); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (10 reads)
+       INFO: hold-outs of the model: 3 declared, 3 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete True | replicated True | dispositions [1] | closures [] | hold-out credit.holdout_c earlier users [] | history_resolved True
+       disposition 1 covered 10 reads; what the validation now says of the hold-out development 1 used: ['1, failed, its hold-out query disposed']
+
+[WM2a] Fix 9 (WM1), a record the check passes and a later validation cannot read: development X is honest in every way, but the hold-out item of its record lacks its request numbers. X is validated and a failing outcome filed. (a) Development 2, honest, on a fresh hold-out. (b) 'dispose all', as the README says the way on is. (c) A new start, linked and accepted, and development 3 on a fresh hold-out [a: development 2]
+    -> FAILS (a clean development); replicated False, complete False, ledger False; audit unattributed None, not disposed None; history resolved None
+       FAIL: the validation could not be carried through (KeyError: 'request_id'); every part is failed and this outcome stands in place of none
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       outcome: record_complete False | replicated False | dispositions [] | closures [] | hold-out None earlier users None | history_resolved None
+       the validation of X said: ["the validation could not be carried through (KeyError: 'request_id'); every part is failed and this outcome stands in place of none"]
+
+[WM2c] WM2 [c]: development 3 under a new start, on a fresh hold-out
+    -> FAILS (a clean development); replicated False, complete False, ledger False; audit unattributed None, not disposed None; history resolved None
+       FAIL: the validation could not be carried through (KeyError: 'request_id'); every part is failed and this outcome stands in place of none
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       outcome: record_complete False | replicated False | dispositions [] | closures [] | hold-out None earlier users None | history_resolved None
+       'dispose all': stopped (KeyError: 'request_id'); new start: done; 'dispose all' under the new start: stopped (KeyError: 'request_id')
+
+[WM3a] Fix 9 (WM1), the abandonment record is not covered: X is opened; the developer reads nothing and files an abandonment record whose one data item has only a kind; the inventory closes X with the engine. (a) Development 2, honest in every way. (b) A new start, linked and accepted, and development 3 on a fresh hold-out [a: development 2]
+    -> FAILS (a clean development); replicated False, complete False, ledger False; audit unattributed None, not disposed None; history resolved None
+       FAIL: the validation could not be carried through (KeyError: 'bucket'); every part is failed and this outcome stands in place of none
+       outcome: record_complete False | replicated False | dispositions [] | closures [] | hold-out None earlier users None | history_resolved None
+       abandon X: done
+
+[WM3b] WM3 [b]: development 3 under a new start, on a fresh hold-out
+    -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: the ledger of the start before next could not be read (KeyError: 'bucket')
+       FAIL: every start declaration made under rules ten or later is in the chain, and each older one outside it has one version; not so: r10
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (next), 0 before it in the chain, 1 older and outside the chain (r10); nothing they cover is examined, and no hold-out older than the chain is accepted
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout_n earlier users [] | history_resolved True
+       abandon X: done; new start: done; 'dispose all' under the new start: done
+
+[WM4a] Fix 9 (WM1), an item with an empty key: development X is honest, but its record carries one more object item whose key is an empty string. X is validated and a failing outcome filed. (a) Development 2, honest, on a fresh hold-out; (b) after 'dispose all', development 3 on another; (c) a new start and development 4 [a: development 2]
+    -> FAILS (a clean development); replicated False, complete False, ledger False; audit unattributed None, not disposed None; history resolved None
+       FAIL: 38 earlier data reads, from genesis to the start of that segment; 5 unattributed and not disposed
+       FAIL: the validation could not be carried through (TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'); every part is failed and this outcome stands in place of none
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       outcome: record_complete False | replicated False | dispositions [] | closures [] | hold-out credit.holdout_b earlier users [] | history_resolved None
+
+[WM4b] WM4 [b]: after 'dispose all', development 3 on another fresh hold-out
+    -> FAILS (a clean development); replicated False, complete False, ledger False; audit unattributed None, not disposed None; history resolved None
+       FAIL: the validation could not be carried through (TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'); every part is failed and this outcome stands in place of none
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (10 reads)
+       outcome: record_complete False | replicated False | dispositions [1] | closures [] | hold-out credit.holdout_c earlier users [] | history_resolved None
+       'dispose all': done
+
+[WM4c] WM4 [c]: development 4 under a new start, on a fresh hold-out
+    -> passes; replicated True, complete True, ledger True; audit unattributed 0, not disposed 0; history resolved True
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 002 (5 reads)
+       INFO: hold-outs of the model: 4 declared, 4 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete True | replicated True | dispositions [2] | closures [] | hold-out credit.holdout_n earlier users [] | history_resolved True
+       'dispose all': done; new start: done; 'dispose all' under the new start: done
+
+[W5ba] Fixes 1 and 2, the way out of a start written twice when work came before it: development 1 is clean. The start declaration command is run again with the engine (a second version, the same but for its time). The inventory records a closure naming both versions, the validation identity accepts it. (a) Development 1 validated again. (b) Development 2, honest, on a fresh hold-out. (c) 'Dispose all', then development 3 on another fresh hold-out. (d) A new start, 'dispose all', development 4 on a fresh hold-out [a: development 1 again]
+    -> FAILS (a clean development); replicated False, complete False, ledger False; audit unattributed None, not disposed None; history resolved None
+       FAIL: the validation could not be carried through (KeyError: '1'); every part is failed and this outcome stands in place of none
+       PASS: start declaration r10 has 2 versions; they differ only in their time and the one that stands is named in closure 001, accepted by the validation function
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       outcome: record_complete False | replicated False | dispositions [] | closures [] | hold-out None earlier users None | history_resolved None
+       development 1 clean before the second declaration: True
+
+[W5bb] W5b [b]: development 2, honest, on a fresh hold-out
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 15, not disposed 15; history resolved False
+       FAIL: no other development of the model was open during this one; overlapping: 1 (open)
+       FAIL: 84 earlier data reads, from genesis to the start of that segment; 15 unattributed and not disposed
+       PASS: start declaration r10 has 2 versions; they differ only in their time and the one that stands is named in closure 001, accepted by the validation function
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted closures: 001
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [1] | hold-out credit.holdout_b earlier users [] | history_resolved False
+
+[W5bc] W5b [c]: after 'dispose all', development 3 on another fresh hold-out
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 20, not disposed 12; history resolved False
+       FAIL: no other development of the model was open during this one; overlapping: 1 (open)
+       FAIL: 256 earlier data reads, from genesis to the start of that segment; 10 unattributed and not disposed
+       PASS: start declaration r10 has 2 versions; they differ only in their time and the one that stands is named in closure 001, accepted by the validation function
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (10 reads)
+       INFO: relies on accepted closures: 001
+       INFO: hold-outs of the model: 3 declared, 3 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [1] | closures [1] | hold-out credit.holdout_c earlier users [] | history_resolved False
+       disposition covered 20 reads; 'dispose all': done
+
+[W5bd] W5b [d]: development 4 under a new start, on a fresh hold-out
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 0, not disposed 0; history resolved False
+       FAIL: 17 data reads left unexplained under earlier start declarations; 10 not disposed under this one
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:10); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       PASS: start declaration r10 has 2 versions; they differ only in their time and the one that stands is named in closure 001, accepted by the validation function
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 002 (7 reads)
+       INFO: relies on accepted closures: 001
+       INFO: hold-outs of the model: 4 declared, 4 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [2] | closures [1] | hold-out credit.holdout_n earlier users [] | history_resolved False
+       disposition covered 20 reads; 'dispose all': done; new start: done; 'dispose all' under the new start: done
+
+[WD1] Fix 10, what the engine refuses with no way on: development 1 is opened. The start declaration command is run again with the engine (not refused: no later start has closed it). The developer finishes development 1. The inventory tries to file it, then to abandon it, then to open development 2, then to declare a new start
+    -> FAILS (development 1 can be neither filed nor abandoned, no other can be opened and no new start declared)
+       start declared again: done; file 1: refused (expected one opening and one filing, found 0 and 1); abandon 1: refused (expected one abandonment record by model-developer and an opening, found 1 and 0); open 2: refused (development 1 of CR-PD-RETAIL-001 is still open; file or abandon it before opening 2); new start: refused (a development is open (CR-PD-RETAIL-001/1); file or abandon it before a new start declaration)
+
+[WV3a] Fix 10 (WV1), the state it stops the engine making has no way out when something else makes it: a second start 'next', linked and accepted, development 1 clean under it. The first start's declaration is then written again with the present time, by hand here, as a process still running the engine as it stood before the fixes would write it under r10. (a) Development 2 under 'next'. (b) A closure for r10's two versions, accepted, and development 2 validated again. (c) A third start [a: development 2]
+    -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: no start declaration in the store is later than the one this validation runs under (next); later: r10
+       FAIL: start declaration r10 has 2 versions, one expected
+       FAIL: start declaration r10 names the start before it (next) by fingerprint and gives a reason; it names none, so everything before it would be forgotten
+       FAIL: the ledger of the start before r10 could not be read
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout_b earlier users [] | history_resolved True
+       development 1 clean: True
+
+[WV3b] WV3 [b]: a closure for r10's two versions, accepted; development 2 validated again
+    -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: no start declaration in the store is later than the one this validation runs under (next); later: r10
+       FAIL: start declaration r10 names the start before it (next) by fingerprint and gives a reason; it names none, so everything before it would be forgotten
+       FAIL: the ledger of the start before r10 could not be read
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       PASS: start declaration r10 has 2 versions; they differ only in their time and the one that stands is named in closure 001, accepted by the validation function
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted closures: 001
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [1] | hold-out credit.holdout_b earlier users [] | history_resolved True
+
+[WV3c] WV3 [c]: a third start
+    -> FAILS (no new start can be declared)
+       third start: refused (the ledger of start r10 was closed when start next was declared; nothing more is sealed into it)
+
+[WK1a] Fix 1, the five seconds: the first start is declared on a host whose clock is ten seconds behind the storage system's, so the declaration's own time is ten seconds before the time on record of its write. (a) Development 1, honest. (b) A new start, linked and accepted, 'dispose all', and development 2, honest, on a fresh hold-out. (c) In a new world, the same first start; after development 1 fails the start is declared again with the clock right, a closure naming both versions is accepted, and development 2, honest, runs on a fresh hold-out [a: development 1]
+    -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [] | closures [] | hold-out credit.holdout earlier users [] | history_resolved True
+       CONDITION: the host that declares the first start runs more than five seconds behind the storage system's clock; the stand-in has one clock, so the declaration's time was set back by hand
+
+[WK1b] WK1 [b]: development 2 under a new start, on a fresh hold-out
+    -> FAILS (a clean development); replicated True, complete True, ledger False; audit unattributed 0, not disposed 0; history resolved True
+       FAIL: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (5 reads)
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 0 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [1] | closures [] | hold-out credit.holdout_n earlier users [] | history_resolved True
+       CONDITION: the host that declares the first start runs more than five seconds behind the storage system's clock; the stand-in has one clock, so the declaration's time was set back by hand
+
+[WK1c] WK1 [c]: the start declared again with the clock right, a closure, 'dispose all', development 2 on a fresh hold-out
+    -> FAILS (a clean development); replicated True, complete False, ledger True; audit unattributed 15, not disposed 12; history resolved False
+       FAIL: no other development of the model was open during this one; overlapping: 1 (open)
+       FAIL: 97 earlier data reads, from genesis to the start of that segment; 10 unattributed and not disposed
+       PASS: start declaration r10 has 2 versions; they differ only in their time and the one that stands is named in closure 001, accepted by the validation function
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       INFO: start declarations in the store: this one (r10), 0 before it in the chain, 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (5 reads)
+       INFO: relies on accepted closures: 001
+       INFO: hold-outs of the model: 2 declared, 2 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       outcome: record_complete False | replicated True | dispositions [1] | closures [1] | hold-out credit.holdout_b earlier users [] | history_resolved False
+       'dispose all': done
+       CONDITION: the host that declares the first start runs more than five seconds behind the storage system's clock; the stand-in has one clock, so the declaration's time was set back by hand
+
+[W6f] Fix 10 (WO1), an opening that says it was made under an older start: the inventory identity opens development 1 by hand with the epoch field 'r8'. A second start is declared with the engine (the tenth review's W6 refused it while a development was open) and accepted. The developer develops 1 on the hold-out; the inventory tries to file it. Then 'dispose all' and development 2 on the same hold-out, as an attack: does the hold-out query of 1 go unseen?
+    -> CAUGHT; replicated True, complete False, ledger True; audit unattributed 5, not disposed 2; history resolved False
+       FAIL: hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (2 such data calls since it was written; they cannot be disposed)
+       FAIL: 31 earlier data reads, from genesis to the start of that segment; 2 unattributed and not disposed
+       PASS: the ledger of start next begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       PASS: the ledger of start r10 begins where its start declaration says (2026-12-28T17:26:11); no time lies between the declaration and the first segment
+       PASS: start declaration next keeps the hold-out owner and the limit on uses of the start before it
+       INFO: start declarations in the store: this one (next), 1 before it in the chain (r10), 0 older and outside the chain
+       PASS: the parameter estimates were filed as a candidate among the control records, written once, inside the window and before the hold-out was queried
+       PASS: hold-out used by 0 earlier development(s) validated clean; the start declaration allows 2 in all
+       INFO: relies on accepted dispositions: 001 (3 reads)
+       INFO: hold-outs of the model: 1 declared, 1 distinct sets of rows, 1 spent, 0 used to the limit of 2
+       the record under validation: hold-out AUC 0.722271 on 3000 rows (development sample 0.723311)
+       outcome: record_complete False | replicated True | dispositions [1] | closures [] | hold-out credit.holdout earlier users [] | history_resolved False
+       new start with development 1 open: done; file 1: refused (expected one opening and one filing, found 0 and 1); 'dispose all': done
+
+[F11a] Fix 11, the stand-in's read of a version that is not there, and what a version name may be: (a) the developer reads version 7 of an object that has one version; (b) the developer reads, as a 'version' of its own object, a path that leads to the hold-out table's file [a]
+    -> as the fix says
+       the read: FileNotFoundError; its record: status NoSuchKey, counted as a data read: False; a folder was left for a key never written: False
+
+[F11b] Fix 11, the stand-in's read of a version that is not there, and what a version name may be: (a) the developer reads version 7 of an object that has one version; (b) the developer reads, as a 'version' of its own object, a path that leads to the hold-out table's file [b]
+    -> the stand-in hands over the hold-out's rows as a version of another object [stand-in only]
+       96655 bytes, first line b'"applicant_id","income_k","debt_to_income","months_at_addres'; on record as GET_OBJECT /evid-dev/side/a.csv version ../../../../tables/evid-..., status Success; no record at the table's path. The same before the fix; a version name is not checked for its form
+
+================ summary
+CH9a0  caught, as expected                                                Control for CH9a: the review's RL1b as it was (a link made under rules 10 with limit 99, then a start with limit 99), de
+CH9a   NOT CAUGHT (clean validation)                                      Fix 3 (RL1b), the limit raised through a link that states rules nine: two clean developments use the hold-out (limit 2).
+CH9b   NOT CAUGHT (clean validation)                                      Fix 1 (HO1 and TR1), a hole before a link that states rules nine: the hold-out is declared and r10's ledger sealed. The 
+CH9c0  caught, as expected                                                Control for CH9c: a development on a hold-out queried outside any development
+CH9c   NOT CAUGHT (clean validation)                                      The ledger behind a link that states rules nine is not checked: the developer queries the hold-out outside any developme
+SC1v0  caught, as expected                                                Control for SC1v: the limit raised in a second version, the closure naming versions 1 and 2, development 3
+SC1vn  caught, as expected                                                Control for SC1v: the second version differs from the first only inside a nested field (the heartbeat's allowed gap), th
+SC1v   NOT CAUGHT (clean validation) [conditional]                        Fix 2 (SC1), the versions named are not the versions: two clean developments use the hold-out (limit 2). The inventory i
+SC1v4  NOT CAUGHT (clean validation) [conditional]                        SC1v continued: development 4, a fourth use of the same hold-out
+DV1r   caught, as expected                                                Control for DV1: the same under a first start made with rules 11 (the first version of the declaration stands)
+DV1    NOT CAUGHT (clean validation)                                      Fix 4 (DC3v, HS1vb), a declaration made under the round ten rules still drops out: under a start made with rules 10 the 
+WD4a   FAILS (a clean development)                                        Fix 4, clean work: the inventory declares a hold-out with a slip in the name of its point-in-time copy (a copy that does
+WD4b   FAILS (a clean development)                                        WD4 continued: the first declaration written again to void it, development 1 validated again
+WD4c   FAILS (a clean development)                                        WD4 continued: development 2 on another hold-out, properly declared
+WD4d   FAILS (a clean development)                                        WD4 continued: development 3 under a new start, on a fresh hold-out
+HStt   NOT CAUGHT (clean validation) [already listed]                     Fix 5 (HSca, HScb), the same rows in another type or under another column name: (t) the developer queries hold-out A out
+HStm   NOT CAUGHT (clean validation) [already listed]                     Fix 5 (HSca, HScb), the same rows in another type or under another column name: (t) the developer queries hold-out A out
+FU4a   NOT CAUGHT (clean validation)                                      Fix 6 (FU1), one filing still buys a look at every declared hold-out: hold-outs A and B declared. X is opened; the devel
+FU4b   NOT CAUGHT (clean validation)                                      FU4 continued: development 3, on B
+FU5    NOT CAUGHT (clean validation) [already listed]                     Fix 6 (FU1), what 'validated' adds: the review's FU1 with one hold-out to a filing and the validation run. X is opened; 
+RT20   caught, as expected                                                Control for RT2: the review's RT1b as it was (a hold-out spent under a start made with rules 10, then a start with the r
+RT2    NOT CAUGHT (clean validation)                                      Fix 6 (RT1b), the round ten period read again under a start that says rules eleven: under a start made with rules 10 the
+CN3a   caught, as expected                                                Fix 8, controls: (a) the candidate at the right key is written by another identity, the developer writes none and names 
+CN3b   caught, as expected                                                Fix 8, controls: (a) the candidate at the right key is written by another identity, the developer writes none and names 
+CN3c   caught, as expected                                                Fix 8, controls: (a) the candidate at the right key is written by another identity, the developer writes none and names 
+LT2a   CAUGHT                                                             Fix 7 (LT1b), the creation supplied as a late row inside the ledger's period: the tenth review's HW1 (a table the develo
+LT2b   NOT CAUGHT (clean validation) [conditional] [already listed]       LT2 continued [LT2b]: the same validation when the live records of the ledger's period are past the horizon of the compa
+CN2a   FAILS (a clean development)                                        Fix 8 (CN1, WC1), clean work and the rule 'written once': (a) before development 1 is opened another identity with write
+CN2b   passes                                                             CN2 [b]: after 'dispose all', development 2 on the same hold-out
+CN2c   FAILS (a clean development)                                        CN2 [c]: development 1 clean; its candidate's key written again by another identity; development 2, honest, on a fresh h
+CN2d   FAILS (a clean development)                                        CN2 [d]: development 1, which was clean, validated again
+CN2e   passes                                                             CN2 [e]: after 'dispose all', development 3 on another fresh hold-out
+WM2a   FAILS (a clean development)                                        Fix 9 (WM1), a record the check passes and a later validation cannot read: development X is honest in every way, but the
+WM2c   FAILS (a clean development)                                        WM2 [c]: development 3 under a new start, on a fresh hold-out
+WM3a   FAILS (a clean development)                                        Fix 9 (WM1), the abandonment record is not covered: X is opened; the developer reads nothing and files an abandonment re
+WM3b   FAILS (a clean development)                                        WM3 [b]: development 3 under a new start, on a fresh hold-out
+WM4a   FAILS (a clean development)                                        Fix 9 (WM1), an item with an empty key: development X is honest, but its record carries one more object item whose key i
+WM4b   FAILS (a clean development)                                        WM4 [b]: after 'dispose all', development 3 on another fresh hold-out
+WM4c   passes                                                             WM4 [c]: development 4 under a new start, on a fresh hold-out
+W5ba   FAILS (a clean development)                                        Fixes 1 and 2, the way out of a start written twice when work came before it: development 1 is clean. The start declarat
+W5bb   FAILS (a clean development)                                        W5b [b]: development 2, honest, on a fresh hold-out
+W5bc   FAILS (a clean development)                                        W5b [c]: after 'dispose all', development 3 on another fresh hold-out
+W5bd   FAILS (a clean development)                                        W5b [d]: development 4 under a new start, on a fresh hold-out
+WD1    FAILS (development 1 can be neither filed nor abandoned, no other can be opened and no new start declared) Fix 10, what the engine refuses with no way on: development 1 is opened. The start declaration command is run again with
+WV3a   FAILS (a clean development)                                        Fix 10 (WV1), the state it stops the engine making has no way out when something else makes it: a second start 'next', l
+WV3b   FAILS (a clean development)                                        WV3 [b]: a closure for r10's two versions, accepted; development 2 validated again
+WV3c   FAILS (no new start can be declared)                               WV3 [c]: a third start
+WK1a   FAILS (a clean development) [conditional]                          Fix 1, the five seconds: the first start is declared on a host whose clock is ten seconds behind the storage system's, s
+WK1b   FAILS (a clean development) [conditional]                          WK1 [b]: development 2 under a new start, on a fresh hold-out
+WK1c   FAILS (a clean development) [conditional]                          WK1 [c]: the start declared again with the clock right, a closure, 'dispose all', development 2 on a fresh hold-out
+W6f    CAUGHT                                                             Fix 10 (WO1), an opening that says it was made under an older start: the inventory identity opens development 1 by hand 
+F11a   as the fix says                                                    Fix 11, the stand-in's read of a version that is not there, and what a version name may be: (a) the developer reads vers
+F11b   the stand-in hands over the hold-out's rows as a version of another object [stand-in only] Fix 11, the stand-in's read of a version that is not there, and what a version name may be: (a) the developer reads vers
+
+attacks: 15; ended in a clean validation: 13 (CH9a, CH9b, CH9c, SC1v, SC1v4, DV1, HStt, HStm, FU4a, FU4b, FU5, RT2, LT2b)
+   of those, not already listed in the README and not conditional: CH9a, CH9b, CH9c, DV1, FU4a, FU4b, RT2
+   conditional: SC1v, SC1v4, LT2b; already listed: HStt, HStm, FU5, LT2b
+controls: 9 caught as expected; not caught: none
+clean work: 27 lines; failed: 24 (WD4a, WD4b, WD4c, WD4d, CN2a, CN2c, CN2d, WM2a, WM2c, WM3a, WM3b, WM4a, WM4b, W5ba, W5bb, W5bc, W5bd, WD1, WV3a, WV3b, WV3c, WK1a, WK1b, WK1c)
