@@ -157,6 +157,10 @@ It covers development, not use. It says nothing about data quality, bias, concep
 | Reviewed implementation | The validator's own approved copy of the estimation code, fingerprinted before any development starts |
 | Round | One cycle of changes to the code followed by a review. There were ten |
 
+## Licence
+
+MIT. See the `LICENSE` file. You may use, copy and change all of it.
+
 ## Sources
 
 | What | Source |
