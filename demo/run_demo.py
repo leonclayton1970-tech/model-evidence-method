@@ -121,3 +121,4 @@ for e in ("first", "second"):
 say("\nNOT AS EXPECTED" if any("NOT AS EXPECTED" in l for l in LOG) else "\nall results as expected")
 with open(os.path.join(OUT, "summary.txt"), "w") as f:
     f.write("\n".join(LOG) + "\n")
+sys.exit(1 if any("NOT AS EXPECTED" in l for l in LOG) else 0)

@@ -139,7 +139,8 @@ On 28 December 2026 a different AI model reviewed this repository as first publi
 | The key used to match a sealed record with a live one leaves out status, version, protocol and transaction | Open |
 | An outcome is trusted on the word of whoever can write it | Open. It is OB1x and OB2 above |
 | Two models in the same stores interfere, earlier segments are loaded again at every seal, and the heartbeat alone is 172,800 reads a day across two stores | Open |
-| There is no automated run of the tests on each change, and the fit does not record whether it converged | Open |
+| There was no automated run of the tests on each change | Fixed. The tests and the demonstration run on every push, and a failure fails the run |
+| The fit does not record whether it converged | Open |
 
 One point of that review could not be confirmed. It dates the supervisory statement to April 2026. The Bank of England's page for it is dated 17 May 2023 and shows no later version.
 
