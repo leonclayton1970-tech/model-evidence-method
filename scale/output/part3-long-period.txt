@@ -15,12 +15,12 @@ validated again, live records removed, setting unchanged
 validated again, live records aged out
       INFO  ledger NOT compared with the live access records: none remain for its period, so this validation rests on the sealed ledger alone
 validated again, aged out, after one more seal
-      PASS  ledger matches the live access records both ways (1 live; 0 live records missing from the seal, 0 sealed records missing from the live records, 0 that differ in status, version, protocol, transaction or store; from 2026-12-28T17:23:53.011412+00:00 only; earlier live records have expired)
+      PASS  ledger matches the live access records both ways (1 live; 0 live records missing from the seal, 0 sealed records missing from the live records, 0 that differ in status, version, protocol, transaction or store; from 2026-12-28T18:09:15.384599+00:00 only; earlier live records have expired)
 
   change                                                    live records  chain verified  validation        failing checks
   --------------------------------------------------------  ------------  --------------  ----------------  --------------------------------------------------------------------------------------------------------------
-  segment 1 of 5 changed in place                           gone          broken at [1]   FAIL, caught      access ledger: 5 segments chained without gaps from genesis (2026-12-28T17:23:52) to 2026-12-28T17:23:52, 271
-  segment 1 of 5 changed through the store                  gone          broken at [1]   FAIL, caught      access ledger: 5 segments chained without gaps from genesis (2026-12-28T17:23:52) to 2026-12-28T17:23:52, 271
+  segment 1 of 5 changed in place                           gone          broken at [1]   FAIL, caught      access ledger: 5 segments chained without gaps from genesis (2026-12-28T18:09:14) to 2026-12-28T18:09:14, 271
+  segment 1 of 5 changed through the store                  gone          broken at [1]   FAIL, caught      access ledger: 5 segments chained without gaps from genesis (2026-12-28T18:09:14) to 2026-12-28T18:09:14, 271
   segment 1 of 5 changed in place, fingerprints recomputed  gone          intact          pass, NOT CAUGHT  -
   segment 1 of 5 changed in place, fingerprints recomputed  all there     intact          FAIL, caught      ledger matches the live access records both ways (271 live; 1 live records missing from the seal, 1 sealed rec
 
@@ -30,6 +30,6 @@ validated again, aged out, after one more seal
   segment 1 of 9 changed in place, fingerprints recomputed: the chain verified  intact            -
   development 1.0 validated again after the change                              pass, NOT CAUGHT  -
   a new development (4.0) after the change                                      FAIL              521 earlier data reads, from genesis to the start of that segment; 10 unattributed and not disposed
-        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-09.csv by model-developer at 2026-12-28T17:23:52.218264+00:00 (NOT VALIDATED 2.0)
-        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-10.csv by model-developer at 2026-12-28T17:23:52.218871+00:00 (NOT VALIDATED 2.0)
-        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-11.csv by model-developer at 2026-12-28T17:23:52.219492+00:00 (NOT VALIDATED 2.0)
+        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-09.csv by model-developer at 2026-12-28T18:09:14.590710+00:00 (NOT VALIDATED 2.0)
+        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-10.csv by model-developer at 2026-12-28T18:09:14.591313+00:00 (NOT VALIDATED 2.0)
+        unattributed earlier: GET_OBJECT /evid-dev/development/cr-pd-retail-001/applicants-2026-11.csv by model-developer at 2026-12-28T18:09:14.591986+00:00 (NOT VALIDATED 2.0)

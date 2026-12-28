@@ -3,19 +3,19 @@
         15                     4           1,580                  0                                 492     524,691
         30                     7           3,971                  4                               1,952   1,323,661
         60                    13          11,970                 18                               7,570   3,990,288
-       120                    25          40,900                128                              29,604  13,619,758
+       120                    25          40,904                132                              29,604  13,621,030
 
   segments  one seal, s  of it in the store's access query  ledger objects it read  one validation, s  of it in the store's access query  ledger objects it read  whole chain verified, s
   --------  -----------  ---------------------------------  ----------------------  -----------------  ---------------------------------  ----------------------  -----------------------
-        15        0.038                              0.024                      42              0.113                              0.012                      42                    0.003
-        30        0.096                              0.062                      87              0.200                              0.031                      87                    0.006
-        60        0.287                              0.177                     177              0.536                              0.101                     177                    0.014
-       120        1.136                              0.716                     357              2.884                              0.426                     357                    0.031
+        15        0.036                              0.022                      42              0.111                              0.011                      42                    0.003
+        30        0.082                              0.051                      87              0.199                              0.030                      87                    0.006
+        60        0.337                              0.211                     177              0.590                              0.095                     177                    0.014
+       120        1.139                              0.711                     357              2.993                              0.408                     357                    0.031
 
   cost                          from 15 to 120 segments  segments grew  for each added segment                       it grows
-  ----------------------------  -----------------------  -------------  -------------------------------------------  -----------------------------
+  ----------------------------  -----------------------  -------------  -------------------------------------------  ----------------------
   access records in the ledger  25.9 times               8.0 times      159.4 then 266.6 then 482.2 records          faster than the ledger
-  bytes in the ledger           26.0 times               8.0 times      53,264.7 then 88,887.6 then 160,491.2 bytes  faster than the ledger
-  one seal                      30.2 times               8.0 times      3.9 then 6.4 then 14.2 ms                    faster than the ledger
-  one validation                25.6 times               8.0 times      5.8 then 11.2 then 39.1 ms                   faster than the ledger
-  verifying the whole chain     9.9 times                8.0 times      0.2 then 0.2 then 0.3 ms                     about in step with the ledger
+  bytes in the ledger           26.0 times               8.0 times      53,264.7 then 88,887.6 then 160,512.4 bytes  faster than the ledger
+  one seal                      31.2 times               8.0 times      3.1 then 8.5 then 13.4 ms                    faster than the ledger
+  one validation                26.9 times               8.0 times      5.9 then 13.0 then 40.1 ms                   faster than the ledger
+  verifying the whole chain     10.0 times               8.0 times      0.2 then 0.2 then 0.3 ms                     faster than the ledger
