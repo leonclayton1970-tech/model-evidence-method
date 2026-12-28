@@ -56,7 +56,8 @@ start, and what happened to a hold-out there still counts.
 
 Findings wording follows PRA SS1/23 and the EU AI Act (skills/regulatory-review).
 """
-import datetime as dt, json, time
+import datetime as dt, json, math, time
+import numpy as np
 
 import pyarrow as pa
 
@@ -156,6 +157,21 @@ def keyed(rows):
 
 def get_latest(store, bucket, key):
     return store.get_object(bucket, key, store.latest_version(bucket, key))[0]
+
+
+def pair_count_auc(reviewed, coef, t, block=2000):
+    """The share of defaulter and non-defaulter pairs in which the defaulter scores higher, a tie counting as
+    half. Counted pair by pair, in blocks; None when one outcome class is absent."""
+    X, y = reviewed.design(t)
+    s = X @ np.array([coef["intercept"]] + [coef[c] for c in reviewed.FEATURES])
+    pos, neg = s[y == 1], s[y != 1]
+    if not len(pos) or not len(neg):
+        return None
+    wins = 0.0
+    for i in range(0, len(pos), block):
+        d = pos[i:i + block, None] - neg[None, :]
+        wins += float((d > 0).sum()) + 0.5 * float((d == 0).sum())
+    return wins / (len(pos) * len(neg))
 
 
 def jload(store, bucket, key):
@@ -871,6 +887,9 @@ class Ledger:
         n(entry["_sha256"] == f["record_sha256"], "model record matches the fingerprint the inventory took at filing")
         n(entry.get("development", {}).get("developer_identity") == dev_id == f["filed_by"],
           f"record filed by {f['filed_by']}, the developer the inventory opened this development for")
+        # Outside review, 28 Dec 2026: what the record says of itself was never compared with what it was filed as.
+        n(entry.get("model_id") == self.model and str(entry.get("version")) == str(v),
+          f"record names the model and version it was filed for ({entry.get('model_id')} {entry.get('version')})")
         # The form of a model record, so that a filing made only to name a read does not count as a development.
         kinds = [d.get("kind") for d in entry["data_used_in_development"]]
         code = entry.get("code_filed") or {}
@@ -1167,10 +1186,24 @@ def validate(store, acc, bucket, model, version, try_alter=True, export_dir=None
     else:
         sample = pa.concat_tables(tables)
         coef = reviewed.estimate(sample)
-        note(set(coef) == set(entry.get("parameter_estimates", {})), "record states every parameter the method estimates", "replicated")
-        worst = max([abs(coef[k] - v) for k, v in entry.get("parameter_estimates", {}).items() if k in coef] or [float("inf")])
+        filed_est = entry.get("parameter_estimates", {})
+        note(set(coef) == set(filed_est), "record states every parameter the method estimates", "replicated")
+        # Outside review, 28 Dec 2026: a filed value that is not a finite number was passed over by the comparison.
+        number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+        odd = sorted(k for k, v in filed_est.items() if not number(v)) + sorted(f"{k} (re-estimated)" for k, v in coef.items() if not number(v))
+        note(not odd, "every filed and every re-estimated parameter is a finite number" + (f" (not so: {', '.join(odd)})" if odd else ""), "replicated")
+        worst = float("inf") if odd else max([abs(coef[k] - v) for k, v in filed_est.items() if k in coef] or [float("inf")])
         note(worst <= 1e-9, f"parameter estimation replicated by the validator's own implementation (largest difference {worst:.1e})", "replicated")
-        note(reviewed.performance(coef, held) == entry["performance"]["hold_out"], "hold-out performance replicated", "replicated")
+        perf = entry.get("performance") or {}
+        note(reviewed.performance(coef, held) == perf.get("hold_out"), "hold-out performance replicated", "replicated")
+        note(reviewed.performance(coef, sample) == perf.get("development"), "development performance replicated", "replicated")
+        # The filed code and the reviewed implementation are one text, so a fault in it shows on both sides. The
+        # hold-out figure is therefore counted a second way, pair by pair, by code that is not in that text.
+        second = pair_count_auc(reviewed, coef, held)
+        filed_auc = (perf.get("hold_out") or {}).get("auc")
+        same = (second is None and filed_auc is None) or (number(filed_auc) and second is not None and abs(second - filed_auc) <= 1e-6)
+        note(same, "hold-out performance agrees with a second calculation, pair by pair with a tie as half "
+                   f"({'undefined, one outcome class' if second is None else f'{second:.6f}'}; filed {filed_auc})", "replicated")
         # Independence of the hold-out (eighth review, N29): no key of the hold-out may sit in the development sample.
         key = getattr(reviewed, "KEY", None)
         if key and key in sample.column_names and key in held.column_names:

@@ -25,10 +25,12 @@ TOL = 1e-9
 
 
 def norm_rid(v):
-    """Client request IDs are hex ('5b8211000699e6'); the audit table holds the same number as int64
-    (seen on the storage system tested). Compare as lowercase hex."""
-    v = str(v or "").strip().lower()
-    return format(int(v), "x") if v.lstrip("-").isdigit() else v.removeprefix("0x")
+    """Request numbers are compared as lowercase hex strings. The store adapter hands them over in that form on
+    both sides: as the client received them, and as the access records hold them. Where a storage system keeps
+    the number in another form (as int64 on the system tested)
+    the adapter converts it, because only the adapter knows which side a value came from. Until the outside
+    review of 28 Dec 2026 this function guessed, and read a hex number made only of digits as decimal."""
+    return str(v if v is not None else "").strip().lower().removeprefix("0x")
 
 
 def norm_version(v):
@@ -77,11 +79,15 @@ def estimate(t, iters=25):
 def performance(coef, t):
     X, y = design(t)
     s = X @ np.array([coef["intercept"]] + [coef[c] for c in FEATURES])
-    order = np.argsort(s)
-    ranks = np.empty(len(s)); ranks[order] = np.arange(1, len(s) + 1)
+    # Equal scores share the average of their ranks, so a tie between a defaulter and a non-defaulter counts as
+    # half and the figure does not depend on row order (outside review, 28 Dec 2026). With one outcome class only
+    # there is nothing to rank and the figure is undefined.
+    _, inv, cnt = np.unique(s, return_inverse=True, return_counts=True)
+    ranks = (np.cumsum(cnt) - (cnt - 1) / 2)[inv]
     pos = y == 1
-    auc = (ranks[pos].sum() - pos.sum() * (pos.sum() + 1) / 2) / (pos.sum() * (~pos).sum())
-    return {"auc": round(float(auc), 6), "rows": int(t.num_rows), "default_rate": round(float(y.mean()), 6)}
+    n_pos, n_neg = int(pos.sum()), int((~pos).sum())
+    auc = None if n_pos == 0 or n_neg == 0 else round(float((ranks[pos].sum() - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg)), 6)
+    return {"auc": auc, "rows": int(t.num_rows), "default_rate": round(float(y.mean()), 6)}
 
 
 def develop(store, cfg):
@@ -125,7 +131,7 @@ def develop(store, cfg):
         "parameter_estimates": coef,
         "performance": {"development": performance(coef, dev), "hold_out": performance(coef, held)},
     }
-    body = json.dumps(entry, indent=1).encode()
+    body = json.dumps(entry, indent=1, allow_nan=False).encode()      # a value that is not a number is refused here
     v, _ = store.put_object(dev_bucket, f"{cfg['records_prefix']}/{cfg['model_id']}/{cfg['version']}.json", body)
     entry["record_location"] = {"bucket": dev_bucket, "key": f"{cfg['records_prefix']}/{cfg['model_id']}/{cfg['version']}.json",
                                 "version_id": v, "sha256": sha256(body)}

@@ -1,6 +1,6 @@
 # Which data did the model see
 
-This is a method, with working code, by which a bank's independent validation can establish which data a model's development read, and replicate its parameter estimation, from records the developer cannot write. It runs on a laptop. It is put here to be attacked, and it comes with the attacks that already get through.
+This is a prototype of a method, with working code. It lets a bank's independent validation challenge the developer's account of which data a model's development read against the storage system's own record of every read, and replicate the parameter estimation of a synthetic credit model. Whether that data covers the population the model should have been built on is a separate test, and this does not make it. It runs on a laptop. It is put here to be attacked, and it comes with the attacks that already get through.
 
 ## Who this is for
 
@@ -15,8 +15,9 @@ It is not a product and it is not a finished control. Nobody should rely on it a
 
 - It was built in December 2026 by people who work for a storage vendor, VAST Data. That is an interest. Nothing in this repository needs that vendor's product or any storage system.
 - The thinking behind it is Leon Clayton's. A claim about which data a model saw should come as something a sceptic can rerun and attack, not as something to take on trust. He chose the problem and directed the work. The code was written by Claude, an AI model made by Anthropic.
-- It has been reviewed three times. Each review was done by a new session of Claude that was shown the code, the evidence and the supervisors' texts, and was not shown what the builders thought of the work. That is a second look, not an independent one. No model validator and no supervisor has examined it. An outside review is the next step, and what it finds will be added here.
-- It is not finished. The last review tried 21 new ways to get a development that should fail through validation, and 20 of them worked. They are listed below, and you can run each one.
+- The builders reviewed it three times. Each review was done by a new session of Claude that was shown the code, the evidence and the supervisors' texts, and was not shown what the builders thought of the work. That is a second look, not an independent one.
+- A fourth review came from outside the project on 28 December 2026. It was made by a different AI model, of this repository as published, with no human sign-off. What it found is set out below, with what was fixed and what was not. No model validator and no supervisor has examined any of this.
+- It is not finished. The last of the builders' reviews tried 21 new ways to get a development that should fail through validation, and 20 of them worked. They are listed below, and you can run each one.
 - The model is one logistic regression on generated data. Every hold-out comes from a generator whose settings sit beside the code, so the runs show that the rules fire, not that a first look at real data was protected.
 - The store used here is a stand-in on local disk that imitates a storage system's access records. It says nothing about what a real storage system records or returns.
 
@@ -26,7 +27,9 @@ It is not a product and it is not a finished control. Nobody should rely on it a
 
 ## The rule it serves
 
-Supervisors already ask for two things that are hard to evidence. A second person must be able to rebuild the model from its documentation, and the validator must have an opinion on whether the development data is complete. Today the validator usually takes the developer's word for which data was used.
+Supervisors already ask for two things that are hard to evidence. A second person must be able to rebuild the model from its documentation, and the validator must have an opinion on whether the development data is complete.
+
+The method addresses the first, and one part of the second. It can show that the development read no data beyond what its record names. It cannot show that the data named is all the data that should have been used. The supervisory statement quoted here applies to firms with internal model approval to calculate regulatory capital requirements.
 
 > an independent third party with the relevant expertise would be able to understand how the model operates, to identify the key model assumptions and limitations, and to replicate any parameter estimation and model results.
 
@@ -67,7 +70,7 @@ Tested with Python 3.12.3, numpy 2.5.5 and pyarrow 27.0.0, installed fresh from 
 ```
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python tests/run_all.py            # 101 tests
+.venv/bin/python tests/run_all.py            # 114 tests
 .venv/bin/python demo/run_demo.py            # one whole run across two start declarations
 .venv/bin/python attacks/review_1.py .       # the first review's attacks, with the builders' additions
 .venv/bin/python attacks/review_2.py .       # the second review's attacks
@@ -114,9 +117,33 @@ Each line names the probes that show it. NOT CAUGHT in an output file means the 
 | An identity the inventory does not know, reading a store it does not control, is outside the claim | S1 | review_1 |
 | Seven more routes end clean here but rest on storage behaviour the stand-in only assumes | HW2, HW3, NB1, ST1, CH4, CH7, CH8 | review_3 |
 
-The method also fails work that did nothing wrong, and most of it cannot be recovered. In `review_3` 11 of 17 clean developments fail, and in `review_2` 17 probe lines do. A development that fails after its hold-out query spends that hold-out, even when the failure was another party's listing, a validation that stopped or a late record. A start declared or accepted twice fails every later start.
+The method also fails work that did nothing wrong, and most of it cannot be recovered. In `review_3` 9 of 17 clean developments fail, and in `review_2` 17 probe lines do. Before the fixes that followed the outside review it was 11 of 17. Two probes of a validation that stops half way, W2a and W2b, now pass, because the record they use no longer stops the validation. A validation that stops for another reason still does what they showed. A development that fails after its hold-out query spends that hold-out, even when the failure was another party's listing, a validation that stopped or a late record. A start declared or accepted twice fails every later start.
 
 Most of this is fixable in code. None of it has been fixed. The builders stopped after the third review because each review had found about as much as the round before it closed.
+
+## What an outside review found
+
+On 28 December 2026 a different AI model reviewed this repository as first published. It reran the tests, the demonstration and the three attack scripts and got the same results. It then found faults the builders' three reviews had missed. Each one was checked against the code before anything was changed.
+
+| What it found | Now |
+|---|---|
+| A development that used one month of data validates clean, the same as one that used all three. Nothing says which data should have been read | A limit of the method, stated at the top. `test_limit_a_development_on_one_month_alone_validates_clean` shows it |
+| The performance figure gave tied scores different ranks, so four identical applicants scored 1.0 or 0.0 depending on row order. The right figure is 0.5. The validator's copy had the same fault, so the two agreed | Fixed. Ties share a rank, one outcome class gives no figure, and the hold-out figure is also counted a second way by separate code |
+| A filed parameter that was not a number passed unless it was the first | Fixed. Every filed and re-estimated parameter must be a finite number |
+| The development performance figure was never recomputed | Fixed |
+| The model name and version inside a record were not compared with what it was filed as | Fixed |
+| The test runner reported success when a test failed | Fixed |
+| A request number made only of digits was read as decimal | Fixed. Request numbers are compared as given, and converting them is the adapter's job |
+| The two requirements were not pinned | Fixed |
+| The hold-out is read before the model is fitted and filed. The ledger shows the order of reads but not when the choice of model was finished | Open |
+| A result of three true flags hides history that is still unresolved. In the demonstration, 2.06 passes while 20 reads are unattributed and 8 of them have no disposition. The outcome's short lists of earlier use look only under the current start declaration | Open |
+| When the live access records return nothing, the comparison with the ledger is skipped, even for recent data | Open. It is LR4a in `review_2` |
+| The key used to match a sealed record with a live one leaves out status, version, protocol and transaction | Open |
+| An outcome is trusted on the word of whoever can write it | Open. It is OB1x and OB2 above |
+| Two models in the same stores interfere, earlier segments are loaded again at every seal, and the heartbeat alone is 172,800 reads a day across two stores | Open |
+| There is no automated run of the tests on each change, and the fit does not record whether it converged | Open |
+
+One point of that review could not be confirmed. It dates the supervisory statement to April 2026. The Bank of England's page for it is dated 17 May 2023 and shows no later version.
 
 ## What is not here
 
@@ -136,7 +163,7 @@ The method does not depend on one product. It depends on five abilities, and a v
 
 ## What it does not prove
 
-It covers development, not use. It says nothing about data quality, bias, conceptual soundness, governance or ongoing monitoring. It trusts the storage system's access records entirely. Retention over a record-keeping period of years was not tested. The four roles ran from one machine and one copy of the code.
+It covers development, not use. It does not show that the data a record names is the data that should have been used. It says nothing about data quality, bias, conceptual soundness, governance or ongoing monitoring. It trusts the storage system's access records entirely. Retention over a record-keeping period of years was not tested. The four roles ran from one machine and one copy of the code.
 
 ## Words used
 
@@ -165,6 +192,7 @@ MIT. See the `LICENSE` file. You may use, copy and change all of it.
 
 | What | Source |
 |---|---|
-| The two quotations and the roles' names | [PRA Supervisory Statement SS1/23, Model risk management principles for banks](https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks), Principles 1.2, 3.5 and 4.1 |
+| The two quotations and the roles' names | [PRA Supervisory Statement SS1/23, Model risk management principles for banks](https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2023/ss123.pdf), May 2023, in effect from 17 May 2024. Principles 1.2, 3.5 and 4.1 |
+| Which firms the statement applies to | [PRA Policy Statement PS6/23](https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks), paragraph 1.2 |
 | Records that can be added to but not rewritten | [Bank of England, Artificial Intelligence Consortium Report 2026](https://www.bankofengland.co.uk/report/2026/artificial-intelligence-consortium-report-2026), control C2. Workshop output, not supervisory rules |
 | Every figure and every probe result on this page | The files in `outputs/`, printed by the code in this repository |

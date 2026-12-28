@@ -1,2 +1,2 @@
-numpy
-pyarrow
+numpy==2.5.5
+pyarrow==27.0.0
