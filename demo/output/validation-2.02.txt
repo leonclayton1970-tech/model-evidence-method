@@ -1,0 +1,58 @@
+PASS  inventory/_genesis-second.json: 1 version(s), one expected
+PASS  inventory/CR-PD-RETAIL-001/2.02/opened.json: 1 version(s), one expected
+PASS  inventory/CR-PD-RETAIL-001/2.02/filed.json: 1 version(s), one expected
+PASS  start declaration made under the rules this validation applies (round 10)
+PASS  no start declaration in the store is later than the one this validation runs under (second)
+PASS  start declaration second has one version
+PASS  start declaration second names the start before it (first) by fingerprint and gives a reason
+PASS  the ledger before it (first, 7 segments, 351 access records) is chained without gaps, has the head this start names and was sealed through to the moment this start begins (2026-12-28T13:19:19)
+PASS  start declaration second accepted by the validation function, by fingerprint
+PASS  start declaration first has one version
+INFO  start declarations in the store: this one (second), 1 before it in the chain (first), 0 older and outside the chain
+PASS  audit configuration unchanged at every seal since genesis
+PASS  access ledger: 4 segments chained without gaps from genesis (2026-12-28T13:19:19) to 2026-12-28T13:19:21, 307 access records
+PASS  access records written without interruption on every controlled store: 6 heartbeats, no gap over 3 s from genesis to the end of the ledger
+PASS  ledger matches the live access records both ways (307 live; 0 live records missing from the seal, 0 sealed records missing from the live records; whole period)
+PASS  validation code is the version pinned at genesis
+PASS  validator's reviewed implementation matches the fingerprint declared at genesis
+PASS  code filed with the record matches the fingerprint in the record
+PASS  filed code is byte-identical to the reviewed implementation
+PASS  development data development/cr-pd-retail-001/applicants-2026-09.csv version 4 unchanged
+PASS  development data development/cr-pd-retail-001/applicants-2026-10.csv version 4 unchanged
+PASS  development data development/cr-pd-retail-001/applicants-2026-11.csv version 4 unchanged
+PASS  hold-out table credit.holdout_a as of holdout-copy-1 unchanged (3000 rows)
+PASS  live hold-out table equals its point-in-time copy (3000 rows)
+PASS  record names development data and one hold-out (3 objects, 1 hold-out tables)
+PASS  record states every parameter the method estimates
+PASS  parameter estimation replicated by the validator's own implementation (largest difference 0.0e+00)
+PASS  hold-out performance replicated
+PASS  hold-out sample shares no applicant_id with the development sample (0 shared of 3000)
+PASS  no hold-out row is identical in every other column to a development row (0 identical)
+INFO  hold-out use: this hold-out table was named by 0 earlier filed development(s) under this start
+PASS  access records written without interruption under the earlier start declarations since the hold-out was written (2026-12-28 13:19:14); 0 gaps
+PASS  model record matches the fingerprint the inventory took at filing
+PASS  record filed by model-developer, the developer the inventory opened this development for
+PASS  record has the form of a model record: development data, one hold-out, parameter estimates, hold-out performance and filed code with the fingerprint of the reviewed implementation
+PASS  every operation in the span is a classified type
+PASS  no other development of the model was open during this one
+PASS  hold-out not read in any abandoned development, by any developer (0 abandoned so far)
+PASS  record names a hold-out the inventory declared, by its declared point-in-time copy, row count and fingerprint
+PASS  hold-out table written on record only by the hold-out owner (holdout-owner) and only before its declaration (1 writes on record, the first at 2026-12-28T13:19:14; 0 by another identity or after the declaration)
+PASS  hold-out not read outside a development validated clean, a validation session or the owner's check before its declaration (0 such data calls since it was written; they cannot be disposed)
+PASS  hold-out used by 1 earlier development(s) validated clean (1.01 (first)); the start declaration allows 2 in all
+PASS  no object listings by the developer or other identities in the span (0; key names are user content)
+PASS  no object metadata read on an object no record names (0; object metadata is user content)
+PASS  27 data reads from 13:19:20 (start of the segment the development was opened in) to the seal at filing (13:19:21), every identity; 0 unattributed
+INFO  attributed: control records 22, this development 5
+PASS  177 earlier data reads, from genesis to the start of that segment; 0 unattributed and not disposed
+PASS  4 data reads left unexplained under earlier start declarations; 0 not disposed under this one
+INFO  relies on accepted dispositions: 002 (9 reads)
+PASS  named read of development/cr-pd-retail-001/applicants-2026-09.csv version 4 is on record (1)
+PASS  named read of development/cr-pd-retail-001/applicants-2026-10.csv version 4 is on record (1)
+PASS  named read of development/cr-pd-retail-001/applicants-2026-11.csv version 4 is on record (1)
+PASS  hold-out queried once, after every development-data read (2 data calls in 1 transaction(s) by the developer in the window)
+INFO  sources read in abandoned developments before this filing: 0
+INFO  sources named by earlier filed developments and not by this one: 1
+PASS  inventory, ledger and validation entries written only by their owners (0 other attempts refused)
+INFO  ledger audit from genesis (2026-12-28T13:19:19) to 2026-12-28T13:19:21: 204 data reads, 5 unattributed anywhere, 2 of them not disposed (filed with the outcome)
+RESULT replicated True, complete True, ledger True
